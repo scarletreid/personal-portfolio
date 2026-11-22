@@ -1,0 +1,114 @@
+GOLF SELF-CHECKOUT  (2025 · Kiosk)
+============================================================
+
+TITLE
+  A self-checkout kiosk that golfers of every age can finish without getting stuck
+
+META
+  GOAL: Let golfers of every age check out on their own, quickly and clearly
+  USERS: Golfers paying before they leave the course
+  ROLE: UX/UI Designer
+  TEAM: Me + 1 front-end engineer + 1 back-end engineer
+  TIMELINE: Nov 25 – Dec 18, 2025
+  TOOLS: Figma
+
+SUMMARY
+  A new self-checkout kiosk, built as our company’s own product and now in use at golf
+  courses. When golfers finish their round, they pay for everything on one touchscreen
+  before they leave: green fees, range balls, rentals, and even the restaurant. Golfers of
+  all ages use it, often only once, so there was no time for a learning curve. The design
+  focused on being simple and direct, so nobody gets stuck wondering what’s next, while
+  staying transparent about every charge.
+
+------------------------------------------------------------
+SECTION 1: Research
+------------------------------------------------------------
+
+Overview:
+  There were no kiosks yet: the courses paid with a POS at the front desk. So we went to a
+  course and asked everyone involved how checkout works today, and I mapped the current
+  flow step by step.
+
+[research]
+  1. Site Visit & Staff Interviews  (Interviews)
+     I visited a course and talked with the staff and receptionists. Each area, like the
+     range, rentals and the restaurant, records its own charges in the POS, and golfers
+     pay them all at the front desk when they finish. I mapped the current flow to count
+     how many steps one payment takes.
+     Image alt: The current checkout flow at the golf course, mapped step by step.
+  2. Other Golf Courses  (Competitor)
+     Looked at how other golf courses handle checkout and self-service payment, to see
+     what golfers might already be used to.
+     Image alt: Self-checkout and payment screens from other golf courses, for reference.
+
+[findings]
+  1. Insight: Everyone pays at the same time.
+     What I saw: Golfers finish around the same time and pay at one POS counter, so they
+     end up waiting in line.
+     Design decision: Let golfers pay on their own at a kiosk, so there’s no line to wait
+     in.
+  2. Insight: Staff spend their time taking payments.
+     What I saw: Receptionists handle every payment by hand, instead of the work that
+     needs a person.
+     Design decision: Self-checkout handles the routine payments; staff step in only when
+     something goes wrong.
+  3. Insight: Charges are spread across areas.
+     What I saw: Each area records its own charges, and the current flow takes many steps
+     to complete one payment.
+     Design decision: Bring every charge onto one bill that golfers scan once, with as few
+     steps as possible.
+
+------------------------------------------------------------
+SECTION 2: Experimentation
+------------------------------------------------------------
+
+Overview:
+  I mapped the golfer’s whole day first, then sketched each kiosk screen, paying as much
+  attention to what happens when something goes wrong as to the happy path.
+
+[carousel]
+  1. Customer Flow
+     The golfer’s day, from a LINE reminder and express check-in, to rentals, score
+     tracking and ordering food. **Every charge is recorded to one account for the day**,
+     so a single checkout covers everything.
+  2. Checkout Flow
+     Scan the QR code on the bill, choose an invoice, choose how to pay, then tap the
+     card. **One step per screen, with one clear button**, so nobody stops to wonder
+     what’s next.
+  3. Invoice Type
+     Layouts for choosing the invoice (發票) type. **The default is ready and on top**, so
+     most golfers just confirm and move on.
+  4. When Something Goes Wrong
+     What if the card is charged but the system fails? **Every error says what happened
+     and what to do next**, usually to contact staff right away, and shows the transaction
+     details staff need.
+  5. Leaving With Your Bags
+     Golfers can only take their bags home once they’ve paid. **The receipt doubles as
+     proof of payment**, so the caddie can hand over the right bags.
+
+------------------------------------------------------------
+SECTION 3: Prototyping
+------------------------------------------------------------
+
+Overview:
+  [Prototyping: the checkout flow.]
+
+------------------------------------------------------------
+SECTION 4: Final Design
+------------------------------------------------------------
+
+Overview:
+  The finished kiosk, from start to finish: start the payment, scan the QR code on the fee
+  card, check the bill, choose an invoice, pay by card, and collect the receipt. Every
+  screen has one main button, and the last one reminds golfers to bring the receipt to
+  collect their golf bags.
+
+[collage]
+  Hero alt: Six kiosk screens in a row on dark green: the start screen, scan your fee
+  card, the bill (TWD 4272), invoice options, payment by card, and payment complete with a
+  reminder to take the receipt.
+
+------------------------------------------------------------
+WRAP-UP
+------------------------------------------------------------
+  [Wrap-up: the result, and what I learned.]

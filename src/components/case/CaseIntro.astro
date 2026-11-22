@@ -1,0 +1,154 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { CaseStudy } from '../../data/case-types';
+import { langOf, t } from '../../i18n';
+
+// The top of a case page (also the "Introduction" item in the section menu).
+interface Props {
+  study: CaseStudy;
+}
+const { study } = Astro.props;
+const ui = t(langOf(Astro.url));
+const video = study.headerVideo;
+const tablet = !video ? study.headerTablet : undefined;
+// Recording or screen: shown on the right of the title and meta squares.
+const side = Boolean(video || tablet);
+// Frame for the screen: a landscape tablet (default), a phone, or a desktop/web page.
+const device = tablet?.device ?? 'tablet';
+// A looping video in the device frame, with the screen image as its poster.
+const tabletPoster = tablet?.video
+  ? (await getImage({ src: tablet.image, width: device === 'phone' ? 600 : 1200, format: 'webp' })).src
+  : undefined;
+const frame = {
+  tablet: 'max-w-md rounded-[1.25rem] border-[6px]',
+  phone: 'max-w-44 rounded-4xl border-4 md:max-w-52',
+  desktop: 'max-w-xl rounded-lg border-4',
+  none: '',
+}[device];
+// 'none': a finished composite (devices and background already in the image) fills the panel, no frame.
+const bare = device === 'none';
+// A portrait image takes the narrower column, like a phone.
+const narrow = device === 'phone' || (bare && tablet!.image.height > tablet!.image.width);
+---
+
+<section
+  id="section-introduction"
+  class="flex min-h-[calc(100svh-6.25rem)] scroll-mt-25 flex-col justify-end gap-4 px-5 pb-16 md:px-7.5 md:min-h-[calc(100svh-3.75rem)] md:scroll-mt-0"
+>
+  {
+    !side && study.headerImage && (
+      <Image
+        src={study.headerImage}
+        alt={ui.header(study.name)}
+        width={1600}
+        loading="eager"
+        class="mb-4 h-48 w-full rounded-lg object-cover md:aspect-11/4 md:h-auto"
+      />
+    )
+  }
+  <div
+    class:list={[
+      side ? 'grid gap-6 lg:items-stretch' : 'contents',
+      // A landscape tablet needs a wider column than a phone.
+      video && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]',
+      tablet && !narrow && 'lg:grid-cols-2',
+      tablet && narrow && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]',
+    ]}
+  >
+    {
+      video && (
+        <div
+          class="flex items-center justify-center rounded-lg px-6 py-8 lg:order-last"
+          style={`background: ${video.bg ?? 'var(--color-surface-raised)'}`}
+        >
+          <div class="aspect-9/19 w-full max-w-44 overflow-hidden rounded-4xl border-4 border-neutral-700 bg-placeholder shadow-2xl md:max-w-52">
+            <video data-hero-video src={video.src} poster={video.poster} autoplay muted loop disablepictureinpicture playsinline preload="auto" class="size-full object-cover" />
+          </div>
+        </div>
+      )
+    }
+    {
+      tablet && bare && (
+        <div class="overflow-hidden rounded-lg bg-placeholder lg:order-last lg:self-center">
+          <Image src={tablet.image} alt={tablet.alt} width={1600} loading="eager" class="block h-auto w-full" />
+        </div>
+      )
+    }
+    {
+      tablet && !bare && (
+        <div
+          class="flex items-center justify-center rounded-lg px-5 py-8 lg:order-last"
+          style={`background: ${tablet.bg ?? 'var(--color-surface-raised)'}`}
+        >
+          <div class:list={['w-full overflow-hidden border-neutral-800 bg-placeholder shadow-2xl', frame]}>
+            {tablet.video ? (
+              <video
+                data-hero-video
+                src={tablet.video}
+                poster={tabletPoster}
+                aria-label={tablet.alt}
+                width={tablet.image.width}
+                height={tablet.image.height}
+                autoplay
+                muted
+                loop
+                disablepictureinpicture
+                playsinline
+                preload="auto"
+                class="block h-auto w-full"
+              />
+            ) : (
+              <Image src={tablet.image} alt={tablet.alt} width={device === 'phone' ? 600 : 1200} loading="eager" class="block h-auto w-full" />
+            )}
+          </div>
+        </div>
+      )
+    }
+    <div class="flex flex-col justify-end gap-4">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <p class="text-xl leading-tight text-ink-muted">{study.year}</p>
+          <span class="rounded-full bg-chip px-2 py-0.5 text-sm text-chip-ink">{study.tag}</span>
+        </div>
+        <h1 class="text-4xl leading-tight font-medium md:text-6xl">{study.name}</h1>
+        <p class="text-xl leading-tight">{study.title}</p>
+      </div>
+      <dl class:list={['mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3', !side && 'lg:grid-cols-5', tablet && !narrow && 'lg:grid-cols-2']}>
+        {
+          study.meta.map((m) => (
+            <div class="flex flex-col gap-1.5 rounded-lg bg-surface-raised p-4">
+              <dt class="text-xs font-medium tracking-widest text-ink-muted">{m.label}</dt>
+              <dd class="text-sm leading-tight font-medium">{m.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+  <p class="text-base leading-snug">{study.summary}</p>
+</section>
+
+<script>
+  // Header recording: autoplays and loops, and only pauses while it's scrolled out of view.
+  // (No pausing on document.visibilityState: some embedded browsers report "hidden" while the page is on
+  // screen, which left the video frozen on its poster. Browsers already throttle background tabs.)
+  for (const v of document.querySelectorAll<HTMLVideoElement>('video[data-hero-video]')) {
+    v.loop = true;
+    v.muted = true;
+    const play = () => {
+      if (v.ended) v.currentTime = 0;
+      v.play().catch(() => {});
+    };
+    new IntersectionObserver(([entry]) => (entry.isIntersecting ? play() : v.pause()), { threshold: 0.1 }).observe(v);
+    play();
+  }
+</script>
+
+<style>
+  /* Never show the browser's play button over the paused recording (iOS Safari). */
+  video[data-hero-video]::-webkit-media-controls,
+  video[data-hero-video]::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+  }
+</style>

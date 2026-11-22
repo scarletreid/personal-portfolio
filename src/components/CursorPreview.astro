@@ -1,0 +1,68 @@
+---
+// Floating image that follows the mouse while hovering any element with
+// a `data-preview="<image url>"` attribute. Mouse-only; hidden on touch.
+---
+
+<div
+  data-cursor-preview
+  class="pointer-events-none fixed top-0 left-0 z-50 hidden w-60 overflow-hidden rounded-2xl opacity-0 shadow-2xl shadow-black/50 transition-[opacity,scale] duration-200 ease-out data-visible:opacity-100 data-visible:scale-100 scale-90 md:pointer-fine:block"
+  aria-hidden="true"
+>
+  <img alt="" class="block aspect-3/2 w-full object-cover" />
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-cursor-preview]');
+  const img = box?.querySelector('img');
+
+  // Desktop only: hidden below the md breakpoint and on touch screens.
+  if (box && img && matchMedia('(pointer: fine)').matches) {
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const OFFSET = 24; // gap between cursor and image
+    const EASE = 0.18; // follow smoothing (1 = no lag)
+    let targetX = 0;
+    let targetY = 0;
+    let x = 0;
+    let y = 0;
+    let frame = 0;
+
+    const place = () => {
+      // Flip to the other side of the cursor near the right/bottom edges.
+      const w = box.offsetWidth;
+      const h = box.offsetHeight;
+      const left = targetX + OFFSET + w > innerWidth ? targetX - OFFSET - w : targetX + OFFSET;
+      const top = Math.min(targetY + OFFSET, innerHeight - h - 8);
+      if (reduceMotion) {
+        x = left;
+        y = top;
+      } else {
+        x += (left - x) * EASE;
+        y += (top - y) * EASE;
+      }
+      box.style.translate = `${x}px ${y}px`;
+      frame = Math.abs(left - x) + Math.abs(top - y) > 0.5 ? requestAnimationFrame(place) : 0;
+    };
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      targetX = e.clientX;
+      targetY = e.clientY;
+
+      const src = (e.target as Element).closest<HTMLElement>('[data-preview]')?.dataset.preview;
+      if (!src) {
+        box.removeAttribute('data-visible');
+        return;
+      }
+      if (!box.hasAttribute('data-visible')) {
+        // Appear right at the cursor instead of sliding in from the last spot.
+        x = targetX + OFFSET;
+        y = targetY + OFFSET;
+        box.setAttribute('data-visible', '');
+      }
+      if (img.getAttribute('src') !== src) img.src = src;
+      if (!frame) frame = requestAnimationFrame(place);
+    });
+
+    document.documentElement.addEventListener('pointerleave', () => box.removeAttribute('data-visible'));
+  }
+</script>

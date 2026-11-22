@@ -1,0 +1,48 @@
+{
+  "output": "src/assets/cases/online-order/final/back-v1.png",
+  "size": "1800x1150",
+  "bg": "#0a1233",
+  "glows": [
+    {
+      "x": 0.1,
+      "y": 0.15,
+      "r": 0.28,
+      "color": "#1c3d9e",
+      "opacity": 0.55
+    },
+    {
+      "x": 0.5,
+      "y": 0.25,
+      "r": 0.32,
+      "color": "#173080",
+      "opacity": 0.45
+    },
+    {
+      "x": 0.92,
+      "y": 0.9,
+      "r": 0.3,
+      "color": "#1c3d9e",
+      "opacity": 0.5
+    }
+  ],
+  "phones": [
+    {
+      "src": "src/assets/cases/online-order/prototypes/pc-4-menu.webp",
+      "device": "browser",
+      "x": 0.385,
+      "y": 0.47,
+      "h": 0.66,
+      "rot": 0,
+      "z": 1
+    },
+    {
+      "src": "src/assets/cases/online-order/prototypes/mobile-2-accept.webp",
+      "island": false,
+      "x": 0.84,
+      "y": 0.55,
+      "h": 0.8,
+      "rot": 0,
+      "z": 2
+    }
+  ]
+}

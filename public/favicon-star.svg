@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <!-- Tab icon: the yellow four-point star from the About Me label on a rust-brown circle. -->
+  <circle cx="10" cy="10" r="10" fill="#7c311e"/>
+  <path transform="translate(10 10) scale(0.64) translate(-10 -10)" d="M10 0.833334C10.8333 6 14 9.16667 19.1667 10C14 10.8333 10.8333 14 10 19.1667C9.16667 14 6 10.8333 0.833334 10C6 9.16667 9.16667 6 10 0.833334Z" fill="#E0A020"/>
+</svg>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectFolders from '../../components/ProjectFolders.astro';
+import { site } from '../../data/projects';
+import { langOf, langParams, t } from '../../i18n';
+
+export const getStaticPaths = () => langParams.map((params) => ({ params }));
+
+const ui = t(langOf(Astro.url));
+---
+
+<BaseLayout>
+  <header class="flex shrink-0 items-start justify-between px-5 pt-4 pb-4 text-3xl md:h-26 md:pt-5 md:pr-2 md:pb-0 md:text-4xl">
+    <h1>{ui.works} ✸</h1>
+    <span>{site.yearRange}</span>
+  </header>
+  <ProjectFolders />
+</BaseLayout>

@@ -1,0 +1,201 @@
+SMART PURCHASING  (2026 · AI Purchasing)
+============================================================
+
+TITLE
+  Turning AI milk-order recommendations into clear decisions for cafés and drink shops
+
+HEADER IMAGE ALT
+  The SmartHub back-office overview: order and sales figures, a daily order chart, orders
+  to confirm and AI suggestions.
+
+META
+  GOAL: Guide users to order without waste, using AI
+  USERS: A milk supplier and its cafés & drink shops
+  ROLE: UX/UI Designer, all pages
+  TEAM: Me + 1 engineer
+  TIMELINE: Nov 1 – 13, 2026
+  TOOLS: Claude, Claude Design, Figma MCP, Claude Code
+
+SUMMARY
+  A client project for a milk supplier whose downstream customers are cafés and drink
+  shops. AI recommends how much each shop should order, based on how much it used and how
+  much it usually orders, so less product goes to waste. Our company had started with a
+  basic layout that ran the AI, but it was flooded with information and gave no direction
+  on what to do next. Working with one engineer, I redesigned all the pages on both sides,
+  the supplier’s and the shops’, to make them readable and to turn each recommendation
+  into a clear decision and action. I explored with Claude and Claude Design, moved
+  designs through the Figma MCP, and used Claude Code to change the layout directly in the
+  system.
+
+------------------------------------------------------------
+SECTION 1: Research
+------------------------------------------------------------
+
+Overview:
+  The first version already ran the AI, but nobody had designed how people would read it.
+  I used the system first-hand, without asking anyone to teach me, and found it so hard to
+  follow that I had to go back to the team for explanations.
+
+[research]
+  1. First-Hand Testing  (Self-testing)
+     I used every page without a guide. On purchase suggestions, a long formula explained
+     each number and seven columns looked equally important, so I couldn’t tell which one
+     to act on. The demand forecast opened with model terms like WAPE and BIAS, then a
+     wide table of numbers. Both showed what the AI calculated, but never what to do next.
+     Image alt: Two old pages with problem spots outlined. Purchase suggestions: a long
+     formula sentence and seven number columns with the same weight. Demand forecast:
+     summary cards with terms like WAPE and BIAS, and a wide table of numbers with no
+     clear next step.
+
+[research]
+  1. Team Interview  (Interviews)
+     I talked with our engineer, who also acted as PM. He explained what the client had
+     asked for and what he had built so far. Showing everything at once sounded better,
+     but it overwhelmed people and made the learning curve steep: the system needed to
+     give a next action, or at least guide the user on what to do. AI was good for ideas,
+     but as the people building the system we understood the context better, so the design
+     had to be iterated from the supplier’s point of view.
+
+[findings]
+  1. Insight: Too much text.
+     What I saw: Long formula sentences and rows of numbers on every page.
+     Design decision: Keep only the words that help the decision.
+  2. Insight: No sense of what matters most.
+     What I saw: Every number had the same weight, so the important one didn’t stand out.
+     Design decision: Make the key number, like the suggested amount, the most visible.
+  3. Insight: Technical names users don’t understand.
+     What I saw: Labels like WAPE, BIAS and 涵蓋需求 came from the AI model, not from how a
+     shop owner talks.
+     Design decision: Rename everything in plain words a shop owner already uses.
+  4. Insight: No decision to guide the user.
+     What I saw: Even using it first-hand, I had to ask the team what to do next.
+     Design decision: Lead each page to one clear action, like confirm or adjust.
+
+------------------------------------------------------------
+SECTION 2: Experimentation
+------------------------------------------------------------
+
+Overview:
+  After two quick paper sketches, I explored most directions in Claude Design, iterating
+  until I found the one I wanted, and finished the details in Figma.
+
+[carousel]
+  1. Admin Overview
+     I worked out the **colors and style** on the supplier’s admin overview first. It
+     started in green and gray, moved to **warm coffee browns** that suit a milk supplier
+     and its cafés, and ended with a light page where **only today’s work stands out** in
+     one dark panel: orders to confirm and AI suggestions.
+  2. Downstream: Home
+     I wanted **a table where shops see everything at once**: **how their stock is**,
+     **when the next delivery comes**, and **how long the stock will last**. Each row is a
+     product and each column a day, so a shop can tell at a glance what runs out before
+     the next delivery.
+  3. Downstream: Products
+     I looked for a way to make **the AI’s suggested quantity easy to review** before
+     adding it to the cart, while also showing **how many are already on the way**, so
+     shops **don’t order the same product twice**.
+  4. Downstream: Order History
+     An order is sometimes **sent in batches**. I wanted shops to see clearly **which
+     product**, **how many have arrived**, and **a record of which batch was sent** and
+     when. I compared two layouts, one card per batch or a count per product that opens
+     its batches, and kept the second.
+
+------------------------------------------------------------
+SECTION 3: Prototyping
+------------------------------------------------------------
+
+Overview:
+  Prototyped in Figma for both sides: the supplier’s back office, where AI suggestions are
+  reviewed, and the shops’ mobile ordering, where they become orders. Every page leads to
+  one clear next step.
+
+[media-tabs]
+  Tab 1: Overview
+     The supplier’s home opens with **what needs doing today**: orders waiting for
+     confirmation, urgent ones first, and AI purchase suggestions with **how many days
+     until each product runs out**.
+  Tab 2: Purchase Suggestions
+     Pick a supplier and see each product’s amount, with the **rule-based and AI numbers
+     side by side**. Open a product to see why: the calculation laid out as **one simple
+     formula**.
+       Step 1: Pick a supplier; each product shows the amount, with the rule and AI
+       numbers
+       Step 2: Open a product to see why, as one simple formula
+  Tab 3: Order Reminders
+     Shops that should order soon are grouped by store, each item tagged low stock or
+     overdue, with the suggested amount and date, and **a Contact button to act on it**.
+       Step 1: Shops that should order soon, grouped by store, with a Contact button
+       Step 2: See the stock estimate behind every reminder
+  Tab 4: Differences
+     Where a shop ordered more or less than the AI suggested, the difference is **labeled
+     in plain words** and **confirmed with one tap**.
+  Tab 5: Downstream User Page
+     A **week view** shows which items will run out and when deliveries come, with a
+     countdown to the order cutoff and **one button to add every AI suggestion** to the
+     cart. Products show the AI suggestion, and orders show **what has arrived**, with
+     batched deliveries listed one by one.
+       Step 1: The week view shows what runs out and when; add every AI suggestion in one
+       tap
+       Step 2: Each product shows what’s on the way and the AI suggestion
+       Step 3: The order shows what has arrived, batch by batch
+
+------------------------------------------------------------
+SECTION 4: Before & After
+------------------------------------------------------------
+
+Overview:
+  The same pages in the first AI-generated layout and after the redesign.
+
+[compare-tabs]
+  Tab 1: Overview
+     Before: The first overview was filled with charts and numbers, but none of it said
+     what needed doing, or whether anyone wanted to see it at all.
+     After: The new overview opens with today’s work: orders waiting for confirmation,
+     urgent ones first, and AI suggestions with how many days are left before each product
+     runs out.
+  Tab 2: Purchase Suggestions
+     Before: A long formula sentence and seven number columns with the same weight, for
+     every supplier.
+     After: One amount per product to confirm, with the rule-based and AI numbers side by
+     side; the calculation is one tap away.
+  Tab 3: Differences
+     Before: Summary numbers like an anomaly rate, then a long table to read through
+     before acting.
+     After: Plain-word labels (more, less, no AI suggestion, not ordered), tabs to filter
+     by type, and a Confirm button on every row.
+
+------------------------------------------------------------
+SECTION 5: Final Design
+------------------------------------------------------------
+
+Overview:
+  The finished back office and downstream user page, redesigned around how the AI is
+  shown. Every suggestion comes with its circumstances and a clear next decision: shops
+  see the AI amount next to what is already on the way, the supplier sees exactly how the
+  AI got its number, and every gap between the AI and the real order is labeled in plain
+  words and confirmed with one tap.
+
+[collage]
+  Hero alt: The back-office overview on a tablet beside the downstream user page’s home on
+  a phone, with its AI restock week calendar, on dark brown.
+  1. A product in the store app: Jasmine green tea with a quantity stepper, 4 cases
+  already on the way, and an AI suggestion of 2 cases with an info button.
+  2. Why the AI suggests 654 cases of oat milk: rule 588 vs AI 654 (+11%), then daily use
+  48.6 × 10 days + 94 ordered + 74 safety stock = 654.
+  3. Differences: for each product, the AI suggestion next to the real order, tagged
+  ordered too much (+6), too little (−9), no AI suggestion, or suggested but not ordered.
+
+------------------------------------------------------------
+WRAP-UP
+------------------------------------------------------------
+  This was a client project with only two weeks to show a working prototype, and it’s
+  still ongoing, so there are no results or client feedback yet. What I’ve learned so far:
+  designing with AI works best when I give it clear instructions and tell it exactly what
+  to focus on; then it turns out the result I have in mind. AI sped up my iteration and
+  testing, letting me try many layouts quickly, but it sometimes got stuck before reaching
+  the best solution, so some areas still needed manual work. The structure is my own: I
+  relaid out every page around tables and clear decisions so the numbers are easy to read.
+  I’m happy with the dashboard, but on the rest of the system the colors and style were
+  recommended by AI, and they feel like many other systems. With more time, I would refine
+  those pages so the system feels more like its own, and make it even easier to use while
+  keeping it clean.

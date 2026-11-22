@@ -1,0 +1,40 @@
+---
+// Underlined tabs. Put one element per tab in the slot, each with `data-tab-panel`,
+// in the same order as `labels`; the first is shown initially.
+interface Props {
+  labels: string[];
+}
+const { labels } = Astro.props;
+---
+
+<div class="flex flex-col gap-3.75" data-tabs>
+  <div role="tablist" class="flex gap-2.5 overflow-x-auto [scrollbar-width:none]">
+    {
+      labels.map((label, i) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          class="shrink-0 cursor-pointer border-b-3 border-transparent px-5 pb-3.5 text-lg leading-tight whitespace-nowrap text-ink/60 transition-colors hover:text-accent aria-selected:border-primary aria-selected:text-ink md:text-xl"
+          data-tab
+        >
+          {label}
+        </button>
+      ))
+    }
+  </div>
+  <slot />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>(':scope > [role=tablist] [data-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>(':scope > [data-tab-panel]')];
+    const select = (index: number) => {
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === index)));
+      panels.forEach((p, i) => (p.hidden = i !== index));
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
+    select(0);
+  });
+</script>

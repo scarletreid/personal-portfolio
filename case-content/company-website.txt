@@ -1,0 +1,190 @@
+COMPANY OFFICIAL WEBSITE  (2024 · Web Design)
+============================================================
+
+TITLE
+  One website that explains three very different businesses, and leaves an impression
+
+HEADER IMAGE ALT
+  The new homepage: “40 years of experiences” on a black, flowing background, with the
+  three product fields as buttons.
+
+META
+  GOAL: Explain the company and its products clearly, and leave an impression
+  USERS: Business customers (B2B) looking for our systems
+  ROLE: UX/UI Designer and front-end developer
+  TEAM: Solo project
+  TIMELINE: Jun 4 – Oct 23, 2024
+  TOOLS: Figma, VS Code, Astro, Tailwind
+
+SUMMARY
+  A redesign of my company’s official website, with more complete content. We sell our
+  systems to businesses (B2B), and the company works in three quite different fields:
+  government accounting, distribution (流通) and smart agriculture. Smart agriculture has
+  its own website, so the official site gives it a short introduction and focuses on the
+  rest. The site had to be visual and detailed enough to explain every product, keep the
+  three fields easy to tell apart, and still leave an impression. I designed it in Figma
+  and built it myself with Astro and Tailwind; it’s live, and I keep adding pages, like
+  the news page, now with AI helping to speed up the coding.
+
+------------------------------------------------------------
+SECTION 1: Research
+------------------------------------------------------------
+
+Overview:
+  The old site was built in plain HTML and CSS. Nobody had complaints beyond “it’s old”,
+  so I reviewed it page by page myself, and looked at how other tech companies present
+  their products.
+
+[research]
+  1. Reviewing the Old Site  (Self-testing)
+     Each product or division, like POS, government or agriculture, opened a separate site
+     with a different navbar, so the only way back was the back button or the logo. Pages
+     were all text, with no product pictures, little about what each product does, and a
+     heavy load time.
+     Image alt: Three long pages of the old site: the home page with a blue tech banner
+     and product photo cards, the 團購 group-buying page, and the 享訂 online ordering page.
+  2. Other Company Websites  (Competitor)
+     Most company websites use a white page with blue, so a basic layout in those colors
+     blends in and leaves no impression. Our logo is blue, so blue had to stay, which
+     meant the impression had to come from the layout and visuals instead.
+     Image alt: Websites of other tech companies, for reference.
+
+[findings]
+  1. Insight: Every product jumped to a different site.
+     What I saw: POS, government and agriculture each opened their own site with a
+     different navbar; the page structure changed, and only the back button or the logo
+     led back.
+     Design decision: One site with one navbar, and every product page on the same
+     structure.
+  2. Insight: All text, nothing to see.
+     What I saw: No product pictures and few of our own photos, so nothing convinced a
+     visitor at a glance.
+     Design decision: Lead each page with product and company visuals, and keep the text
+     short.
+  3. Insight: Functions weren’t explained.
+     What I saw: Product pages said little about what each system actually does.
+     Design decision: Give every product a clear section on its main functions.
+  4. Insight: It looked like any other company site.
+     What I saw: A basic structure in white and blue, seen everywhere, that left no
+     impression.
+     Design decision: Keep the logo’s blue, but make the layout and visuals memorable.
+  5. Insight: Slow to load, hard to update.
+     What I saw: Google PageSpeed scored the old site 39 on mobile and 48 on desktop; on a
+     phone, the main content took 14.3 s to appear, and the layout kept shifting as it
+     loaded. Plain HTML and CSS also made every change manual.
+     Design decision: Rebuild with Astro for fast loading and reusable components, and
+     Tailwind for a consistent layout.
+
+------------------------------------------------------------
+SECTION 2: Experimentation
+------------------------------------------------------------
+
+Overview:
+  I sketched the site section by section on paper, trying several layouts for each, then
+  designed it in Figma and tried versions of the key sections there before building it.
+
+[carousel]
+  1. Homepage
+     Ideas for showing our products on the home page. **Tabs switch between situations,
+     like golf or dining, and only the background changes**, so one section shows how the
+     same systems fit many kinds of business.
+  2. Department Introduction
+     Layouts for introducing each department, here restaurants. **Every department shares
+     one structure, with its products as cards**, so the fields look related but are easy
+     to tell apart.
+  3. Product Page
+     One structure for every product, here 團購 (group buying): **a brief overview, the
+     problems it solves, what you get, then the price**. Every product page follows the
+     same order, so visitors never get lost.
+  4. Our Clients
+     Eight ways to show the companies we work with: a scrolling row, a grid, circles and
+     more. **For a B2B company, the clients are the proof**, so they needed a section
+     that’s easy to scan.
+  5. Government Subsidy
+     Versions of the subsidy banner. **The key numbers, 50% and up to 100,000, come first
+     and largest**, with a clear button to the details.
+
+[carousel]
+  1. Early Homepage
+     An early direction with purple gradients and line art, then **a row of client logos
+     as proof**, and product cards with each product’s screen. The later versions kept the
+     logos and cards, and moved the products into the first screen.
+  2. Homepage Hero
+     Three versions of the first screen, with flowing tubes or a dotted wave behind “40
+     years of experiences”. **The three fields stay on the right as large buttons in every
+     version**, so visitors can go straight to theirs.
+  3. Product Page: 享訂
+     Three ways to show the problems a restaurant faces before the solution: tags in a
+     row, tags in a speech box, or a red list like a draining battery. **Problems first,
+     then “let us help you solve them” (讓我們幫你解決)**.
+  4. Product Page: POS
+     The POS page follows the same structure: **the device and two buttons up top**, then
+     each key function with a screenshot beside a short explanation.
+  5. Pricing
+     Four layouts for the plans: cards, stacked rows, or one full table. **The price
+     changes with the number of orders each month**, so every version lets visitors pick
+     their range first, and the one-time setup fee sits on its own.
+
+------------------------------------------------------------
+SECTION 3: Prototyping
+------------------------------------------------------------
+
+Overview:
+  [Prototyping: the key pages.]
+
+------------------------------------------------------------
+SECTION 4: Before & After
+------------------------------------------------------------
+
+Overview:
+  The old site next to the redesign. Drag the slider to compare.
+
+[compare-tabs]
+  Tab 1: Homepage
+     Before: A blue tech banner with a general slogan, 科技引領未來, and four tags, like many
+     other company sites. The products came after, as stock photos with one line each.
+     After: A black, flowing homepage that leads with 40 years of experience and the
+     numbers behind it, with buttons straight to the three fields.
+  Tab 2: Product Page
+     Before: Each product opened with a full-screen stock photo and a title, here the
+     e-invoice center (電子加值中心), with nothing showing what the system looks like or does.
+     After: Every product page now opens with a short headline and the system itself on a
+     laptop, with its key functions called out around it.
+
+------------------------------------------------------------
+SECTION 5: Final Design
+------------------------------------------------------------
+
+Overview:
+  The finished site leads with a black, flowing homepage that says “40 years of
+  experiences” and sends visitors straight to the three fields. Every product page follows
+  the same structure, and each page is designed for the phone as carefully as for the
+  computer.
+
+[collage]
+  Hero alt: The homepage on a desktop browser and a phone, on deep blue: “40 years of
+  experiences”, 99+ clients, and buttons for the three product fields.
+  1. The IFA smart accounting product page: a short headline, then the system on a laptop
+  with its key functions called out.
+  2. The government subsidy page: 50% subsidy, up to NT$100,000, with the application
+  dates and a clear apply button.
+
+------------------------------------------------------------
+WRAP-UP
+------------------------------------------------------------
+  The website is the front of our company image. The old one made us look like a company
+  that had stopped moving, with no news and no updates, when we are still running,
+  improving and following the trends. I wanted the new site to show a professional company
+  with more than 40 years of experience. The hardest part came first: understanding the
+  old site, then working out how to simplify it, and giving every product the same
+  structure so it’s easy to maintain. Throughout, I had to balance visuals and content,
+  and keep the site just as impressive on a phone as on a computer. Building it myself
+  meant learning Astro and Tailwind; I knew basic CSS, but a new framework was a steep
+  learning curve at first, and once I got through it, it sped my work up a lot. I also
+  challenged myself with animation, working out the effects I wanted with ChatGPT, then
+  writing the code in myself. Since launch, most feedback has been about updating prices
+  and content, which the new component structure now makes quick to do. More than a year
+  after launch, the site is still being updated, mostly the wording for SEO, and with AI,
+  that website work has become much faster. Given more time, I would add an animation to
+  each system’s introduction, to show how easy each product is to use, and keep improving
+  the interaction and animation across the site.

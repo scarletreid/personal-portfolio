@@ -1,0 +1,133 @@
+---
+import ArrowIcon from './ArrowIcon.astro';
+import { projectsFor } from '../data/projects';
+import { href, langOf, t } from '../i18n';
+
+const lang = langOf(Astro.url);
+const ui = t(lang);
+const projects = projectsFor(lang);
+---
+
+{/*
+  Black behind the stack, starting below the first tab row (+16px so the first folder's
+  rounded corners still show): no gray peeks through while folders resize on switch.
+*/}
+<div
+  class="flex flex-1 flex-col bg-[linear-gradient(to_bottom,transparent_3.6875rem,var(--color-surface)_3.6875rem)]"
+  data-folders
+>
+  {
+    projects.map((p, i) => (
+      <section
+        class:list={[
+          'folder group relative flex flex-col transition-[flex-grow] duration-300 ease-out not-first:-mt-10.75 data-open:grow',
+          i % 2 === 0 ? '[--folder-bg:var(--color-surface)]' : '[--folder-bg:var(--color-primary)]',
+        ]}
+        style={`--tab-offset:${p.tabOffset}px`}
+        data-open={i === 0 ? '' : undefined}
+      >
+        {/*
+          The spacer sets the tab's offset. It shrinks when space runs out, so the tab
+          never pushes past the right edge; pr-9 / min-w-9 leave room for the slanted sides.
+          Mobile: tabs sit at the left.
+        */}
+        <div class="flex h-10.75 pr-9">
+          <span class="min-w-9 basis-0 md:basis-(--tab-offset)" aria-hidden="true"></span>
+          <h2 class="relative shrink-0">
+            <button
+              type="button"
+              class="tab relative isolate flex h-full cursor-pointer items-baseline gap-2 px-4 pt-3 text-sm whitespace-nowrap min-[25rem]:text-base md:gap-2.5 md:px-6 md:text-xl"
+              aria-expanded={i === 0 ? 'true' : 'false'}
+              aria-controls={`folder-${p.slug}`}
+              data-preview={p.image}
+            >
+              {p.name}
+              <span class="text-xs md:text-base">({p.year})</span>
+            </button>
+          </h2>
+        </div>
+
+        <div
+          id={`folder-${p.slug}`}
+          data-preview={p.image}
+          class="h-14 min-h-14 overflow-hidden max-md:group-[:last-child:not([data-open])]:h-18 max-md:group-[:last-child:not([data-open])]:min-h-18 bg-(--folder-bg) md:rounded-t-2xl transition-[flex-grow,min-height] duration-300 ease-out group-data-open:min-h-fit group-data-open:grow md:group-data-open:min-h-73.25"
+        >
+          {/* Bottom padding clears the next folder's tab, which overlaps this body by its height. */}
+          <div class="invisible px-5 pt-5 pb-15 opacity-0 transition-opacity duration-300 group-data-open:visible group-data-open:opacity-100 md:p-8">
+            <div class="flex items-start justify-between gap-6">
+              <div class="max-w-120">
+                <span class="inline-block rounded-full bg-chip px-2 py-0.5 text-sm text-chip-ink">{p.tag}</span>
+                <p class="mt-3 text-xl leading-tight md:text-3xl">{p.title}</p>
+              </div>
+              <a href={href(lang, `/cases/${p.slug}`)} class="flex shrink-0 items-center gap-2 text-base hover:text-accent md:text-2xl">
+                {ui.details} <ArrowIcon class="h-2 w-5 md:h-2.5 md:w-7" />
+              </a>
+            </div>
+            {/* On touch screens there's no cursor preview, so show the image in the folder. */}
+            <img
+              src={p.image}
+              alt=""
+              loading="lazy"
+              class="mt-4 aspect-2/1 w-full rounded-lg object-cover md:hidden"
+            />
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  /* Folder tab: top width = button box; slanted sides flare out ~36px (40deg) at the bottom. */
+  .tab {
+    background: var(--folder-bg);
+    border-radius: 1rem 1rem 0 0;
+  }
+  .tab::before,
+  .tab::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    width: 60%;
+    z-index: -1;
+    background: var(--folder-bg);
+    transform-origin: top;
+  }
+  .tab::before {
+    left: 0;
+    border-top-left-radius: 1rem;
+    transform: skewX(-40deg);
+  }
+  .tab::after {
+    right: 0;
+    border-top-right-radius: 1rem;
+    transform: skewX(40deg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-folders]').forEach((root) => {
+    const folders = [...root.querySelectorAll<HTMLElement>('.folder')];
+    const open = (folder: HTMLElement) => {
+      if (folder.hasAttribute('data-open')) return;
+      folders.forEach((f) => {
+        const isOpen = f === folder;
+        f.toggleAttribute('data-open', isOpen);
+        f.querySelector('.tab')?.setAttribute('aria-expanded', String(isOpen));
+      });
+    };
+    folders.forEach((folder) => {
+      // Listen on the tab and body, not the section: the section's box also
+      // spans the empty space beside the tab, which visually belongs to the folder above.
+      folder.querySelectorAll('.tab, [id^="folder-"]').forEach((el) => {
+        el.addEventListener('pointerenter', (e) => {
+          if ((e as PointerEvent).pointerType === 'mouse') open(folder);
+        });
+      });
+      // Touch and keyboard fallbacks.
+      const tab = folder.querySelector('.tab');
+      tab?.addEventListener('click', () => open(folder));
+      tab?.addEventListener('focus', () => open(folder));
+    });
+  });
+</script>

@@ -1,0 +1,200 @@
+---
+import ArrowIcon from '../../ArrowIcon.astro';
+import { getImage } from 'astro:assets';
+import type { Slide } from '../../../data/case-types';
+import MediaFrame from '../ui/MediaFrame.astro';
+
+interface Props {
+  slides: Slide[];
+}
+const { slides } = Astro.props;
+import { langOf, t as tr } from '../../../i18n';
+const ui = tr(langOf(Astro.url));
+const n = slides.length;
+// Large versions for the zoomed view (only downloaded when opened).
+const zoomed = await Promise.all(slides.map((s) => (s.image ? getImage({ src: s.image, width: 2400 }) : undefined)));
+
+// Every slide's image is a print in one stack; the script poses them (front / back / hidden).
+// Each print keeps its image's own proportions (--ar), as large as the stage allows.
+// Explicit width and height + auto margins centre it; no translate, which GSAP would fold
+// into its own transform.
+const card = [
+  'absolute inset-0 m-auto -rotate-4 overflow-hidden rounded-lg shadow-xl shadow-black/40',
+  '[--w:min(calc(100cqw-2.5rem),calc((var(--stage-h)-1.75rem)*var(--ar)))] h-[calc(var(--w)/var(--ar))] w-(--w)',
+  'not-data-front:pointer-events-none',
+];
+const ratio = (s: Slide) => (s.image ? s.image.width / s.image.height : 4 / 3);
+const roundButton =
+  'flex size-12.5 cursor-pointer items-center justify-center rounded-full bg-surface-raised text-xl transition-colors hover:bg-primary';
+---
+
+<div class="flex flex-col gap-7.5 overflow-hidden rounded-2xl bg-panel px-5 py-6" data-carousel>
+  {/*
+    Loose prints: the current slide's image on top (click to zoom), the previous top
+    print peeking out behind it, the rest hidden at the back.
+  */}
+  <div class="@container relative isolate h-(--stage-h) shrink-0 [--stage-h:15rem] md:[--stage-h:22rem]">
+    {
+      slides.map((s, i) =>
+        s.image ? (
+          <button
+            type="button"
+            class:list={[card, 'cursor-zoom-in', i > 1 && 'opacity-0']}
+            style={`z-index:${n - i}; --ar:${ratio(s)}`}
+            aria-label={ui.zoomIn(s.title)}
+            data-card
+            data-front={i === 0 ? '' : undefined}
+            data-zoom-src={zoomed[i]?.src}
+            data-zoom-alt={s.title}
+          >
+            <MediaFrame image={s.image} alt={s.title} class="size-full bg-neutral-700 object-contain!" />
+          </button>
+        ) : (
+          <div
+            class:list={[card, i > 1 && 'opacity-0']}
+            style={`z-index:${n - i}; --ar:${ratio(s)}`}
+            data-card
+            data-front={i === 0 ? '' : undefined}
+          >
+            <MediaFrame alt={`${s.title} (image coming soon)`} class="size-full bg-neutral-50!" />
+          </div>
+        ),
+      )
+    }
+  </div>
+
+  <div class="flex flex-col gap-2.5">
+    {
+      slides.map((s, i) => (
+        <div class="flex flex-1 flex-col gap-2.5" hidden={i !== 0} data-slide-text>
+          <h3 class="text-xl leading-tight">{s.title}</h3>
+          {/* **Main point** in a description is shown in the bright accent color. */}
+          <p class="text-base leading-tight">
+            {s.description
+              .split(/\*\*(.+?)\*\*/)
+              .map((part, j) => (j % 2 ? <strong class="font-medium text-accent">{part}</strong> : part))}
+          </p>
+        </div>
+      ))
+    }
+    <div class="flex items-center justify-end gap-2.5">
+      <button type="button" class={roundButton} aria-label={ui.previousSlide} data-slide-prev>
+        <ArrowIcon direction="left" class="h-2 w-5" />
+      </button>
+      <p class="text-xl text-ink-faint tabular-nums" aria-live="polite">
+        <span data-slide-index>1</span>/{n}
+      </p>
+      <button type="button" class={roundButton} aria-label={ui.nextSlide} data-slide-next>
+        <ArrowIcon class="h-2 w-5" />
+      </button>
+    </div>
+  </div>
+
+  <dialog
+    class="m-auto max-h-none max-w-none bg-transparent p-0 opacity-0 transition-[opacity,scale,overlay,display] transition-discrete duration-300 backdrop:bg-black/85 open:scale-100 open:opacity-100 starting:open:scale-95 starting:open:opacity-0"
+    aria-label={ui.zoomedImage}
+    data-zoom-dialog
+  >
+    <img alt="" class="block max-h-[88svh] max-w-[92vw] cursor-zoom-out object-contain" data-zoom-img />
+    <button
+      type="button"
+      class="fixed top-4 right-4 flex size-11 cursor-pointer items-center justify-center rounded-full bg-surface-raised text-xl text-ink"
+      aria-label={ui.close}
+    >
+      ✕
+    </button>
+  </dialog>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // Poses on top of the card's -rotate-4. The back print is tilted the other way
+  // (net rotate-4) so its corners peek out from behind the top one.
+  const FRONT = { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, zIndex: 3 };
+  const BACK = { x: 0, y: 0, rotation: 8, scale: 1, opacity: 1, zIndex: 2 };
+  const HIDDEN = { ...BACK, opacity: 0, zIndex: 1 };
+  const FAST = 3; // speed-up while catching up on clicks made mid-shuffle
+  const MAX_QUEUE = 3;
+
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-card]')];
+    const text = [...root.querySelectorAll<HTMLElement>('[data-slide-text]')];
+    const index = root.querySelector('[data-slide-index]');
+    const n = cards.length;
+    let current = 0; // the print on top
+    let back = n > 1 ? 1 : -1; // the print peeking out behind it
+    let tl: gsap.core.Timeline | null = null;
+    let queued = 0; // clicks made while a shuffle is still playing (+ next, - previous)
+
+    cards.forEach((c, i) => gsap.set(c, i === current ? FRONT : i === back ? BACK : HIDDEN));
+
+    // Paper shuffle.
+    // Next: the top print slides out to the right, then tucks in behind the stack while
+    //   the print behind it rises to the top.
+    // Previous: the reverse; the print behind slides out to the left and lands on top
+    //   while the old top print settles in behind.
+    // Clicking again mid-shuffle speeds it up and queues the next one.
+    const go = (step: number, fast = false) => {
+      if (tl) {
+        queued = Math.max(-MAX_QUEUE, Math.min(MAX_QUEUE, queued + step));
+        tl.timeScale(FAST);
+        return;
+      }
+      const from = current;
+      const to = (current + step + n) % n;
+      const leaving = back !== to && back !== from ? cards[back] : null;
+      current = to;
+      back = from;
+      if (index) index.textContent = String(to + 1);
+      cards[from].removeAttribute('data-front');
+
+      const mover = step > 0 ? cards[from] : cards[to]; // the print that swings out sideways
+      const out = { x: `${step * 62}%`, y: -12, rotation: step * 10, duration: 0.28, ease: 'power2.out' };
+
+      tl = gsap
+        .timeline({
+          onComplete: () => {
+            cards[to].setAttribute('data-front', '');
+            tl = null;
+            if (!queued) return;
+            const next = Math.sign(queued);
+            queued -= next;
+            go(next, true);
+          },
+        })
+        // A hidden print about to come forward appears at the back first.
+        .set(cards[to], { opacity: 1 }, 0)
+        .to(mover, out, 0)
+        .to(text[from], { opacity: 0, y: -8, duration: 0.2, ease: 'power1.in' }, 0)
+        // Mid-swing, restack: the new top print goes above the old one.
+        .add(() => {
+          gsap.set(cards[to], { zIndex: FRONT.zIndex });
+          gsap.set(cards[from], { zIndex: BACK.zIndex });
+          text[from].hidden = true;
+          gsap.set(text[from], { clearProps: 'all' });
+          text[to].hidden = false;
+        })
+        .to(cards[from], { ...BACK, duration: 0.4, ease: 'power3.out' })
+        .to(cards[to], { ...FRONT, duration: 0.45, ease: 'back.out(1.4)' }, '<')
+        .fromTo(text[to], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power1.out' }, '<')
+        .timeScale(fast ? FAST : 1);
+      if (leaving) tl.to(leaving, { ...HIDDEN, duration: 0.3 }, 0);
+    };
+    root.querySelector('[data-slide-prev]')?.addEventListener('click', () => go(-1));
+    root.querySelector('[data-slide-next]')?.addEventListener('click', () => go(1));
+
+    // Click the front image to zoom; click anywhere, ✕ or Esc to close.
+    const dialog = root.querySelector<HTMLDialogElement>('[data-zoom-dialog]');
+    const img = dialog?.querySelector<HTMLImageElement>('[data-zoom-img]');
+    if (!dialog || !img) return;
+    root.querySelectorAll<HTMLElement>('[data-zoom-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        img.src = btn.dataset.zoomSrc!;
+        img.alt = btn.dataset.zoomAlt ?? '';
+        dialog.showModal();
+      });
+    });
+    dialog.addEventListener('click', () => dialog.close());
+  });
+</script>

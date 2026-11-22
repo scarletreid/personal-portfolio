@@ -1,0 +1,51 @@
+{
+  "output": "src/assets/cases/fengkang/cover-banner-v10.png",
+  "size": "2200x800",
+  "layout": "stagger",
+  "tilt": 0,
+  "h": 1.25,
+  "tops": [
+    0.24,
+    0.06,
+    0.15
+  ],
+  "bg": "#0a1f13",
+  "phones": [
+    "src/assets/cases/fengkang/cover/shop-fresh.webp",
+    {
+      "src": "src/assets/cases/fengkang/cover/line-rich-menu-v2.png",
+      "y": 0.31499999999999995
+    },
+    "src/assets/cases/fengkang/cover/redeem-barcode-v2.png"
+  ],
+  "glows": [
+    {
+      "x": 0.1,
+      "y": 0.15,
+      "r": 0.28,
+      "color": "#1c5233",
+      "opacity": 0.55
+    },
+    {
+      "x": 0.5,
+      "y": 0.25,
+      "r": 0.32,
+      "color": "#174a2d",
+      "opacity": 0.45
+    },
+    {
+      "x": 0.92,
+      "y": 0.9,
+      "r": 0.3,
+      "color": "#1c5233",
+      "opacity": 0.5
+    },
+    {
+      "x": 0.3,
+      "y": 1.0,
+      "r": 0.2,
+      "color": "#153f27",
+      "opacity": 0.4
+    }
+  ]
+}

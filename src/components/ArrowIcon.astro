@@ -1,0 +1,17 @@
+---
+// The site's one arrow: a thin line with an open head. Size it with `class`.
+interface Props {
+  class?: string;
+  direction?: 'left' | 'right';
+}
+const { class: className = 'h-2 w-6', direction = 'right' } = Astro.props;
+---
+
+<svg
+  class:list={['shrink-0', direction === 'left' && 'rotate-180', className]}
+  viewBox="0 0 23 8"
+  fill="none"
+  aria-hidden="true"
+>
+  <path d="M0 4h22M18.5 0.5 22 4l-3.5 3.5" stroke="currentColor" stroke-width="1" />
+</svg>

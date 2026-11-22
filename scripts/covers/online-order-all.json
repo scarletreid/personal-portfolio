@@ -1,0 +1,65 @@
+{
+  "output": "src/assets/cases/online-order/final/all-v2.png",
+  "size": "1800x1300",
+  "bg": "#0a1233",
+  "glows": [
+    {
+      "x": 0.1,
+      "y": 0.15,
+      "r": 0.28,
+      "color": "#1c3d9e",
+      "opacity": 0.55
+    },
+    {
+      "x": 0.5,
+      "y": 0.25,
+      "r": 0.32,
+      "color": "#173080",
+      "opacity": 0.45
+    },
+    {
+      "x": 0.92,
+      "y": 0.9,
+      "r": 0.3,
+      "color": "#1c3d9e",
+      "opacity": 0.5
+    }
+  ],
+  "phones": [
+    {
+      "src": "src/assets/cases/online-order/prototypes/web-2-menu-clean.webp",
+      "device": "browser",
+      "x": 0.4,
+      "y": 0.3,
+      "h": 0.46,
+      "rot": 0,
+      "z": 1
+    },
+    {
+      "src": "src/assets/cases/online-order/prototypes/pc-1-new-orders.webp",
+      "device": "browser",
+      "x": 0.55,
+      "y": 0.66,
+      "h": 0.46,
+      "rot": 0,
+      "z": 2
+    },
+    {
+      "src": "src/assets/cases/online-order/prototypes/phone-1-menu.webp",
+      "x": 0.13,
+      "y": 0.62,
+      "h": 0.66,
+      "rot": 0,
+      "z": 3
+    },
+    {
+      "src": "src/assets/cases/online-order/prototypes/mobile-2-accept.webp",
+      "island": false,
+      "x": 0.87,
+      "y": 0.38,
+      "h": 0.66,
+      "rot": 0,
+      "z": 3
+    }
+  ]
+}

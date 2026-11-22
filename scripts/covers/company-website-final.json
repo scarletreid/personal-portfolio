@@ -1,0 +1,14 @@
+{
+  "output": "src/assets/cases/company-website/final/home-v1.png",
+  "size": "1800x1200",
+  "bg": "#0d1a3d",
+  "glows": [
+    { "x": 0.12, "y": 0.15, "r": 0.3, "color": "#2547a8", "opacity": 0.6 },
+    { "x": 0.55, "y": 0.2, "r": 0.32, "color": "#1b3680", "opacity": 0.5 },
+    { "x": 0.9, "y": 0.9, "r": 0.3, "color": "#2547a8", "opacity": 0.45 }
+  ],
+  "phones": [
+    { "src": "src/assets/cases/company-website/final/home.webp", "device": "browser", "x": 0.4, "y": 0.5, "h": 0.66, "rot": 0, "z": 1 },
+    { "src": "src/assets/cases/company-website/final/home-phone.webp", "x": 0.83, "y": 0.55, "h": 0.76, "rot": 0, "z": 2 }
+  ]
+}

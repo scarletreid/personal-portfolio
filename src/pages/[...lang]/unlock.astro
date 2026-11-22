@@ -1,0 +1,93 @@
+---
+// Password page for the case studies (see src/middleware.ts). Runs per request so it can check the
+// password on the server and set the access cookie.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { href, langOf } from '../../i18n';
+import { hasCaseAccess, passwordMissing, safeNext, tryUnlock } from '../../lib/case-access';
+
+export const prerender = false;
+
+if (Astro.params.lang !== undefined && Astro.params.lang !== 'zh') return new Response(null, { status: 404 });
+
+const lang = langOf(Astro.url);
+const zh = lang === 'zh';
+const c = zh
+  ? {
+      title: '輸入密碼 — Medelin Oslo',
+      label: '案例研究',
+      heading: '這些案例需要密碼',
+      body: '密碼在我寄給你的訊息裡。輸入一次後，30 天內都能瀏覽所有案例。',
+      field: '密碼',
+      submit: '查看案例',
+      wrong: '密碼不正確，請再試一次。',
+      missing: '案例目前無法開啟，請稍後再試。',
+      ask: '沒有密碼？聯絡我',
+      back: '← 回到作品',
+    }
+  : {
+      title: 'Enter password — Medelin Oslo',
+      label: 'Case studies',
+      heading: 'These case studies are password-protected',
+      body: "You'll find the password in the message I sent you. Enter it once and all cases stay open for 30 days.",
+      field: 'Password',
+      submit: 'View cases',
+      wrong: "That password isn't right. Please try again.",
+      missing: "The cases can't be opened right now. Please try again later.",
+      ask: "Don't have it? Contact me",
+      back: '← Back to projects',
+    };
+
+const next = safeNext(Astro.url.searchParams.get('next'), href(lang, '/projects'));
+
+// Already unlocked: go straight on.
+if (Astro.request.method === 'GET' && (await hasCaseAccess(Astro.cookies))) return Astro.redirect(next);
+
+let error = passwordMissing() ? c.missing : '';
+if (Astro.request.method === 'POST' && !error) {
+  const form = await Astro.request.formData();
+  const ok = await tryUnlock(Astro.cookies, String(form.get('password') ?? ''), Astro.url.protocol === 'https:');
+  if (ok) return Astro.redirect(next, 303);
+  error = c.wrong;
+  Astro.response.status = 401;
+}
+---
+
+<BaseLayout title={c.title}>
+  <section class="flex min-h-[70dvh] items-center justify-center px-5 py-12">
+    <form method="post" class="flex w-full max-w-md flex-col gap-5 rounded-3xl bg-surface-raised p-7 text-ink md:p-9">
+      <p class="flex items-center gap-2 text-xs font-bold tracking-[0.1em] text-accent uppercase">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        {c.label}
+      </p>
+      <h1 class="text-2xl leading-tight font-bold text-balance">{c.heading}</h1>
+      <p class="text-15 leading-normal text-ink-muted">{c.body}</p>
+
+      <label class="flex flex-col gap-2">
+        <span class="text-sm font-medium">{c.field}</span>
+        <input
+          type="password"
+          name="password"
+          required
+          autofocus
+          autocomplete="current-password"
+          aria-invalid={error ? 'true' : undefined}
+          aria-describedby={error ? 'unlock-error' : undefined}
+          class="rounded-xl border border-neutral-700 bg-surface px-4 py-3 text-base text-ink outline-none focus:border-accent aria-invalid:border-red-400"
+        />
+      </label>
+      {error && <p id="unlock-error" class="text-sm text-red-300" role="alert">{error}</p>}
+
+      <button type="submit" class="cursor-pointer rounded-full bg-primary px-5 py-3 font-bold text-ink transition-colors hover:bg-orange-800">
+        {c.submit}
+      </button>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
+        <a href={href(lang, '/projects')} class="text-ink-muted hover:text-ink">{c.back}</a>
+        <button type="button" class="cursor-pointer text-accent hover:underline" data-contact-open>{c.ask}</button>
+      </div>
+    </form>
+  </section>
+</BaseLayout>

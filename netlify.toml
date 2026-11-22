@@ -1,0 +1,8 @@
+# Netlify build settings. The case-study password is NOT set here: add CASE_PASSWORD under
+# Site configuration → Environment variables in the Netlify dashboard.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.18.0"

@@ -1,0 +1,45 @@
+{
+  "output": "public/images/projects/online-order-cover-v1.webp",
+  "size": "1200x800",
+  "device": "tablet",
+  "bg": "#0a1233",
+  "glows": [
+    {
+      "x": 0.1,
+      "y": 0.15,
+      "r": 0.28,
+      "color": "#1c3d9e",
+      "opacity": 0.55
+    },
+    {
+      "x": 0.5,
+      "y": 0.25,
+      "r": 0.32,
+      "color": "#173080",
+      "opacity": 0.45
+    },
+    {
+      "x": 0.92,
+      "y": 0.9,
+      "r": 0.3,
+      "color": "#1c3d9e",
+      "opacity": 0.5
+    },
+    {
+      "x": 0.3,
+      "y": 1.0,
+      "r": 0.2,
+      "color": "#132a6e",
+      "opacity": 0.4
+    }
+  ],
+  "phones": [
+    {
+      "src": "src/assets/cases/online-order/screens/menu-tablet-clean.png",
+      "x": 0.5,
+      "y": 0.5,
+      "h": 0.84,
+      "rot": 0
+    }
+  ]
+}

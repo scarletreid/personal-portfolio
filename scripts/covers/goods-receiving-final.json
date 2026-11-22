@@ -1,0 +1,41 @@
+{
+  "output": "src/assets/cases/goods-receiving/final/phones-v3.png",
+  "size": "2000x1600",
+  "layout": "stagger",
+  "h": 0.7,
+  "tops": [
+    0.2,
+    0.1,
+    0.15
+  ],
+  "bg": "#0b0d2a",
+  "glows": [
+    {
+      "x": 0.1,
+      "y": 0.15,
+      "r": 0.28,
+      "color": "#252a8a",
+      "opacity": 0.55
+    },
+    {
+      "x": 0.5,
+      "y": 0.25,
+      "r": 0.32,
+      "color": "#1f2370",
+      "opacity": 0.45
+    },
+    {
+      "x": 0.92,
+      "y": 0.9,
+      "r": 0.3,
+      "color": "#252a8a",
+      "opacity": 0.5
+    }
+  ],
+  "phones": [
+    "src/assets/cases/goods-receiving/compare/home-after.webp",
+    "src/assets/cases/goods-receiving/cover/auto-confirm.png",
+    "src/assets/cases/goods-receiving/cover/incoming-list.png"
+  ],
+  "island": false
+}

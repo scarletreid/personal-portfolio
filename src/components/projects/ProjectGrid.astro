@@ -1,0 +1,130 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { ProjectCard, ProjectCategory } from '../../data/all-projects';
+import { langOf, t } from '../../i18n';
+
+// A grid of project cards with optional category filters.
+// Hovering a card (mouse only) turns the other cards into a preview of that
+// project's images: up to 6, and slots without an image are hidden.
+interface Props {
+  projects: ProjectCard[];
+  filters?: ProjectCategory[];
+}
+const { projects, filters = [] } = Astro.props;
+const ui = t(langOf(Astro.url));
+
+const MAX_IMAGES = 6;
+const toSrc = async (img: ImageMetadata | string) =>
+  typeof img === 'string' ? img : (await getImage({ src: img, width: 800 })).src;
+const cards = await Promise.all(
+  projects.map(async (p) => ({ ...p, srcs: await Promise.all(p.images.slice(0, MAX_IMAGES).map(toSrc)) })),
+);
+
+const pill =
+  'cursor-pointer rounded-full border border-ink px-4 py-2 text-xs leading-snug font-medium transition-colors hover:bg-ink/10 aria-pressed:bg-ink aria-pressed:text-black';
+---
+
+<div class="flex flex-col gap-5" data-project-grid>
+  {
+    filters.length > 0 && (
+      <div class="flex flex-wrap gap-3 transition-opacity duration-300" data-filters>
+        {filters.map((f) => (
+          <button type="button" class={pill} aria-pressed="false" data-filter={f}>
+            {ui.filters[f] ?? f}
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      cards.map((c) => (
+        <li
+          class="group transition-opacity duration-300 data-[state=hidden]:invisible data-[state=hidden]:opacity-0"
+          data-card
+          data-category={c.category}
+          data-srcs={JSON.stringify(c.srcs)}
+        >
+          <a
+            href={c.href}
+            class="flex h-full flex-col gap-5 rounded-2xl border border-neutral-800 bg-black p-5 transition-colors hover:border-neutral-600 group-data-[state=image]:border-transparent group-data-[state=image]:bg-transparent"
+          >
+            <img
+              src={c.srcs[0]}
+              alt=""
+              loading="lazy"
+              class="aspect-8/5 w-full rounded-lg object-cover transition-opacity duration-200"
+              data-card-img
+            />
+            <span class="flex flex-col gap-1 transition-opacity duration-200 group-data-[state=image]:opacity-0">
+              <span class="text-sm text-ink/40">{c.date}</span>
+              <span class="text-base text-ink">{c.name}</span>
+              <span class="text-base text-ink/70">{ui.filters[c.category] ?? c.category}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-project-grid]').forEach((grid) => {
+    const filters = grid.querySelector<HTMLElement>('[data-filters]');
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-card]')];
+    const imgOf = (c: HTMLElement) => c.querySelector<HTMLImageElement>('[data-card-img]')!;
+    const srcsOf = (c: HTMLElement): string[] => JSON.parse(c.dataset.srcs!);
+
+    // Category filter: pick one to show only that category; pick it again to show all.
+    let active: string | null = null;
+    filters?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        active = active === btn.dataset.filter ? null : btn.dataset.filter!;
+        filters.querySelectorAll('[data-filter]').forEach((b) =>
+          b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.filter === active)),
+        );
+        cards.forEach((c) => (c.hidden = !!active && c.dataset.category !== active));
+      });
+    });
+
+    // Hover preview. The hovered card stays as is; the other visible cards, in order,
+    // become just an image (no outline, background or text) showing the hovered
+    // project's next image, or hide when it runs out. Hidden cards keep their space
+    // so the grid doesn't jump under the cursor.
+    const reset = () => {
+      cards.forEach((c) => {
+        delete c.dataset.state;
+        imgOf(c).src = srcsOf(c)[0];
+      });
+      if (filters) filters.style.opacity = '';
+    };
+    const preview = (hovered: HTMLElement) => {
+      const images = srcsOf(hovered).slice(1);
+      let next = 0;
+      cards.forEach((c) => {
+        if (c.hidden) return;
+        if (c === hovered) {
+          delete c.dataset.state;
+          imgOf(c).src = srcsOf(c)[0];
+          return;
+        }
+        const src = images[next++];
+        c.dataset.state = src ? 'image' : 'hidden';
+        if (src) imgOf(c).src = src;
+      });
+      if (filters) filters.style.opacity = '0';
+    };
+
+    // Desktop only: no preview on touch screens or at phone widths.
+    const desktop = matchMedia('(min-width: 48rem)');
+    desktop.addEventListener('change', reset);
+    cards.forEach((c) => {
+      c.addEventListener('pointerenter', (e) => {
+        if ((e as PointerEvent).pointerType === 'mouse' && desktop.matches) preview(c);
+      });
+      c.addEventListener('pointerleave', reset);
+    });
+  });
+</script>

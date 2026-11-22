@@ -1,0 +1,573 @@
+---
+// About Me, built from the Figma design "About Me (Bento)" (file h3sCvnUOV607FEWQA6D4Cp, node 24:2).
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/dm-sans';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/projects';
+import iconInstagram from '../../assets/about/icon-instagram.svg';
+import iconStar from '../../assets/about/icon-star.svg';
+import { Image } from 'astro:assets';
+import portraitPhoto from '../../assets/about/portrait-stadium.jpg';
+import travelTemple from '../../assets/about/travel-1-temple.jpg';
+import travelEggCoffee from '../../assets/about/travel-2-egg-coffee.jpg';
+import travelForest from '../../assets/about/travel-3-forest.jpg';
+import travelSwing from '../../assets/about/travel-4-swing.jpg';
+import travelMuseum from '../../assets/about/travel-5-museum.jpg';
+// Hobby stickers, one image each (exported from Figma; their curved text isn't available as code).
+import stickerSwimming from '../../assets/about/sticker-swimming.png';
+import stickerArt from '../../assets/about/sticker-art.png';
+import stickerTravelling from '../../assets/about/sticker-travelling.png';
+import stickerPhotography from '../../assets/about/sticker-photography.png';
+import { langOf, langParams } from '../../i18n';
+import aboutPhoto from '../../assets/about/portrait-about-me.jpg';
+
+// Photo beside the headline. Set to null to show a blank placeholder tile instead.
+const heroPhoto = aboutPhoto;
+
+export const getStaticPaths = () => langParams.map((params) => ({ params }));
+
+const lang = langOf(Astro.url);
+const zh = lang === 'zh';
+
+// Page text in both languages.
+const c = zh
+  ? {
+      pageTitle: '關於我 — Medelin Oslo',
+      aboutMe: '關於我',
+      headline: '我設計不需要說明書的系統，並讓它的外觀與體驗都與眾不同。',
+      intro:
+        '我對幫不上忙的系統很沒耐心，這讓我成為一個挑剔的設計師。我打造讓人能順暢、有信心使用的系統，讓他們知道下一步該做什麼，也真的做得到。',
+      role: '產品設計師',
+      portrait: 'Medelin 穿著綠白條紋襯衫，站在公園裡一片紫色狼尾草前回頭望',
+      experience: '經歷',
+      languages: '語言',
+      skills: '技能',
+      tools: '工具',
+      beyondWork: '工作之外 · 去過的地方',
+      travelTitle: '帶著相機去旅行',
+      drag: '拖曳 ⟷',
+      filmLabel: '旅行照片。左右拖曳，或使用方向鍵。',
+      photos: [
+        '撐著陽傘，站在紅磚古蹟遺址前',
+        '在咖啡館把一杯蛋咖啡遞向鏡頭',
+        '倚著木棧道欄杆，身後是高大的森林',
+        '坐在鞦韆上眺望山谷與雪山，一旁有隻狗在玩',
+        '在美術館的畫作前回頭看',
+        '戴著白色棒球帽、圍著球隊圍巾，在足球場看台上微笑',
+      ],
+      offTheClock: '下班之後',
+    }
+  : {
+      pageTitle: 'About Me — Medelin Oslo',
+      aboutMe: 'About me',
+      headline: 'I design systems that need no manual, and push them to look and feel unlike the rest.',
+      intro:
+        "I'm impatient with systems that don't help me, which makes me a critical designer. I build systems people can use smoothly and with confidence, so they know what to do and can actually do it.",
+      role: 'Product Designer',
+      portrait: 'Medelin in a green striped shirt, standing in a park in front of purple fountain grass and looking to the side',
+      experience: 'Experience',
+      languages: 'Languages',
+      skills: 'Skills',
+      tools: 'Tools',
+      beyondWork: "Beyond work · Where I've been",
+      travelTitle: 'Traveling with a camera',
+      drag: 'Drag ⟷',
+      filmLabel: 'Travel photos. Drag sideways or use the arrow keys.',
+      photos: [
+        'Holding a parasol in front of red-brick temple ruins',
+        'Holding out a glass of egg coffee in a café',
+        'Leaning on a boardwalk railing in a forest of tall trees',
+        'On a swing looking over a green valley and snowy mountains, a dog playing nearby',
+        'Looking back over my shoulder among paintings in an art museum',
+        'Smiling in the stands of a football stadium, wearing a white cap and a team scarf',
+      ],
+      offTheClock: 'Off the clock',
+    };
+
+const jobs = zh
+  ? [
+      {
+        title: '產品設計師 · Knowledge and Service',
+        where: '台灣台中',
+        what: '找出現有系統的問題並重新設計，也參與新產品的發想。',
+        when: '2023 年 4 月 – 至今',
+      },
+      {
+        title: '產品設計實習生 · Zhengdian',
+        where: '實習，約一年',
+        what: '競品的 UX 研究。',
+        when: '2022 – 2023',
+      },
+    ]
+  : [
+      {
+        title: 'Product Designer · Knowledge and Service',
+        where: 'Taichung, Taiwan',
+        what: 'Pinpointing problems in the current system, redesigning it, and brainstorming ideas for new products.',
+        when: 'Apr 2023 – Present',
+      },
+      {
+        title: 'Product Design Intern · Zhengdian',
+        where: 'Internship, about a year',
+        what: 'UX research on competitors.',
+        when: '2022 – 2023',
+      },
+    ];
+
+// Speech bubbles, alternating left and right; the corner on that side stays sharp.
+const languages = [
+  { hello: 'Hello', name: zh ? '英文' : 'English', level: zh ? '第二語言' : 'Second language', side: 'left', style: 'bg-[#f2ebdd] text-surface' },
+  { hello: '你好', name: zh ? '中文' : 'Chinese', level: 'B2', side: 'right', style: 'bg-accent text-surface' },
+  { hello: 'Halo', name: zh ? '印尼文' : 'Indonesian', level: zh ? '母語' : 'Native', side: 'left', style: 'bg-primary text-ink' },
+  { hello: 'こんにちは', name: zh ? '日文' : 'Japanese', level: zh ? 'N2（7 年前）' : 'N2 (7 yrs ago)', side: 'right', style: 'border border-[#9b9b9b] text-white', faded: true },
+];
+
+const stickers = [
+  // `shape` is the outline used for collisions.
+  { image: stickerSwimming, alt: zh ? '游泳' : 'Swimming', shape: 'oval' },
+  { image: stickerArt, alt: zh ? '逛美術館' : 'Visiting art museums', shape: 'box' },
+  { image: stickerTravelling, alt: zh ? '旅行' : 'Travelling', shape: 'triangle' },
+  { image: stickerPhotography, alt: zh ? '攝影' : 'Photography', shape: 'circle' },
+];
+
+const skills = zh
+  ? ['使用者研究', 'UI 設計', '找出 UX 問題', 'AI 原型製作', 'AI 迭代', '前端開發']
+  : ['User research', 'UI design', 'Finding UX problems', 'AI prototyping', 'AI iteration', 'Front-end coding'];
+const tools = ['Figma', 'Claude Design', 'Claude', 'ChatGPT', 'VS Code', 'Astro', 'Tailwind CSS', 'Adobe Illustrator'];
+
+// Travel photos in the film strip (portrait 3:4, as taken on the phone). `pos` keeps the person in frame.
+const travelPhotos = [
+  { image: travelTemple, pos: '60% 50%' },
+  { image: travelEggCoffee, pos: '50% 50%' },
+  { image: travelForest, pos: '45% 60%' },
+  { image: travelSwing, pos: '40% 50%' },
+  { image: travelMuseum, pos: '35% 50%' },
+  { image: portraitPhoto, pos: '45% 60%' },
+].map((p, i) => ({ ...p, alt: c.photos[i] }));
+
+const tile = 'rounded-3xl border border-[#2c2c2c] bg-surface-raised';
+const label = 'text-xs font-bold tracking-[0.1em] text-[#c9a04a] uppercase';
+const iconButton =
+  'flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#3a3a3a] bg-surface-raised transition-colors hover:border-accent';
+---
+
+<BaseLayout title={c.pageTitle}>
+  <section class="py-3">
+    <div class="flex flex-col gap-4 bg-surface p-5 font-body text-ink md:rounded-2xl md:p-10 xl:p-8">
+      <!-- Intro + portrait -->
+      <div class="flex flex-col gap-4 lg:min-h-80 lg:flex-row">
+        <div class="@container flex flex-1 flex-col justify-between gap-6 rounded-3xl bg-primary p-6 md:p-10 xl:p-8">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <h1 class="flex flex-1 items-center gap-2 text-xs font-bold tracking-[0.1em] text-accent uppercase">
+                <img src={iconStar.src} alt="" width="20" height="20" />
+                {c.aboutMe}
+              </h1>
+              {
+                site.instagram && (
+                  <a href={site.instagram} class:list={[iconButton, '-my-3']} aria-label="Instagram" target="_blank" rel="noopener">
+                    <img src={iconInstagram.src} alt="" width="22" height="22" />
+                  </a>
+                )
+              }
+            </div>
+            <p class="font-display text-[clamp(1.5rem,5.4cqw,2.75rem)] leading-[1.1] font-bold text-balance break-words">
+              {c.headline}
+            </p>
+            <p class="text-base leading-normal md:text-lg xl:text-base">
+              {c.intro}
+            </p>
+          </div>
+          <p class="text-sm font-medium">{site.owner} · {c.role}</p>
+        </div>
+
+        <div class:list={[tile, 'flex h-90 p-3 lg:h-auto lg:w-72 lg:shrink-0']}>
+          {
+            heroPhoto ? (
+              // Zoomed in toward the face (about 54% across, 47% down the photo); the frame clips the rest.
+              <div class="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-[#2a2a2a]">
+                <Image
+                  src={heroPhoto}
+                  alt={c.portrait}
+                  widths={[600, 900, 1200, 1600]}
+                  sizes="(min-width: 1024px) 450px, 130vw"
+                  loading="eager"
+                  class="absolute inset-0 size-full origin-[54%_47%] scale-[1.3] object-cover object-[54%_47%] lg:scale-[1.6]"
+                />
+              </div>
+            ) : (
+              <div class="flex-1 rounded-2xl bg-[#2a2a2a]" aria-hidden="true" />
+            )
+          }
+        </div>
+      </div>
+
+      <!-- Experience, languages, skills -->
+      <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-[15fr_7fr_11fr]">
+        <div class:list={[tile, 'flex flex-col gap-3 p-6']}>
+          <p class={label}>{c.experience}</p>
+          {
+            jobs.map((j, i) => (
+              <div class:list={['flex flex-col gap-1', i > 0 && 'border-t border-[#2c2c2c] pt-3']}>
+                <h2 class="font-display text-lg leading-[1.25] font-bold">{j.title}</h2>
+                <p class="text-sm text-ink-muted">{j.where}</p>
+                <p class="text-15 leading-[1.45] text-[#cfc6b4]">{j.what}</p>
+                <p class="text-[13px] font-bold text-accent">{j.when}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class:list={[tile, 'flex flex-col gap-3 p-6']}>
+          <p class={label}>{c.languages}</p>
+          <ul class="flex flex-1 flex-col justify-between gap-1.5">
+            {
+              languages.map((l) => (
+                <li
+                  class:list={[
+                    'flex w-fit min-w-28 flex-col gap-1 rounded-[18px] px-3 pt-1.5 pb-2.5 leading-none',
+                    l.side === 'left' ? 'self-start rounded-bl-[3px]' : 'self-end rounded-br-[3px]',
+                    l.style,
+                  ]}
+                >
+                  <span class="font-display text-xl font-bold">{l.hello}</span>
+                  <span class="text-[11px]">
+                    <strong class="font-bold">{l.name}</strong>
+                    <span class:list={[l.faded && 'text-[#9b9b9b]']}> · {l.level}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class:list={[tile, 'flex flex-col gap-3 p-6 md:col-span-2 xl:col-span-1']}>
+          <p class={label}>{c.skills}</p>
+          <ul class="flex flex-wrap gap-1.5">
+            {skills.map((s) => <li class="rounded-full bg-[#2c2c2c] px-2.5 py-1.5 text-[13px] font-medium">{s}</li>)}
+          </ul>
+          <p class:list={[label, 'mt-2']}>{c.tools}</p>
+          <ul class="flex flex-wrap gap-1.5">
+            {tools.map((t) => <li class="rounded-full border border-[#3a3a3a] px-2.5 py-1.5 text-[13px] font-medium">{t}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Beyond work -->
+      <div class="grid gap-4 xl:h-72 xl:grid-cols-2">
+        <div class:list={[tile, 'flex h-72 flex-col gap-3 p-6 xl:h-auto']}>
+          <div class="flex items-end gap-4">
+            <div class="flex flex-1 flex-col gap-1.5">
+              <p class={label}>{c.beyondWork}</p>
+              <h2 class="font-display text-2xl font-bold">{c.travelTitle}</h2>
+            </div>
+            <p class="flex items-center gap-3 pb-1 text-xs font-bold tracking-[0.1em] text-ink-muted uppercase">
+              <span class="hidden sm:inline">{c.drag}</span>
+              <span class="text-accent tabular-nums" data-film-count aria-live="polite">
+                01 / {String(travelPhotos.length).padStart(2, '0')}
+              </span>
+            </p>
+          </div>
+          <!-- Film strip: drag (or throw) it sideways, or focus it and use the arrow keys; it snaps to a frame. -->
+          <div
+            class="relative min-h-0 flex-1 cursor-grab touch-pan-y overflow-hidden rounded-2xl bg-[#0d0d0d] outline-accent select-none focus-visible:outline-2"
+            tabindex="0"
+            role="region"
+            aria-label={c.filmLabel}
+            data-film
+          >
+            <div class="relative flex h-full w-max gap-3 px-4 py-7" data-film-track>
+              <!-- Sprocket holes, top and bottom; part of the track, so they move with it. -->
+              <div class="film-holes absolute inset-x-0 top-2.5 h-3" aria-hidden="true"></div>
+              <div class="film-holes absolute inset-x-0 bottom-2.5 h-3" aria-hidden="true"></div>
+              {
+                travelPhotos.map((p, i) => (
+                  <div class="relative aspect-[3/4] h-full shrink-0 rounded-md bg-[#2a2a2a]" data-frame>
+                    <Image
+                      src={p.image}
+                      alt={p.alt}
+                      widths={[300, 450, 600]}
+                      sizes="300px"
+                      draggable="false"
+                      class="absolute inset-0 size-full rounded-md object-cover"
+                      style={`object-position: ${p.pos}`}
+                    />
+                    <span class="absolute -bottom-6 left-1 font-mono text-[10px] tracking-widest text-[#c9a04a]/70">
+                      {String(i + 1).padStart(2, '0')}A
+                    </span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="flex h-90 flex-col gap-5 overflow-hidden rounded-3xl bg-surface-raised p-6 xl:h-auto">
+          <p class={label}>{c.offTheClock}</p>
+          <!-- Stickers drop in with gravity when this tile comes into view; drag or throw them, and they bump into each other. -->
+          <div class="relative min-h-0 flex-1" data-sticker-stage>
+            {
+              stickers.map((s) => (
+                <img
+                  src={s.image.src}
+                  alt={s.alt}
+                  width={s.image.width}
+                  height={s.image.height}
+                  draggable="false"
+                  style={`--w:${s.image.width}px`}
+                  class="invisible absolute top-0 left-0 h-auto w-[calc(var(--w)*1.3)] max-w-none cursor-grab touch-none drop-shadow-lg select-none sm:w-[calc(var(--w)*1.65)] xl:w-[calc(var(--w)*1.05)]"
+                  data-sticker={s.shape}
+                />
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* A row of rounded film sprocket holes. */
+  .film-holes {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Crect x='6' width='12' height='12' rx='2.5' fill='%23303030'/%3E%3C/svg%3E")
+      repeat-x left center / 24px 12px;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { Draggable } from 'gsap/Draggable';
+  import { InertiaPlugin } from 'gsap/InertiaPlugin';
+  import Matter from 'matter-js';
+
+  gsap.registerPlugin(Draggable, InertiaPlugin);
+
+  // Travel film strip: drag or throw it sideways; it stays wherever it's let go (no snapping back).
+  const film = document.querySelector<HTMLElement>('[data-film]');
+  const track = film?.querySelector<HTMLElement>('[data-film-track]');
+  if (film && track) {
+    const frames = [...track.querySelectorAll<HTMLElement>('[data-frame]')];
+    const count = document.querySelector<HTMLElement>('[data-film-count]');
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // One stop per frame, spread evenly from the start of the strip to its end. (Lining each frame up with
+    // the left edge gave the last frames the same clamped stop, so short drags snapped back to frame 1.)
+    const stops = () => {
+      const minX = Math.min(0, film.clientWidth - track.offsetWidth);
+      return frames.map((_, i) => (frames.length > 1 ? (minX * i) / (frames.length - 1) : 0));
+    };
+    const nearest = (x: number) => {
+      const s = stops();
+      return s.reduce((best, v, i) => (Math.abs(v - x) < Math.abs(s[best] - x) ? i : best), 0);
+    };
+    const show = (x: number) => {
+      if (count) count.textContent = `${pad(nearest(x) + 1)} / ${pad(frames.length)}`;
+    };
+
+    const [drag] = Draggable.create(track, {
+      type: 'x',
+      bounds: film,
+      inertia: !reduceMotion,
+      edgeResistance: 0.85,
+      dragClickables: true,
+      allowContextMenu: true,
+      onPress: () => film.classList.add('cursor-grabbing'),
+      onRelease: () => film.classList.remove('cursor-grabbing'),
+      onDrag: function () { show(this.x); },
+      onThrowUpdate: function () { show(this.x); },
+    });
+
+    const goTo = (i: number) => {
+      const s = stops();
+      const target = s[Math.max(0, Math.min(s.length - 1, i))];
+      gsap.to(track, {
+        x: target,
+        duration: reduceMotion ? 0 : 0.5,
+        ease: 'power3.out',
+        onUpdate: () => drag.update(),
+      });
+      show(target);
+    };
+
+    // Trackpad side-swipe (or shift + wheel) slides the strip too.
+    film.addEventListener(
+      'wheel',
+      (e) => {
+        const dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
+        if (!dx || (!e.shiftKey && Math.abs(e.deltaX) < Math.abs(e.deltaY))) return; // vertical: let the page scroll
+        e.preventDefault();
+        const s = stops();
+        const x = Math.max(s[s.length - 1], Math.min(0, drag.x - dx));
+        gsap.set(track, { x });
+        drag.update();
+        show(x);
+      },
+      { passive: false },
+    );
+
+    film.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      goTo(nearest(drag.x) + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+
+    new ResizeObserver(() => {
+      drag.applyBounds(film);
+      // Keep the strip where it is, only pulling it back inside if the window got wider.
+      gsap.set(track, { x: Math.max(Math.min(0, film.clientWidth - track.offsetWidth), Math.min(0, drag.x)) });
+      drag.update();
+    }).observe(film);
+  }
+
+  // Off the clock: the stickers are physics bodies (Matter.js), stepped and drawn on GSAP's ticker.
+  // They drop in with gravity when the tile comes into view, bump into and stack on each other (never
+  // overlapping), and can be dragged or thrown: whatever a dragged sticker hits gets pushed along.
+  const stage = document.querySelector<HTMLElement>('[data-sticker-stage]');
+  if (stage) {
+    const { Engine, Bodies, Body, Composite, Constraint, Vector } = Matter;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const els = [...stage.querySelectorAll<HTMLElement>('[data-sticker]')];
+
+    const engine = Engine.create({ gravity: { x: 0, y: 1.6 }, enableSleeping: true });
+    const world = engine.world;
+    const material = { restitution: 0.35, friction: 0.5, frictionAir: 0.012, density: 0.002 };
+
+    // One body per sticker, shaped like it. `offset` is how far the body's centre of mass sits from
+    // the image's centre (the triangle's is lower), so the image can be drawn in the right place.
+    type Sticker = { el: HTMLElement; body: Matter.Body; w: number; h: number; offset: Matter.Vector };
+    const makeBody = (el: HTMLElement, x: number, y: number): Sticker => {
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      const shape = el.dataset.sticker;
+      let body: Matter.Body;
+      if (shape === 'circle') body = Bodies.circle(x, y, w / 2, material);
+      else if (shape === 'triangle')
+        body = Bodies.fromVertices(x, y, [[{ x: w / 2, y: 0 }, { x: w, y: h }, { x: 0, y: h }]], {
+          ...material,
+          chamfer: { radius: 10 },
+        });
+      else body = Bodies.rectangle(x, y, w, h, { ...material, chamfer: { radius: shape === 'oval' ? w / 2 - 1 : 12 } });
+      const b = body.bounds;
+      const offset = { x: body.position.x - (b.min.x + b.max.x) / 2, y: body.position.y - (b.min.y + b.max.y) / 2 };
+      Body.setInertia(body, body.inertia * 2.5); // harder to spin, so stickers tend to land upright
+      Body.setAngle(body, gsap.utils.random(-0.15, 0.15));
+      return { el, body, w, h, offset };
+    };
+
+    // Start above the tile, spread across it and at different heights, so they land one after another.
+    const W0 = stage.clientWidth;
+    const stickers = els.map((el, i) =>
+      makeBody(el, ((i + 0.5) / els.length) * W0, -el.offsetHeight - i * 110),
+    );
+
+    const draw = () => {
+      stickers.forEach(({ el, body, w, h, offset }) => {
+        const centre = Vector.sub(body.position, Vector.rotate(offset, body.angle));
+        gsap.set(el, { x: centre.x - w / 2, y: centre.y - h / 2, rotation: (body.angle * 180) / Math.PI });
+      });
+    };
+
+    // Floor and side walls (tall, so a throw can't escape over them). Rebuilt when the tile resizes.
+    let walls: Matter.Body[] = [];
+    const buildWalls = () => {
+      Composite.remove(world, walls);
+      const W = stage.clientWidth;
+      const H = stage.clientHeight;
+      const t = 200; // thickness
+      const opts = { isStatic: true, friction: 0.6, restitution: 0.3 };
+      walls = [
+        Bodies.rectangle(W / 2, H + t / 2, W + 2 * t, t, opts),
+        Bodies.rectangle(-t / 2, H / 2 - 1000, t, 2 * H + 2000, opts),
+        Bodies.rectangle(W + t / 2, H / 2 - 1000, t, 2 * H + 2000, opts),
+      ];
+      Composite.add(world, walls);
+    };
+    buildWalls();
+    Composite.add(world, stickers.map((s) => s.body));
+    draw();
+    stickers.forEach((s) => gsap.set(s.el, { autoAlpha: 1 }));
+
+    let running = false;
+    const tick = (_time: number, deltaMs: number) => {
+      Engine.update(engine, Math.min(deltaMs, 1000 / 30)); // long frame gaps don't make stickers jump
+      draw();
+    };
+    const start = () => {
+      if (running) return;
+      running = true;
+      if (reduceMotion) {
+        // No drop animation: settle instantly, then stay live for dragging.
+        for (let i = 0; i < 600; i++) Engine.update(engine, 1000 / 60);
+        draw();
+      }
+      gsap.ticker.add(tick);
+    };
+
+    // Drag: a springy link between the sticker and the pointer. The sticker stays a physics body
+    // while held, so it shoves the others; letting go keeps its speed, so it can be thrown.
+    let grab: { link: Matter.Constraint; id: number } | null = null;
+    const pointerAt = (e: PointerEvent) => {
+      const r = stage.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+    stickers.forEach(({ el, body }) => {
+      el.addEventListener('pointerdown', (e) => {
+        if (grab) return;
+        e.preventDefault();
+        start();
+        el.setPointerCapture(e.pointerId);
+        const p = pointerAt(e);
+        const link = Constraint.create({
+          pointA: p,
+          bodyB: body,
+          pointB: Vector.sub(p, body.position),
+          stiffness: 0.12,
+          damping: 0.08,
+          length: 0,
+        });
+        Composite.add(world, link);
+        Matter.Sleeping.set(body, false);
+        grab = { link, id: e.pointerId };
+        el.classList.add('cursor-grabbing');
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (grab?.id === e.pointerId) grab.link.pointA = pointerAt(e);
+      });
+      const release = (e: PointerEvent) => {
+        if (grab?.id !== e.pointerId) return;
+        Composite.remove(world, grab.link);
+        grab = null;
+        el.classList.remove('cursor-grabbing');
+        // Keep throws lively but sane.
+        const v = body.velocity;
+        const speed = Vector.magnitude(v);
+        if (speed > 40) Body.setVelocity(body, Vector.mult(v, 40 / speed));
+      };
+      el.addEventListener('pointerup', release);
+      el.addEventListener('pointercancel', release);
+    });
+
+    // Drop them in once the tile is on screen.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        start();
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(stage);
+
+    // New walls when the tile changes size; anything now outside slides back in.
+    new ResizeObserver(() => {
+      buildWalls();
+      const W = stage.clientWidth;
+      stickers.forEach(({ body, w }) => {
+        Matter.Sleeping.set(body, false);
+        if (body.position.x > W - w / 2) Body.setPosition(body, { x: W - w / 2, y: body.position.y });
+      });
+    }).observe(stage);
+  }
+</script>

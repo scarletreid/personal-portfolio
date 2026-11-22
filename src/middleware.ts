@@ -1,0 +1,19 @@
+import { defineMiddleware } from 'astro:middleware';
+import { hasCaseAccess } from './lib/case-access';
+
+// Case studies (/cases/… and /zh/cases/…) need the password; without it, visitors go to the unlock page
+// and come back here once they've entered it. Every other page is public.
+const CASE_PATH = /^(\/zh)?\/cases\//;
+
+export const onRequest = defineMiddleware(async (context, next) => {
+  const { pathname, search } = context.url;
+  const match = pathname.match(CASE_PATH);
+  if (match && !(await hasCaseAccess(context.cookies))) {
+    const unlock = `${match[1] ?? ''}/unlock?next=${encodeURIComponent(pathname + search)}`;
+    return context.redirect(unlock, 302);
+  }
+  const response = await next();
+  // Don't let browsers or Netlify's CDN keep a copy of a protected page for someone else.
+  if (match) response.headers.set('Cache-Control', 'private, no-store');
+  return response;
+});

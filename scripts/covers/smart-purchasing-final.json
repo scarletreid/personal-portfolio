@@ -1,0 +1,47 @@
+{
+  "output": "src/assets/cases/smart-purchasing/final/screens-v4.png",
+  "size": "1800x1400",
+  "bg": "#1a110b",
+  "glows": [
+    {
+      "x": 0.1,
+      "y": 0.15,
+      "r": 0.28,
+      "color": "#5c3b25",
+      "opacity": 0.55
+    },
+    {
+      "x": 0.5,
+      "y": 0.25,
+      "r": 0.32,
+      "color": "#4a2f1d",
+      "opacity": 0.45
+    },
+    {
+      "x": 0.92,
+      "y": 0.9,
+      "r": 0.3,
+      "color": "#5c3b25",
+      "opacity": 0.5
+    }
+  ],
+  "phones": [
+    {
+      "src": "src/assets/cases/smart-purchasing/final/dashboard-main-clean.webp",
+      "device": "tablet",
+      "x": 0.35,
+      "y": 0.47,
+      "h": 0.62,
+      "rot": 0,
+      "z": 1
+    },
+    {
+      "src": "src/assets/cases/smart-purchasing/prototypes/shop-home-hero.webp",
+      "x": 0.82,
+      "y": 0.55,
+      "h": 0.74,
+      "rot": 0,
+      "z": 2
+    }
+  ]
+}

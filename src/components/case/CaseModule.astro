@@ -1,0 +1,28 @@
+---
+import type { CaseModule } from '../../data/case-types';
+import ResearchModule from './modules/ResearchModule.astro';
+import FindingsModule from './modules/FindingsModule.astro';
+import CarouselModule from './modules/CarouselModule.astro';
+import MediaTabsModule from './modules/MediaTabsModule.astro';
+import CompareTabsModule from './modules/CompareTabsModule.astro';
+import GalleryModule from './modules/GalleryModule.astro';
+import ShowcaseModule from './modules/ShowcaseModule.astro';
+import CollageModule from './modules/CollageModule.astro';
+import CardsModule from './modules/CardsModule.astro';
+
+// Renders one section module by its `type`.
+interface Props {
+  module: CaseModule;
+}
+const { module: m } = Astro.props;
+---
+
+{m.type === 'research' && <ResearchModule items={m.items} />}
+{m.type === 'findings' && <FindingsModule heading={m.heading} feedback={m.feedback} findings={m.findings} />}
+{m.type === 'carousel' && <CarouselModule slides={m.slides} />}
+{m.type === 'media-tabs' && <MediaTabsModule tabs={m.tabs} />}
+{m.type === 'compare-tabs' && <CompareTabsModule tabs={m.tabs} notes={m.notes} />}
+{m.type === 'gallery' && <GalleryModule images={m.images} />}
+{m.type === 'showcase' && <ShowcaseModule items={m.items} />}
+{m.type === 'collage' && <CollageModule hero={m.hero} heroAlt={m.heroAlt} pieces={m.pieces} />}
+{m.type === 'cards' && <CardsModule heading={m.heading} description={m.description} items={m.items} />}

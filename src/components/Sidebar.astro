@@ -1,0 +1,77 @@
+---
+import ArrowIcon from './ArrowIcon.astro';
+import { favoritesFor, site } from '../data/projects';
+import { href, langOf, switchHref, t } from '../i18n';
+
+const lang = langOf(Astro.url);
+const ui = t(lang);
+const favorites = favoritesFor(lang);
+---
+
+<aside
+  class="flex h-full flex-col overflow-y-auto rounded-2xl bg-surface md:sticky md:top-3 md:h-[calc(100dvh-1.5rem)]"
+>
+  <a href={href(lang, '/')} class="hidden h-12 shrink-0 items-center px-3.75 text-base md:flex">{site.owner}</a>
+
+  <a
+    href={href(lang, '/projects')}
+    class="flex h-13.5 shrink-0 items-center justify-between bg-primary px-3.75 text-sm transition-colors hover:brightness-110"
+  >
+    {ui.allProjects}
+    <ArrowIcon />
+  </a>
+
+  <div class="flex h-9.75 shrink-0 items-center justify-center text-sm text-accent/80">
+    ✸ {ui.favoriteProjects} ✸
+  </div>
+
+  <ul class="relative grid shrink-0 grid-cols-2 gap-px bg-line">
+    {
+      favorites.map((p) => (
+        <li class="flex bg-surface-raised">
+          <a
+            href={href(lang, `/cases/${p.slug}`)}
+            data-preview={p.image}
+            class="flex min-h-30 flex-1 flex-col justify-between gap-3 px-3.75 py-4 transition-colors hover:bg-neutral-800"
+          >
+            <span class="flex items-center justify-between text-[11px] tracking-[0.08em] text-ink-muted uppercase">
+              {p.category}
+              <ArrowIcon class="h-2 w-5" />
+            </span>
+            <span class="text-15">{p.name}</span>
+          </a>
+        </li>
+      ))
+    }
+    <svg
+      class="pointer-events-none absolute top-1/2 left-1/2 size-8 -translate-1/2 text-accent"
+      viewBox="0 0 32 32"
+      aria-hidden="true"
+    >
+      <path d="M16 0C17 11 21 15 32 16 21 17 17 21 16 32 15 21 11 17 0 16 11 15 15 11 16 0Z" fill="currentColor" />
+    </svg>
+  </ul>
+
+  <div class="min-h-6 flex-1"></div>
+
+  <nav class="shrink-0 bg-surface-raised text-sm">
+    <a href={href(lang, '/about')} class="flex h-13.5 items-center justify-between px-3.75 text-ink-muted transition-colors hover:bg-neutral-800 hover:text-ink">
+      {ui.aboutMe} <ArrowIcon class="h-2 w-5" />
+    </a>
+    <button type="button" class="flex h-13.5 w-full cursor-pointer items-center justify-between px-3.75 text-ink-muted transition-colors hover:bg-neutral-800 hover:text-ink" data-contact-open>
+      {ui.contact} <ArrowIcon class="h-2 w-5" />
+    </button>
+  </nav>
+
+  <div class="flex h-13.5 shrink-0 items-center justify-end px-3.75 text-sm">
+    <span lang="en">
+      {lang === 'en' ? <strong class="font-semibold">EN</strong> : <a href={switchHref(Astro.url, 'en')} class="hover:text-accent">EN</a>}
+      /
+      {lang === 'zh' ? <strong class="font-semibold" lang="zh-Hant">中文</strong> : <a href={switchHref(Astro.url, 'zh')} class="hover:text-accent" lang="zh-Hant">中文</a>}
+    </span>
+  </div>
+
+  <p class="flex h-13.5 shrink-0 items-center justify-center px-3.75 text-sm text-ink/85">
+    {ui.updatedOn} {site.updatedOn}
+  </p>
+</aside>

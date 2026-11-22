@@ -1,0 +1,111 @@
+---
+import type { CaseSection } from '../../data/case-types';
+import CaseModule from './CaseModule.astro';
+
+// One case section: a black card at least a screen tall, holding the overview line
+// and its modules. The card clips open/closed and its content reveals on scroll.
+interface Props {
+  section: CaseSection;
+}
+const { section } = Astro.props;
+---
+
+<section
+  id={`section-${section.id}`}
+  class="mb-5 flex min-h-[calc(100svh-7.5rem)] scroll-mt-25 flex-col justify-center rounded-4xl bg-surface p-5 md:min-h-[calc(100svh-3.75rem)] md:scroll-mt-7.5 md:p-7.5"
+  data-clip-frame
+>
+  <div class="flex flex-col gap-7.5" data-clip-content>
+    <div class="flex flex-col gap-2">
+      <h2 class="text-3xl leading-tight">{section.label}</h2>
+      <p class="text-base leading-tight text-ink-muted">{section.overview}</p>
+    </div>
+    {section.modules.map((m) => <CaseModule module={m} />)}
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Each card's look is one function of where it sits in the viewport, so fast scrolls,
+  // jumps from the section menu and scrolling back up always land on the right state.
+  //  - The card opens out from a smaller inset window as it scrolls in, stays fully open
+  //    while being read, then clips back to that window as it leaves (mirrors the entry).
+  //  - Its content is masked near the card's edges while it arrives or leaves, so only the
+  //    background shows there. Fully open cards have no mask at all.
+  const HIDDEN = 320; // px: how far in from the card edges the content is hidden
+  const SHOWN = -64; // px: past the 4rem fade, i.e. no mask
+  const mobile = window.matchMedia('(max-width: 47.99rem)');
+  const clamp = gsap.utils.clamp(0, 1);
+
+  document.querySelectorAll<HTMLElement>('[data-clip-frame]').forEach((frame) => {
+    const content = frame.querySelector<HTMLElement>('[data-clip-content]')!;
+    const state = { clip: 1, mask: 1 }; // 1 = fully closed / hidden, 0 = open / shown
+
+    const render = () => {
+      const side = mobile.matches ? 12 : 48;
+      const edge = mobile.matches ? 80 : 140;
+      const c = state.clip;
+      frame.style.clipPath = c < 0.001 ? 'inset(0px round 32px)' : `inset(${edge * c}px ${side * c}px round 32px)`;
+      const m = `${SHOWN + (HIDDEN - SHOWN) * state.mask}px`;
+      content.style.setProperty('--mt', m);
+      content.style.setProperty('--mb', m);
+    };
+
+    const toClip = gsap.quickTo(state, 'clip', { duration: 0.6, ease: 'power3', onUpdate: render });
+    const toMask = gsap.quickTo(state, 'mask', { duration: 0.6, ease: 'power3', onUpdate: render });
+
+    const targets = () => {
+      const { top, bottom } = frame.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // Entry: top edge from 100% → 45% of the viewport (clip), 90% → 35% (content).
+      // Exit mirrors it: bottom edge from 55% → 0% (clip), 65% → 10% (content).
+      const clip = Math.max(clamp((top - 0.45 * vh) / (0.55 * vh)), clamp((0.55 * vh - bottom) / (0.55 * vh)));
+      const mask = Math.max(clamp((top - 0.35 * vh) / (0.55 * vh)), clamp((0.65 * vh - bottom) / (0.55 * vh)));
+      return { clip, mask };
+    };
+
+    // Jump straight to the current target (passing a start value restarts quickTo there).
+    const jump = () => {
+      const n = targets();
+      toClip(n.clip, n.clip);
+      toMask(n.mask, n.mask);
+      state.clip = n.clip;
+      state.mask = n.mask;
+      render();
+    };
+    jump();
+
+    ScrollTrigger.create({
+      trigger: frame,
+      start: 'top bottom',
+      end: 'bottom top',
+      onUpdate: () => {
+        const n = targets();
+        toClip(n.clip);
+        toMask(n.mask);
+      },
+      // Snap to the resting state whenever the card leaves the screen or the layout changes.
+      onToggle: () => jump(),
+      onRefresh: () => jump(),
+    });
+  });
+</script>
+
+<style>
+  /* Soft-edged mask driven by --mt / --mb (top / bottom hidden depth). Fully visible by default. */
+  [data-clip-content] {
+    --mt: -4rem;
+    --mb: -4rem;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent var(--mt),
+      #000 calc(var(--mt) + 4rem),
+      #000 calc(100% - var(--mb) - 4rem),
+      transparent calc(100% - var(--mb))
+    );
+  }
+</style>

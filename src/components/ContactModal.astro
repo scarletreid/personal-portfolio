@@ -1,0 +1,130 @@
+---
+import { site } from '../data/projects';
+import { langOf, t } from '../i18n';
+
+const ui = t(langOf(Astro.url));
+
+// Contact form pop-up. Opens from any element with `data-contact-open`.
+// Desktop: a panel in the bottom-right corner. Mobile: full screen.
+const field =
+  'w-full rounded-lg border border-line-strong bg-surface-raised px-3 py-2.5 text-ink placeholder:text-ink-faint outline-none transition-colors focus:border-accent';
+const label = 'flex flex-col gap-1.5 text-sm text-ink-muted';
+---
+
+<dialog
+  class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-surface p-0 text-ink opacity-0 transition-[opacity,translate,overlay,display] transition-discrete duration-300 backdrop:bg-black/40 open:translate-y-0 open:opacity-100 starting:open:translate-y-4 starting:open:opacity-0 md:inset-auto md:right-6 md:bottom-6 md:h-auto md:w-96 md:rounded-2xl md:border md:border-line-strong md:shadow-2xl md:shadow-black/50 md:backdrop:bg-transparent"
+  aria-labelledby="contact-title"
+  data-contact-dialog
+>
+  <!--
+    Sent with Netlify Forms (Netlify reads `data-netlify` when the site is deployed, stores each message
+    under Forms, and can email it to you). Set `contactFormEndpoint` in src/data/projects.ts only to use
+    another service instead (e.g. Formspree).
+  -->
+  <form
+    method="POST"
+    name="contact"
+    action={site.contactFormEndpoint || '/'}
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    class="flex h-full flex-col gap-5 p-6"
+    data-contact-form
+    data-endpoint={site.contactFormEndpoint}
+    data-msg-not-connected={ui.formNotConnected}
+    data-msg-sending={ui.sending}
+    data-msg-sent={ui.sent}
+    data-msg-failed={ui.sendFailed}
+  >
+    <div class="flex items-center justify-between">
+      <h2 id="contact-title" class="text-xl leading-tight font-medium">{ui.contactTitle}</h2>
+      <button
+        type="button"
+        class="flex size-9 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink"
+        aria-label={ui.close}
+        data-contact-close
+      >
+        ✕
+      </button>
+    </div>
+
+    <input type="hidden" name="form-name" value="contact" />
+    <!-- Subject line of the email Netlify sends you. -->
+    <input type="hidden" name="subject" value="New message from your portfolio" />
+    <!-- Spam trap: hidden from people; bots that fill it in are dropped by Netlify. -->
+    <p class="hidden" aria-hidden="true">
+      <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <label class={label}>
+      {ui.name}
+      <input name="name" type="text" required autocomplete="name" class={field} />
+    </label>
+    <label class={label}>
+      {ui.email}
+      <input name="email" type="email" required autocomplete="email" class={field} />
+    </label>
+    <label class:list={[label, 'flex-1 md:flex-none']}>
+      {ui.message}
+      <textarea name="message" required rows="5" class:list={[field, 'flex-1 resize-none']}></textarea>
+    </label>
+
+    <p class="min-h-5 text-sm empty:hidden" aria-live="polite" data-contact-status></p>
+    <button
+      type="submit"
+      class="cursor-pointer rounded-full bg-accent px-5 py-2.5 font-medium text-black transition-[filter,opacity] hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
+    >
+      {ui.send}
+    </button>
+  </form>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-contact-dialog]');
+  const form = dialog?.querySelector<HTMLFormElement>('[data-contact-form]');
+  const status = dialog?.querySelector<HTMLElement>('[data-contact-status]');
+
+  if (dialog && form && status) {
+    const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    const say = (text: string, tone: 'ok' | 'error' = 'ok') => {
+      status.textContent = text;
+      status.classList.toggle('text-accent', tone === 'ok');
+      status.classList.toggle('text-red-400', tone === 'error');
+    };
+
+    document.querySelectorAll('[data-contact-open]').forEach((el) =>
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        say('');
+        dialog.showModal();
+        form.querySelector<HTMLInputElement>('[name=name]')?.focus();
+      }),
+    );
+    dialog.querySelector('[data-contact-close]')?.addEventListener('click', () => dialog.close());
+    // Clicking outside the panel (the backdrop) closes it.
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const endpoint = form.dataset.endpoint;
+      submit.disabled = true;
+      say(form.dataset.msgSending!);
+      try {
+        const res = endpoint
+          ? await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+          : // Netlify Forms: post the fields to a built page ("/"); Netlify picks it up by `form-name`.
+            await fetch('/', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString(),
+            });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        say(form.dataset.msgSent!);
+      } catch {
+        say(form.dataset.msgFailed!, 'error');
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+</script>

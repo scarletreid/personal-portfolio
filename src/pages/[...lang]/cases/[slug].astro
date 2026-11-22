@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SectionNav from '../../../components/case/SectionNav.astro';
+import CaseIntro from '../../../components/case/CaseIntro.astro';
+import CaseSection from '../../../components/case/CaseSection.astro';
+import CaseWrapUp from '../../../components/case/CaseWrapUp.astro';
+import { casesFor, writtenFor } from '../../../data/cases';
+import type { CaseStudy } from '../../../data/case-types';
+import { langOf, t } from '../../../i18n';
+
+// Built per request (not ahead of time) so src/middleware.ts can require the case password first.
+export const prerender = false;
+
+const lang = langOf(Astro.url);
+// Only /cases/… and /zh/cases/… are case pages.
+if (Astro.params.lang !== undefined && Astro.params.lang !== 'zh') return new Response(null, { status: 404 });
+
+const cases = casesFor(lang);
+const study: CaseStudy | undefined = cases.find((c) => c.slug === Astro.params.slug);
+if (!study) return new Response(null, { status: 404 });
+
+// Previous / Next cycle through the real (written) cases only; placeholder pages
+// still cycle through everything until they're replaced.
+const written = writtenFor(lang);
+const ring = written.some((w) => w.slug === study.slug) ? written : cases;
+const i = ring.findIndex((c) => c.slug === study.slug);
+const prev = ring[(i - 1 + ring.length) % ring.length];
+const next = ring[(i + 1) % ring.length];
+const navItems = [{ id: 'introduction', label: t(lang).introduction }, ...study.sections];
+---
+
+<BaseLayout title={`${study.name} — Medelin Oslo`}>
+  <div class="flex flex-col px-5 pb-16 text-ink md:flex-row md:gap-6 md:py-7.5 md:pr-4.5 md:pl-7.5">
+    <SectionNav items={navItems} />
+
+    <article class="flex max-w-240 min-w-0 flex-1 flex-col pt-6 md:pt-0">
+      <CaseIntro study={study} />
+      {study.sections.map((section) => <CaseSection section={section} />)}
+      <CaseWrapUp text={study.wrapUp} prev={prev} next={next} />
+    </article>
+  </div>
+</BaseLayout>

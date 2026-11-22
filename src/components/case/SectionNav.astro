@@ -1,0 +1,139 @@
+---
+interface Props {
+  items: { id: string; label: string }[];
+}
+const { items } = Astro.props;
+import { langOf, t } from '../../i18n';
+const ui = t(langOf(Astro.url));
+
+const link = [
+  'block rounded-full text-sm leading-tight font-light whitespace-nowrap text-ink-muted uppercase',
+  'transition-colors duration-300 hover:text-accent',
+  // Active item: sits on the gold pill.
+  "aria-[current=true]:px-3 aria-[current=true]:py-1 aria-[current=true]:font-normal aria-[current=true]:text-black aria-[current=true]:before:content-['✸_']",
+  'md:aria-[current=true]:py-0 md:aria-[current=true]:leading-10',
+];
+---
+
+{/*
+  One gold ✸ pill stays fixed in the middle (vertical middle on desktop, horizontal
+  middle on mobile) and never disappears; it just stretches to fit the active title.
+  The list of titles slides underneath it like a wheel, fading with distance on desktop.
+*/}
+<nav
+  aria-label={ui.caseSections}
+  class="sticky top-14 z-30 -mx-5 bg-canvas py-2 md:top-0 md:mx-0 md:h-dvh md:w-46 md:shrink-0 md:self-start md:overflow-hidden md:bg-transparent md:p-0"
+  data-section-nav
+>
+  <span
+    class="pointer-events-none absolute top-1/2 left-1/2 -translate-1/2 rounded-full bg-accent md:left-0 md:translate-x-0"
+    aria-hidden="true"
+    data-nav-pill
+  ></span>
+  <ul
+    class="relative z-10 flex items-center gap-4 overflow-x-auto px-[50%] [scrollbar-width:none] md:absolute md:inset-x-0 md:top-0 md:flex-col md:items-start md:gap-3 md:overflow-visible md:px-0"
+    data-nav-list
+  >
+    {
+      items.map((s, i) => (
+        <li class="shrink-0 transition-opacity duration-500">
+          <a href={`#${s.id}`} class:list={link} aria-current={i === 0 ? 'true' : undefined} data-section-link={s.id}>
+            {s.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const nav = document.querySelector<HTMLElement>('[data-section-nav]');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')];
+
+  // Scroll-spy: the active item follows the section crossing the middle of the viewport.
+  // Clicking an item smooth-scrolls to its section; the URL hash tracks it for sharing.
+  if (nav && links.length) {
+    const ids = links.map((a) => a.dataset.sectionLink!);
+    // Section elements are `section-<id>` so the `#<id>` hash never makes the browser jump-scroll.
+    const sectionOf = (id: string) => document.getElementById(`section-${id}`);
+
+    const list = nav.querySelector<HTMLElement>('[data-nav-list]')!;
+    const pill = nav.querySelector<HTMLElement>('[data-nav-pill]')!;
+    const desktop = matchMedia('(min-width: 48rem)');
+    const FADE = [1, 0.7, 0.45, 0.3]; // opacity by distance from the active item
+    let activeIndex = 0;
+
+    // Keep the active item in the middle: slide the list vertically on desktop,
+    // scroll the bar horizontally on mobile.
+    const centerActive = (animate: boolean) => {
+      const a = links[activeIndex];
+      const li = a.parentElement!;
+      // The pill stays put and only resizes to the active title.
+      gsap.to(pill, {
+        width: a.offsetWidth,
+        height: a.offsetHeight,
+        duration: animate ? 0.6 : 0,
+        ease: 'power3.out',
+        overwrite: true,
+      });
+      if (desktop.matches) {
+        const y = nav.clientHeight / 2 - (li.offsetTop + li.offsetHeight / 2);
+        gsap.to(list, { y, duration: animate ? 0.6 : 0, ease: 'power3.out', overwrite: true });
+        links.forEach((l, i) => {
+          l.parentElement!.style.opacity = String(FADE[Math.min(Math.abs(i - activeIndex), FADE.length - 1)]);
+        });
+      } else {
+        gsap.set(list, { y: 0, overwrite: true }); // also stops a desktop slide still running
+        links.forEach((l) => (l.parentElement!.style.opacity = ''));
+        list.scrollTo({
+          left: a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2,
+          behavior: animate ? 'smooth' : 'instant',
+        });
+      }
+    };
+
+    const setActive = (id: string) => {
+      activeIndex = Math.max(0, ids.indexOf(id));
+      links.forEach((a, i) => {
+        if (i === activeIndex) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      centerActive(true);
+    };
+
+    centerActive(false);
+    // Re-measure once web fonts are in, since titles change width when Inter loads.
+    document.fonts.ready.then(() => centerActive(false));
+    desktop.addEventListener('change', () => centerActive(false));
+    addEventListener('resize', () => centerActive(false));
+
+    const scrollToSection = (id: string, behavior: ScrollBehavior) => {
+      sectionOf(id)?.scrollIntoView({ behavior });
+    };
+
+    ids.forEach((id) => {
+      ScrollTrigger.create({
+        trigger: sectionOf(id),
+        start: 'top center',
+        end: 'bottom center',
+        onToggle: (self) => self.isActive && setActive(id),
+      });
+    });
+
+    links.forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = a.dataset.sectionLink!;
+        if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+        scrollToSection(id, 'smooth');
+      });
+    });
+    addEventListener('popstate', () => scrollToSection(location.hash.slice(1), 'smooth'));
+    if (ids.includes(location.hash.slice(1))) scrollToSection(location.hash.slice(1), 'instant');
+  }
+</script>

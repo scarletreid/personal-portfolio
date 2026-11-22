@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* Don't scan old build output for class names (it can point at deleted images). */
+@source not "../../dist";
+
+/*
+ * Primary design tokens.
+ * Each maps to the closest Tailwind palette value to the Figma design.
+ * Change the right-hand side to re-theme the whole site, e.g.
+ *   --color-primary: var(--color-red-900);
+ * Utilities are generated automatically: bg-primary, text-ink, border-line, ...
+ */
+@theme {
+  /* Brand */
+  --color-primary: var(--color-orange-900); /* rust: #7c311e in Figma */
+  --color-accent: var(--color-amber-500); /* gold star: #e2a226 */
+
+  /* Surfaces */
+  --color-canvas: var(--color-neutral-800); /* page background: #2d2d2d */
+  --color-surface: var(--color-neutral-950); /* panels, sidebar: #0a0a0a */
+  --color-surface-raised: var(--color-neutral-900); /* cards, menu rows: #1e1e1e */
+  --color-line: var(--color-neutral-800); /* dividers between cards */
+
+  /* Text: one warm white and one warm gray family, used on every page */
+  --color-ink: var(--color-stone-200); /* primary text: #f0ebe0 */
+  --color-ink-muted: var(--color-stone-400); /* secondary text, labels, menu */
+  --color-ink-faint: var(--color-stone-500); /* tertiary text, e.g. carousel counter */
+  --color-chip: var(--color-white); /* tag pill background */
+  --color-chip-ink: var(--color-black); /* tag pill text */
+
+  /* Case page */
+  --color-raised: var(--color-neutral-700); /* finding cards: #444444 */
+  --color-line-strong: var(--color-neutral-600); /* finding card border: #5a5a5a */
+  --color-panel: var(--color-neutral-600); /* experiment / prototype panels: #494949 */
+  --color-placeholder: var(--color-neutral-400); /* image placeholders: #949494 */
+  /* Research method tags. Tailwind has no close match for these muted hues
+     (nearest are grays), so they keep the exact Figma values. */
+  --color-method-competitor: #968fbf;
+  --color-method-reviews: #7fada6;
+  --color-method-self-testing: #c4a882; /* muted sand, same lightness as the other two */
+  --color-method-interviews: #c4919d; /* muted rose */
+  --color-method-ai: #8fa9c4; /* muted blue */
+
+  /* Type */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  /* About Me page only (its stylesheets are imported there) */
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --text-15: 0.9375rem; /* 15px: sidebar favorite cards (between sm 14px and base 16px) */
+  --text-15--line-height: 1.25;
+}
+
+@layer base {
+  html {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+  /* Images and videos can't be dragged out, selected, or long-pressed to save (iOS). */
+  img,
+  video {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}

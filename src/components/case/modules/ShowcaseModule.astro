@@ -1,0 +1,28 @@
+---
+import type { ShowcaseItem } from '../../../data/case-types';
+
+// Phone-shaped frames, each looping a screen recording or GIF (muted, so it can autoplay).
+interface Props {
+  items: ShowcaseItem[];
+}
+const { items } = Astro.props;
+const isVideo = (src: string) => /\.(mp4|webm)$/i.test(src);
+---
+
+<div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+  {
+    items.map((item) => (
+      <figure class="flex flex-col items-center gap-3">
+        <div class="aspect-9/19 w-full max-w-60 overflow-hidden rounded-4xl border-4 border-neutral-700 bg-placeholder">
+          {item.media &&
+            (isVideo(item.media) ? (
+              <video src={item.media} poster={item.poster} autoplay muted loop playsinline preload="metadata" class="size-full object-cover" />
+            ) : (
+              <img src={item.media} alt={item.label} loading="lazy" class="size-full object-cover" />
+            ))}
+        </div>
+        <figcaption class="text-sm text-ink-muted">{item.label}</figcaption>
+      </figure>
+    ))
+  }
+</div>

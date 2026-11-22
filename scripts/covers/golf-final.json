@@ -1,0 +1,84 @@
+{
+  "output": "src/assets/cases/golf-self-checkout/final/flow-v2.png",
+  "size": "3200x1300",
+  "bg": "#0b1f15",
+  "glows": [
+    {
+      "x": 0.1,
+      "y": 0.15,
+      "r": 0.28,
+      "color": "#24573a",
+      "opacity": 0.55
+    },
+    {
+      "x": 0.5,
+      "y": 0.25,
+      "r": 0.32,
+      "color": "#1d4a31",
+      "opacity": 0.45
+    },
+    {
+      "x": 0.92,
+      "y": 0.9,
+      "r": 0.3,
+      "color": "#24573a",
+      "opacity": 0.5
+    }
+  ],
+  "phones": [
+    {
+      "src": "src/assets/cases/golf-self-checkout/screens/1-home.webp",
+      "device": "tablet",
+      "x": 0.1053,
+      "y": 0.48,
+      "h": 0.62,
+      "rot": 0,
+      "z": 1
+    },
+    {
+      "src": "src/assets/cases/golf-self-checkout/screens/2-scan.webp",
+      "device": "tablet",
+      "x": 0.2632,
+      "y": 0.52,
+      "h": 0.62,
+      "rot": 0,
+      "z": 2
+    },
+    {
+      "src": "src/assets/cases/golf-self-checkout/screens/3-bill.webp",
+      "device": "tablet",
+      "x": 0.4211,
+      "y": 0.48,
+      "h": 0.62,
+      "rot": 0,
+      "z": 3
+    },
+    {
+      "src": "src/assets/cases/golf-self-checkout/screens/4-invoice.webp",
+      "device": "tablet",
+      "x": 0.5789,
+      "y": 0.52,
+      "h": 0.62,
+      "rot": 0,
+      "z": 4
+    },
+    {
+      "src": "src/assets/cases/golf-self-checkout/screens/5-payment.webp",
+      "device": "tablet",
+      "x": 0.7368,
+      "y": 0.48,
+      "h": 0.62,
+      "rot": 0,
+      "z": 5
+    },
+    {
+      "src": "src/assets/cases/golf-self-checkout/screens/6-done.webp",
+      "device": "tablet",
+      "x": 0.8947,
+      "y": 0.52,
+      "h": 0.62,
+      "rot": 0,
+      "z": 6
+    }
+  ]
+}

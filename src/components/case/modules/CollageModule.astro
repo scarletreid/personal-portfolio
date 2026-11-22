@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { CollagePiece } from '../../../data/case-types';
+
+// A tidy collage, no panel behind it: the hero image (e.g. the upright phones on their dark
+// background) on the left, and the detail crops stacked on the right. Column widths come from
+// the images' shapes so both columns end level. On mobile everything stacks.
+// The crops always show in full; the hero absorbs the few pixels the gaps add, by trimming
+// its edges (object-cover), so keep some plain background around the hero's subject.
+interface Props {
+  hero: ImageMetadata;
+  heroAlt: string;
+  pieces: CollagePiece[];
+  /** Which part of the hero stays in view when its edges are trimmed (CSS object-position). */
+  heroPosition?: string;
+}
+const { hero, heroAlt, pieces, heroPosition = 'center' } = Astro.props;
+// Height per width of the right stack vs the hero gives the column ratio for equal heights.
+const stackHeightPerWidth = pieces.reduce((sum, p) => sum + p.image.height / p.image.width, 0);
+const ratio = stackHeightPerWidth / (hero.height / hero.width);
+---
+
+{/* No pieces: the hero alone, full width at its own height. */}
+<div class:list={['grid gap-4', pieces.length > 0 && 'collage-grid']} style={pieces.length > 0 ? `--hero:${ratio.toFixed(3)}fr` : undefined}>
+  {/* sm:h-0 + min-h-full: the hero takes the stack's height instead of setting it. */}
+  <Image
+    src={hero}
+    alt={heroAlt}
+    width={1400}
+    class:list={['h-auto w-full rounded-xl', pieces.length > 0 && 'sm:h-0 sm:min-h-full sm:object-cover']}
+    style={`object-position: ${heroPosition}`}
+  />
+  {
+    pieces.length > 0 && (
+      <div class="flex flex-col gap-4">
+        {pieces.map((p) => (
+          <Image src={p.image} alt={p.alt} width={800} class="h-auto w-full rounded-xl" />
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<style>
+  @media (min-width: 40rem) {
+    .collage-grid {
+      grid-template-columns: var(--hero) 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+{
+  "output": "src/assets/cases/pos-tablet/final/tablets-v2.png",
+  "size": "1600x1600",
+  "device": "tablet",
+  "bg": "#0a0920",
+  "glows": [
+    {
+      "x": 0.1,
+      "y": 0.15,
+      "r": 0.28,
+      "color": "#2b2775",
+      "opacity": 0.55
+    },
+    {
+      "x": 0.5,
+      "y": 0.25,
+      "r": 0.32,
+      "color": "#23206a",
+      "opacity": 0.45
+    },
+    {
+      "x": 0.92,
+      "y": 0.9,
+      "r": 0.3,
+      "color": "#2b2775",
+      "opacity": 0.5
+    },
+    {
+      "x": 0.3,
+      "y": 1.0,
+      "r": 0.2,
+      "color": "#1d1a55",
+      "opacity": 0.4
+    }
+  ],
+  "phones": [
+    {
+      "src": "src/assets/cases/pos-tablet/cover/pos-main.png",
+      "x": 0.4,
+      "y": 0.28,
+      "h": 0.47,
+      "rot": 0,
+      "z": 2
+    },
+    {
+      "src": "src/assets/cases/pos-tablet/cover/delivery-orders.webp",
+      "x": 0.6,
+      "y": 0.72,
+      "h": 0.47,
+      "rot": 0,
+      "z": 1
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+ONLINE ORDER SYSTEM  (2024 · Web Ordering)
+============================================================
+
+TITLE
+  A more modern, more guiding way to order from food & beverage stores
+
+HEADER IMAGE ALT
+  The ordering menu on a tablet: the store’s details, a promo banner, categories and
+  product cards, with the cart at the bottom.
+
+META
+  GOAL: Guide customers through ordering
+  USERS: Customers of food & beverage stores
+  ROLE: UX/UI Designer, plus front-end CSS and responsive layout
+  TEAM: Me + 2 front-end engineers + 1 back-end engineer
+  TIMELINE: May 16, 2023 – May 2, 2024
+  TOOLS: Figma, VS Code
+
+SUMMARY
+  An online ordering system for our food & beverage clients: customers can pre-order for
+  delivery or order in store. The system already existed, and I redesigned it to look more
+  modern and to guide customers through each step of ordering.
+
+------------------------------------------------------------
+SECTION 1: Research
+------------------------------------------------------------
+
+Overview:
+  The existing system worked, but it was very basic, and its flow was different from what
+  customers know: they had to choose a store before anything else. I studied the online
+  ordering systems of many different kinds of stores to see how they guide customers.
+
+[research]
+  1. Competitor Research  (Competitor)
+     Studied three online ordering systems: 你訂, Ocard and Oddle Eats. Most follow the same
+     path: find a store, choose items in a pop-up, then confirm. Some let friends order
+     together in one group, and one lets customers order without signing up.
+     Image alt: Four boards of screenshots from three online ordering systems, with
+     handwritten notes: find a brand or place, choose items in pop-up windows, then
+     confirm; group ordering; and no sign-up needed.
+  2. Internal Testing  (Self-testing)
+     Went through the existing system myself. It took time to work out which button to
+     press next, because nothing guided the way and the flow was different from what
+     people are used to. Products had no pictures, and on a phone, where most people
+     order, some text and buttons were too small to read or tap.
+     Image alt: Three phone screens of the old 享訂 share order system: sign in with a phone
+     number, a menu of names and prices, and a checkout form.
+
+[findings]
+  1. Insight: No guidance on what to do next.
+     What I saw: It took time to understand which button to press, and the flow was
+     different from the ordering systems people already know.
+     Design decision: Follow the familiar flow, and give every page one clear next step.
+  2. Insight: It looked too basic (陽春).
+     What I saw: Products had no pictures, so customers couldn’t imagine what they were
+     ordering.
+     Design decision: Show a photo with every product, and a promo banner to make the menu
+     feel alive.
+  3. Insight: Too small for a phone.
+     What I saw: Most customers order on their phone, but some text and buttons were too
+     small to read or tap.
+     Design decision: Design for the phone first, with bigger text and buttons that are
+     easy to tap.
+
+------------------------------------------------------------
+SECTION 2: Experimentation
+------------------------------------------------------------
+
+Overview:
+  I sketched every step of ordering on paper, from choosing a menu to following an order,
+  trying several layouts for each page before taking one into Figma.
+
+[carousel]
+  1. Menu Selection
+     Six layouts for the store’s menu page, next to a list of what it had to hold: search,
+     store information, promos, view options, filters, group orders and reviews. **The
+     store and its promos come first, and Check Cart stays at the bottom of every
+     layout.**
+  2. Menu Details
+     Different ways to show one product. **The photo leads, the options sit below it, and
+     Add to Cart stays at the bottom**, with a version for products without a photo and a
+     panel for extra options.
+  3. Group Order Cart
+     The cart for a group order’s leader. **Everyone’s order sits in its own row, marked
+     paid or unpaid, and the leader locks the cart before checking out**, so nobody adds
+     anything at the last second. Notes beside it ask what happens when someone is still
+     choosing.
+  4. Confirmation
+     Layouts for the last step, with a list of what it had to cover: **delivery, take-out
+     or dine-in, address, order list, payment method, promo code and the total, all on one
+     page before confirming.**
+  5. Order Tracking
+     Five ways to follow an order. **The status and arrival time lead, then where it’s
+     going**, and in a group order, everyone in the group shows below, so the leader can
+     see who’s in.
+
+------------------------------------------------------------
+SECTION 3: Prototyping
+------------------------------------------------------------
+
+Overview:
+  Prototyped in Figma for both sides: the front of house, where customers order on their
+  phone or the web, and the back of house, where the store receives and prepares orders on
+  a computer or a phone.
+
+[media-tabs]
+  Tab 1: Customer: Phone
+     Ordering on a phone, from the menu to a placed order. **Check out stays at the bottom
+     of every page**, and **everything to confirm sits on one page**, so customers always
+     know their next step.
+       Step 1: The store’s menu, with promos up top and the cart always at the bottom
+       Step 2: The cart keeps each drink’s options, with delivery or pickup at the top
+       Step 3: One page to confirm delivery, payment and the order before placing it
+       Step 4: The order’s status, progress bar and expected time
+  Tab 2: Customer: Web
+     The same flow on a computer, using the wider screen. **The cart opens as a side
+     panel** instead of a new page, and **an order’s progress opens in a window** over My
+     Orders.
+       Step 1: Choose take-out or delivery and find a store near you
+       Step 2: The menu, with the store’s details and categories beside it
+       Step 3: The cart slides in from the side, so the menu stays in view
+       Step 4: Checkout in two columns: details on the left, the order on the right
+       Step 5: My Orders opens a window with the order’s progress
+  Tab 3: Store: PC
+     The back of house on a computer. Orders move through **three clear tabs: new, in
+     progress and booked**, and each order has **one main action at a time**: accept, then
+     notify, then send out.
+       Step 1: Orders split into new, in progress and booked, with a count on each
+       Step 2: A new order: check the items, then accept or reject
+       Step 3: In progress: notify the customer, send it out, or cancel
+       Step 4: Turn items on or off when they sell out
+       Step 5: Settings: preparation time, order types, payment and delivery fees
+  Tab 4: Store: Phone
+     The store app on a phone, for staff on the move. Besides orders and the menu, **rush
+     hour mode lets a busy store pause new orders** for a set time, and customers are told
+     their order will take longer.
+       Step 1: New orders, in progress and booked, as tabs at the bottom
+       Step 2: Each order lists its items by customer, then Accept
+       Step 3: Cancel, notify or send out from the order
+       Step 4: Rush hour mode: pause orders for 10 minutes to an hour
+       Step 5: Turn menu items on or off
+  Tab 5: Store: Menu Edit
+     The owner’s back office, where the menu customers see is built. **Every product gets
+     a photo, price and availability**, and **add-ons are set up once with their rules**,
+     like choosing exactly two toppings, then shared across products.
+       Step 1: Menus by time of day, each with its categories and hours
+       Step 2: A menu’s items with photo, price and availability, edited in a side panel
+       Step 3: Add-ons like toppings, shared across products
+       Step 4: Set how many choices are required, and which products include it
+       Step 5: Each option with its extra price and availability
+
+------------------------------------------------------------
+SECTION 4: Before & After
+------------------------------------------------------------
+
+Overview:
+  The old system, as one drink shop used it, next to the redesign, on a phone, where most
+  customers order, and on the web. Drag the slider to compare.
+
+[compare-tabs]
+  Tab 1: Menu
+     Before: A banner and category tabs, then a plain list of names and prices. Items had
+     no pictures or descriptions, so customers couldn’t picture what they were ordering.
+     After: The store and its address come first, then a promo banner, category tabs, and
+     a photo, short description and price for every product, with the cart always at the
+     bottom.
+  Tab 2: Pickup or Delivery
+     Before: A pop-up blocked the menu until customers chose pickup or delivery, before
+     they had seen a single drink.
+     After: Customers browse first. Pickup or delivery is a simple switch at the top of
+     the cart, right above their drinks and options.
+  Tab 3: Web: Choose a Store
+     Before: A long grid of every store, each with only an address, phone number and
+     hours. Customers had to scroll and read through them to find one near them.
+     After: Customers choose pickup or delivery, type an address or use their location,
+     and the nearest store is picked for them, with its distance, hours and minimum order.
+  Tab 4: Web: Menu
+     Before: The store’s name on a colored bar and a large banner, then three columns of
+     plain names and prices, with no pictures.
+     After: The store’s details sit beside a promo banner, categories stay in a side list,
+     and every product has a photo, a short description and its price.
+
+------------------------------------------------------------
+SECTION 5: Final Design
+------------------------------------------------------------
+
+Overview:
+  The finished system, on the web and on a phone. On the left, the customer side, where
+  the menu, promos and cart guide each order; on the right, the store side, where staff
+  turn dishes on or off and accept new orders in one tap.
+
+[collage]
+  Hero alt: The whole system on dark blue: the customer menu in a web browser and on a
+  phone, and the store’s new orders page in a web browser beside a new order with an
+  Accept button on a phone.
+
+------------------------------------------------------------
+WRAP-UP
+------------------------------------------------------------
+  This was the first complex system I designed at my company. Everyone has used an online
+  ordering system and knows how one works, so the challenge wasn’t the idea, but making it
+  smooth and able to guide people. Helping customers finish what they came to do, with a
+  clear next step on every page, mattered more than any single screen. Besides the design,
+  I also wrote some of the front-end CSS for the responsive layout, which showed me how a
+  design holds up on real screen sizes.

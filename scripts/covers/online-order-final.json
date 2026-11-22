@@ -1,0 +1,14 @@
+{
+  "output": "src/assets/cases/online-order/final/screens-v1.png",
+  "size": "1600x1500",
+  "bg": "#0a1233",
+  "glows": [
+    { "x": 0.1, "y": 0.15, "r": 0.28, "color": "#1c3d9e", "opacity": 0.55 },
+    { "x": 0.5, "y": 0.25, "r": 0.32, "color": "#173080", "opacity": 0.45 },
+    { "x": 0.92, "y": 0.9, "r": 0.3, "color": "#1c3d9e", "opacity": 0.5 }
+  ],
+  "phones": [
+    { "src": "src/assets/cases/online-order/screens/menu-tablet-clean.png", "device": "tablet", "x": 0.4, "y": 0.42, "h": 0.5, "rot": 0, "z": 1 },
+    { "src": "src/assets/cases/online-order/screens/menu-phone-clean.png", "island": false, "x": 0.8, "y": 0.6, "h": 0.72, "rot": 0, "z": 2 }
+  ]
+}

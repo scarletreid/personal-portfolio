@@ -1,0 +1,183 @@
+POS TABLET REDESIGN  (2026 · Tablet POS)
+============================================================
+
+TITLE
+  Redesigning our POS as a simple tablet app for food & beverage and retail stores
+
+HEADER IMAGE ALT
+  The tablet POS main screen: the order column on the left, coffee product cards and
+  colored category tabs on the right.
+
+META
+  GOAL: A simple POS that runs on a tablet
+  USERS: Food & beverage and retail stores
+  ROLE: UX/UI Designer
+  TEAM: Me + 1 front-end engineer
+  TIMELINE: Jun 2026 – Jul 2026
+  TOOLS: Figma, Figma MCP, Claude
+
+SUMMARY
+  Our company sells a POS for store owners who want something simple and would rather run
+  it on a tablet. I redesigned our existing POS into a tablet version that works for two
+  kinds of stores, food & beverage and retail, working with one front-end engineer. I
+  designed in Figma, and used Claude with the Figma MCP along the way.
+
+------------------------------------------------------------
+SECTION 1: Research
+------------------------------------------------------------
+
+Overview:
+  Tablet POS is very common in Taiwan: many store owners would rather not buy a full POS
+  system and use their own tablet instead, which costs less and does other jobs too. Our
+  POS, though, was designed for a bigger POS screen. I tested it on a tablet myself, saw
+  how our own team struggled with it, and studied tablet POS apps from Taiwan and abroad.
+
+[research]
+  1. Competitor Research  (Competitor, Reviews)
+     Printed each Taiwanese and international tablet POS on A4, wrote its pros and cons by
+     hand, and read what people said about it online, to learn what makes a good tablet
+     POS.
+     Image alt: Five printed A4 sheets of Taiwanese and international tablet POS apps
+     (Square, Toast, iCHEF and more), with handwritten pros and cons and highlighted ideas
+     on each.
+  2. Internal Testing  (Self-testing)
+     Used our existing POS on a tablet myself, and outlined what got in the way: fifteen
+     small function buttons at once, bright colors that meant nothing, cut-off product
+     names and tiny scroll arrows. Even our customer service team and engineers, testing
+     it every day, had trouble finding the button they needed.
+     Image alt: The old POS on a tablet with problem spots outlined: bright mixed-color
+     keys, fifteen small function buttons, product tiles with cut-off names, and tiny
+     scroll arrows.
+
+[findings]
+  1. Insight: It was built for a bigger screen.
+     What I saw: On a tablet, the layout became too compact and the buttons too small to
+     tap comfortably.
+     Design decision: Lay the screens out for a tablet, with larger buttons.
+  2. Insight: Too many buttons for a first-time user.
+     What I saw: Even our own customer service and engineers struggled to find the button
+     they wanted.
+     Design decision: Show only what each step needs.
+  3. Insight: The best competitors keep it simple.
+     What I saw: Clear buttons, few colors, and a step-by-step flow that never overwhelms
+     the user.
+     Design decision: Fewer colors, clearer buttons, and one step at a time.
+
+------------------------------------------------------------
+SECTION 2: Experimentation
+------------------------------------------------------------
+
+Overview:
+  I sketched layouts on paper, used Figma AI for a quick first draft, then refined every
+  screen by hand. Sketch on the left, digital on the right.
+
+[carousel]
+  1. A First Draft with Figma AI
+     I described the structure to Figma AI: a vertical icon navbar, an order column with
+     total and pay, and product cards colored by category. **AI is great for a simple
+     starting layout; for the details I iterate by hand, because when AI can’t reach what
+     I imagine, it’s often faster to do it myself.**
+  2. A Vertical Layout for Retail
+     Our engineer told me most retail stores scan products with a barcode scanner instead
+     of tapping, and want room to see everything scanned. **So I turned the layout
+     vertical: a long list of scanned items, and a smaller touch area just for products
+     without a barcode.**
+  3. Payment Methods & Invoice
+     Every method works differently: tap a card, type the cash received and confirm, or
+     scan for LINE Pay and JKOPAY. **Common cash amounts show first as quick buttons, and
+     the invoice type is picked on the same screen as the payment.**
+  4. Multiple Payments
+     After the first payment design, our engineer asked for multiple payments, so I went
+     back to it. **Cash, vouchers and gift cards can be split, but card, LINE Pay and
+     JKOPAY always settle the rest.** Entering less than the total clearly switches the
+     screen to multiple payments.
+  5. Online Orders
+     Orders arrive from Foodpanda, Uber Eats, our own online ordering and self-delivery.
+     **Each source has its own color and tab, new and accepted orders sit in separate
+     columns, and the order number, pickup time and items can be read at a glance.**
+  6. Bulk Orders in the POS
+     We wanted bulk (group-buy) orders inside the POS, but how would a cashier know a
+     customer has one? **When the cashier enters the member, a reminder shows their
+     waiting bulk orders with a quick add to cart, and a safeguard asks again before
+     checkout so they aren’t forgotten.**
+
+------------------------------------------------------------
+SECTION 3: Prototyping
+------------------------------------------------------------
+
+Overview:
+  I made the multiple-payment flow clickable, using Figma AI to prototype it quickly, and
+  tested it with our engineers and customer service team. Their feedback shaped the flows
+  below.
+
+[media-tabs]
+  Tab 1: Multiple Payments
+     Cashiers won’t get step-by-step instructions, so I tested whether people could split
+     a payment without being taught. I tried several payment layouts to find the one that
+     confused people least. Engineers added that some of our clients need to mix payment
+     types.
+       Step 1: Pick the invoice type on the same screen as the payment
+       Step 2: For a mobile carrier, scan the customer’s barcode or type it in
+       Step 3: Cash and vouchers can pay part; card, LINE Pay or JKOPAY pays the rest
+       Step 4: Paid, with the change shown clearly
+  Tab 2: Bulk Order Pickup
+     When a member with a bulk order is entered, a reminder pops up. The cashier finds the
+     customer by the last digits of their phone number, picks the orders that have arrived
+     and adds them to the cart.
+       Step 1: The cashier enters the member at checkout
+       Step 2: A reminder says their bulk order has arrived
+       Step 3: Find the customer by the last digits of their phone
+       Step 4: Tick the orders that arrived and add them to the cart
+  Tab 3: Online Orders
+     One screen for every delivery platform: a colored edge shows the source, new and
+     accepted orders sit in two columns, and each card leads with the order number, pickup
+     time and items.
+
+------------------------------------------------------------
+SECTION 4: Before & After
+------------------------------------------------------------
+
+Overview:
+  The full POS isn’t going away: it stays with stores that use POS hardware. This compares
+  how it looked on a tablet with the new tablet version, a simpler option for owners who
+  use their own tablet.
+
+[compare-tabs]
+  Tab 1: Main Screen
+     Before: On a tablet, the full POS showed everything at once: fifteen small function
+     buttons, product names cut off inside crowded tiles, and bright colors that didn’t
+     mean anything.
+     After: The tablet version keeps only what a sale needs: large product cards colored
+     by category, a clear order column and one Pay button. Everything else moves into
+     More.
+
+------------------------------------------------------------
+SECTION 5: Final Design
+------------------------------------------------------------
+
+Overview:
+  The finished tablet POS, for food & beverage and retail stores. Search results show each
+  item’s category color and price, item actions sit in large round buttons, and a new
+  online order pops up with a countdown to its pickup time.
+
+[collage]
+  Hero alt: Two tablets on dark navy: the main POS screen with coffee products, and the
+  online orders screen.
+  1. Search results for coffee: four products with photos, colored category tags and
+  prices.
+  2. Item actions in round buttons: delete, check price, set unit price, discount and
+  quantity.
+  3. A new order popup: order #LC-0155 with three items, a 20-minute countdown to 12:15,
+  the total, and Reject and Accept buttons.
+
+------------------------------------------------------------
+WRAP-UP
+------------------------------------------------------------
+  There are a lot of POS designs out there, and many share a similar layout, yet not every
+  one is simple and easy to use. With this project I challenged myself to question whether
+  those common layouts are really the best. Because of time limits, this first version
+  covers the basic POS functions, kept simple. In internal testing, our team could
+  complete sales without much of a learning curve, which I count as the real success.
+  Next, I’d like to bring more into the tablet itself, like clocking in, adding products
+  and setting discounts directly in the POS instead of the back office, so a store can run
+  everything from one tablet.

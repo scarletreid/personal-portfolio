@@ -1,0 +1,188 @@
+---
+import { Image } from 'astro:assets';
+import type { MediaTab } from '../../../data/case-types';
+import Tabs from '../ui/Tabs.astro';
+import MediaFrame from '../ui/MediaFrame.astro';
+
+interface Props {
+  tabs: MediaTab[];
+}
+const { tabs } = Astro.props;
+import { langOf, t as tr } from '../../../i18n';
+const ui = tr(langOf(Astro.url));
+// Each flow's screen shape, from its first screen: phones (tall), portrait tablets, or landscape tablets.
+const shapeOf = (t: MediaTab) => {
+  if (t.aspect) return 'landscape';
+  const first = t.steps?.[0]?.image;
+  if (!first) return 'phone';
+  const r = first.height / first.width;
+  return r >= 1.6 ? 'phone' : r > 1 ? 'portrait' : 'landscape';
+};
+---
+
+<div data-media-tabs>
+  <Tabs labels={tabs.map((t) => t.label)}>
+    {
+      tabs.map((t) => (
+        <div class="flex flex-col gap-5 rounded-2xl bg-panel px-5 py-6" data-tab-panel>
+          {/* **Main point** in a description is shown in the bright accent color. */}
+          <p class="text-base leading-tight">
+            {t.description
+              .split(/\*\*(.+?)\*\*/)
+              .map((part, j) => (j % 2 ? <strong class="font-medium text-accent">{part}</strong> : part))}
+          </p>
+          {/* Prototype screens are shown as they are, without a zoomed view. */}
+          {t.steps ? (
+            // Screens in rows that always fit the panel (see the styles below for how many per row).
+            // The arrow (or "or") sits in the gap before each screen.
+            <div class="@container">
+            <ol class="flow grid justify-center gap-x-8 gap-y-6" data-count={t.steps.length} data-shape={shapeOf(t)} data-columns={t.columns}>
+              {t.steps.map((s, j) => (
+                <li class="min-w-0">
+                  <figure>
+                    <div class="relative">
+                    {j > 0 && (
+                      <span
+                        class="absolute top-1/2 right-full flex w-8 -translate-y-1/2 justify-center text-ink-muted @min-[30rem]:w-10"
+                        aria-label={s.or ? ui.or : ui.then}
+                        data-arrow
+                      >
+                        {s.or ? (
+                          <span class="text-sm">or</span>
+                        ) : (
+                          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                          </svg>
+                        )}
+                      </span>
+                    )}
+                    {/*
+                      Every screen keeps its full width (never cropped at the sides). The frame has one shape per
+                      flow; taller screens are cut at the bottom, shorter ones sit at the top with space below.
+                      Both the frame and the image are rounded, so corners match either way.
+                    */}
+                    <div
+                      class:list={['flex w-full flex-col justify-start overflow-hidden rounded-xl', shapeOf(t) === 'phone' && 'aspect-[6/13]']}
+                      style={shapeOf(t) === 'phone' ? undefined : `aspect-ratio: ${t.aspect ?? `${t.steps![0].image.width} / ${t.steps![0].image.height}`}`}
+                    >
+                      <Image
+                        src={s.image}
+                        alt={s.caption}
+                        width={shapeOf(t) === 'landscape' ? 800 : 480}
+                        class="block h-auto w-full rounded-xl"
+                      />
+                    </div>
+                    </div>
+                    <figcaption class="mt-3 text-sm leading-snug text-ink-muted">
+                      <span class="text-ink">{j + 1}.</span> {s.caption}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ol>
+            </div>
+          ) : t.image ? (
+            <div class="overflow-hidden rounded-lg">
+              <MediaFrame image={t.image} alt={t.label} class="h-63 w-full object-contain! md:h-80" />
+            </div>
+          ) : (
+            <MediaFrame alt={t.label} class="h-63 w-full md:h-80" />
+          )}
+        </div>
+      ))
+    }
+  </Tabs>
+
+</div>
+
+<style>
+  /*
+   * Tablet screens. Landscape: 1 per row when narrow, 2 when there's room.
+   * Portrait: 2 per row when narrow, 4 when wide. Screens are wider than phones.
+   * (The phone rules further down are written for the default shape only.)
+   */
+  .flow[data-shape='landscape'] {
+    grid-template-columns: minmax(0, 24rem);
+  }
+  .flow[data-shape='landscape'] [data-arrow] {
+    display: none;
+  }
+  @container (width >= 30rem) {
+    .flow[data-shape='landscape'] {
+      grid-template-columns: repeat(2, minmax(0, 24rem));
+      column-gap: 2.5rem;
+    }
+    .flow[data-shape='landscape'] > li [data-arrow] {
+      display: flex;
+    }
+    .flow[data-shape='landscape'] > li:nth-child(2n + 1) [data-arrow] {
+      display: none;
+    }
+  }
+  /* Landscape tablets, 3 per row (columns: 3) once the panel is wide enough. */
+  @container (width >= 44rem) {
+    .flow[data-shape='landscape'][data-columns='3'] {
+      grid-template-columns: repeat(3, minmax(0, 16rem));
+      column-gap: 2.5rem;
+    }
+    .flow[data-shape='landscape'][data-columns='3'] > li:nth-child(2n + 1) [data-arrow] {
+      display: flex;
+    }
+    .flow[data-shape='landscape'][data-columns='3'] > li:nth-child(3n + 1) [data-arrow] {
+      display: none;
+    }
+  }
+  .flow[data-shape='portrait'] {
+    grid-template-columns: repeat(2, minmax(0, 13rem));
+  }
+  .flow[data-shape='portrait'] > li:nth-child(2n + 1) [data-arrow] {
+    display: none;
+  }
+  @container (width >= 40rem) {
+    .flow[data-shape='portrait'] {
+      grid-template-columns: repeat(4, minmax(0, 13rem));
+      column-gap: 2.5rem;
+    }
+    .flow[data-shape='portrait'] > li [data-arrow] {
+      display: flex;
+    }
+    .flow[data-shape='portrait'] > li:nth-child(4n + 1) [data-arrow] {
+      display: none;
+    }
+  }
+
+  /*
+   * Screens per row, from the panel's own width: 2 when narrow, 3 when there's room, 4 when wide.
+   * Every flow uses the same count, so screens are the same size in every tab; longer flows wrap.
+   * The arrow in front of the first screen of each row is hidden.
+   */
+  .flow[data-shape='phone'] {
+    grid-template-columns: repeat(2, minmax(0, 10.5rem));
+  }
+  .flow[data-shape='phone'] > li:nth-child(2n + 1) [data-arrow] {
+    display: none;
+  }
+  @container (width >= 30rem) {
+    .flow[data-shape='phone'] {
+      grid-template-columns: repeat(3, minmax(0, 10.5rem));
+      column-gap: 2.5rem;
+    }
+    .flow[data-shape='phone'] > li:nth-child(2n + 1) [data-arrow] {
+      display: flex;
+    }
+    .flow[data-shape='phone'] > li:nth-child(3n + 1) [data-arrow] {
+      display: none;
+    }
+  }
+  @container (width >= 40rem) {
+    .flow[data-shape='phone'] {
+      grid-template-columns: repeat(4, minmax(0, 10.5rem));
+    }
+    .flow[data-shape='phone'] > li:nth-child(3n + 1) [data-arrow] {
+      display: flex;
+    }
+    .flow[data-shape='phone'] > li:nth-child(4n + 1) [data-arrow] {
+      display: none;
+    }
+  }
+</style>

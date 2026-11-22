@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+import CursorPreview from '../components/CursorPreview.astro';
+import ContactModal from '../components/ContactModal.astro';
+import { site } from '../data/projects';
+import { href, langOf, t } from '../i18n';
+
+interface Props {
+  title?: string;
+}
+const lang = langOf(Astro.url);
+const ui = t(lang);
+const { title = ui.siteTitle } = Astro.props;
+---
+
+<!doctype html>
+<html lang={ui.htmlLang} class="max-md:data-menu-open:overflow-hidden">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Tab icon: yellow star on a rust-brown circle. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon-star.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-star.png" />
+    <!-- Keep the site out of search engines: no indexing, link following, cached copies or image search. -->
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-dvh">
+    <!-- Mobile top bar; the sidebar becomes a drawer below md -->
+    <header class="sticky top-0 z-50 flex h-14 items-center justify-between bg-surface pr-1.5 pl-4 md:hidden">
+      <a href={href(lang, '/')} class="text-base">{site.owner}</a>
+      <button
+        type="button"
+        class="group flex size-11 cursor-pointer flex-col items-center justify-center gap-1.5"
+        aria-label={ui.menu}
+        aria-expanded="false"
+        data-label-open={ui.menu}
+        data-label-close={ui.closeMenu}
+        aria-controls="site-menu"
+        data-menu-toggle
+      >
+        <span class="h-px w-5 bg-ink transition-transform duration-200 group-aria-expanded:translate-y-0.875 group-aria-expanded:rotate-45"></span>
+        <span class="h-px w-5 bg-ink transition-transform duration-200 group-aria-expanded:-translate-y-0.875 group-aria-expanded:-rotate-45"></span>
+      </button>
+    </header>
+
+    <div class="flex min-h-[calc(100dvh-3.5rem)] flex-col md:min-h-dvh md:flex-row">
+      <div
+        id="site-menu"
+        class="fixed inset-x-0 top-14 bottom-0 z-40 hidden bg-canvas p-3 data-open:block md:static md:block md:w-75 md:shrink-0"
+      >
+        <Sidebar />
+      </div>
+      <main class="flex min-w-0 flex-1 flex-col md:pr-3">
+        <slot />
+      </main>
+    </div>
+    <CursorPreview />
+    <ContactModal />
+  </body>
+</html>
+
+<script>
+  // Make images and videos harder to save: no right-click menu ("Save image as…") and no dragging them
+  // out to the desktop. (This deters casual saving; it can't stop screenshots or browser dev tools.)
+  const isMedia = (t: EventTarget | null) => t instanceof Element && !!t.closest('img, picture, video, svg image');
+  document.addEventListener('contextmenu', (e) => { if (isMedia(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', (e) => { if (isMedia(e.target)) e.preventDefault(); });
+
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.getElementById('site-menu');
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
+      menu.toggleAttribute('data-open', open);
+      document.documentElement.toggleAttribute('data-menu-open', open);
+    };
+    toggle.addEventListener('click', () => setOpen(!menu.hasAttribute('data-open')));
+    menu.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a, [data-contact-open]')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.hasAttribute('data-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    // Reset if the viewport grows past the mobile breakpoint while open.
+    matchMedia('(min-width: 48rem)').addEventListener('change', (e) => e.matches && setOpen(false));
+  }
+</script>

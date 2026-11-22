@@ -1,0 +1,25 @@
+---
+import type { ResearchMethod } from '../../../data/case-types';
+import { langOf, t } from '../../../i18n';
+
+interface Props {
+  method: ResearchMethod;
+}
+const { method } = Astro.props;
+const color = {
+  Competitor: 'bg-method-competitor',
+  Reviews: 'bg-method-reviews',
+  'Self-testing': 'bg-method-self-testing',
+  Interviews: 'bg-method-interviews',
+  'AI research': 'bg-method-ai',
+}[method];
+---
+
+<span
+  class:list={[
+    'inline-flex items-center rounded-full px-2 py-1 text-xs leading-snug font-medium text-neutral-950',
+    color,
+  ]}
+>
+  {t(langOf(Astro.url)).methods[method] ?? method}
+</span>

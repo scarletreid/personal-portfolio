@@ -1,0 +1,10 @@
+{
+  "output": "src/assets/cases/fengkang/final/phones-fan.png",
+  "size": "1800x1200",
+  "layout": "fan",
+  "phones": [
+    "src/assets/cases/fengkang/cover/shop-fresh.webp",
+    "src/assets/cases/fengkang/cover/line-rich-menu-v2.png",
+    "src/assets/cases/fengkang/cover/redeem-barcode-v2.png"
+  ]
+}
