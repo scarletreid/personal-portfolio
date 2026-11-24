@@ -2,7 +2,6 @@ import type { ImageMetadata } from 'astro';
 import researchImage from '../assets/cases/research.png';
 import introHeader from '../assets/cases/intro-header.jpg';
 import { favoritesFor, projects, projectsFor } from './projects';
-import { fengkang } from './cases/fengkang';
 import { writtenFor } from './cases';
 import { href, type Lang } from '../i18n';
 
@@ -51,20 +50,39 @@ const dateOf = (lang: Lang, slug: string) => {
   return t && !t.startsWith('[') ? t : String(c?.year ?? '');
 };
 
-/** UI/UX work: the homepage projects plus the favorites, each linking to its case. */
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/**
+ * When a case ended, as a sortable number (YYYYMMDD), read from its English TIMELINE, e.g.
+ * "Jun 4 – Oct 23, 2024", "Nov 1 – 13, 2026" or "Oct 2025 – Jan 2026". Falls back to the case year.
+ */
+const endedOn = (slug: string) => {
+  const c = writtenFor('en').find((w) => w.slug === slug);
+  const timeline = c?.meta.find((m) => m.label === 'TIMELINE')?.value ?? '';
+  const [start, end = start] = timeline.split(/\s+[–-]\s+/);
+  const monthIn = (s: string) => MONTHS.findIndex((m) => s.toLowerCase().includes(m));
+  const year = Number(end.match(/\d{4}/)?.[0] ?? start.match(/\d{4}/)?.[0] ?? c?.year ?? 0);
+  const month = monthIn(end) >= 0 ? monthIn(end) : Math.max(0, monthIn(start));
+  const day = Number(end.replace(/\d{4}/, '').match(/\b\d{1,2}\b/)?.[0] ?? 28);
+  return year * 10000 + (month + 1) * 100 + day;
+};
+
+/** UI/UX work: the homepage projects plus the favorites, each linking to its case, newest first. */
 export const workProjectsFor = (lang: Lang): ProjectCard[] => {
-  const nameOf = (slug: string) => writtenFor(lang).find((w) => w.slug === slug)?.name;
-  return [
-    ...projectsFor(lang).map((p, i) => ({
+  const slugOf = (card: ProjectCard) => card.href?.split('/cases/')[1] ?? '';
+  const home = projectsFor(lang);
+  return ([
+    ...home.map((p, i) => ({
       name: p.name,
       date: dateOf(lang, p.slug),
-      // Web projects (tag mentions Web) go under Web Design.
+      // Web projects (English tag mentions Web) go under Web Design.
       category: (/web/i.test(projects[i].tag) ? 'Web Design' : 'App Design') as ProjectCategory,
       href: href(lang, `/cases/${p.slug}`),
       images: caseImages[p.slug] ?? gallery(p.image, [6, 4, 3, 6, 2, 5][i % 6]),
     })),
+    // Favorites that aren't on the homepage list (each case appears once).
     ...favoritesFor(lang)
-      .filter((f) => f.slug !== fengkang.slug)
+      .filter((f) => !home.some((p) => p.slug === f.slug))
       .map((f, i) => ({
         name: f.name,
         date: dateOf(lang, f.slug),
@@ -72,14 +90,7 @@ export const workProjectsFor = (lang: Lang): ProjectCard[] => {
         href: href(lang, `/cases/${f.slug}`),
         images: caseImages[f.slug] ?? gallery(f.image, [3, 6, 4, 2][i % 4]),
       })),
-    {
-      name: nameOf(fengkang.slug) ?? fengkang.name,
-      date: dateOf(lang, fengkang.slug),
-      category: 'App Design',
-      href: href(lang, `/cases/${fengkang.slug}`),
-      images: caseImages[fengkang.slug],
-    },
-  ];
+  ] as ProjectCard[]).sort((a, b) => endedOn(slugOf(b)) - endedOn(slugOf(a)));
 };
 
 /** Fun / hobby projects shown in the "Others" tab. Placeholders until filled in. */

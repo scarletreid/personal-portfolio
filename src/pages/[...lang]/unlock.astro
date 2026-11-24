@@ -91,3 +91,13 @@ if (Astro.request.method === 'POST' && !error) {
     </form>
   </section>
 </BaseLayout>
+
+<script>
+  // The "wrong password" message is only for the attempt just made: it goes away once you start typing again.
+  const input = document.querySelector<HTMLInputElement>('input[name=password]');
+  input?.addEventListener('input', () => {
+    document.getElementById('unlock-error')?.remove();
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+  });
+</script>

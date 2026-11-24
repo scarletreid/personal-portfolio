@@ -65,9 +65,9 @@ const favorites = favoritesFor(lang);
 
   <div class="flex h-13.5 shrink-0 items-center justify-end px-3.75 text-sm">
     <span lang="en">
-      {lang === 'en' ? <strong class="font-semibold">EN</strong> : <a href={switchHref(Astro.url, 'en')} class="hover:text-accent">EN</a>}
+      {lang === 'en' ? <strong class="font-semibold">EN</strong> : <a href={switchHref(Astro.url, 'en')} class="hover:text-accent" data-set-lang="en">EN</a>}
       /
-      {lang === 'zh' ? <strong class="font-semibold" lang="zh-Hant">中文</strong> : <a href={switchHref(Astro.url, 'zh')} class="hover:text-accent" lang="zh-Hant">中文</a>}
+      {lang === 'zh' ? <strong class="font-semibold" lang="zh-Hant">中文</strong> : <a href={switchHref(Astro.url, 'zh')} class="hover:text-accent" lang="zh-Hant" data-set-lang="zh">中文</a>}
     </span>
   </div>
 

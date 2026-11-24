@@ -43,8 +43,8 @@ const c = zh
       languages: '語言',
       skills: '技能',
       tools: '工具',
-      beyondWork: '工作之外 · 去過的地方',
-      travelTitle: '帶著相機去旅行',
+      beyondWork: '工作之外',
+      travelTitle: '探索新的地方與文化',
       drag: '拖曳 ⟷',
       filmLabel: '旅行照片。左右拖曳，或使用方向鍵。',
       photos: [
@@ -69,8 +69,8 @@ const c = zh
       languages: 'Languages',
       skills: 'Skills',
       tools: 'Tools',
-      beyondWork: "Beyond work · Where I've been",
-      travelTitle: 'Traveling with a camera',
+      beyondWork: 'Beyond work',
+      travelTitle: 'Exploring new places and cultures',
       drag: 'Drag ⟷',
       filmLabel: 'Travel photos. Drag sideways or use the arrow keys.',
       photos: [
@@ -143,7 +143,9 @@ const travelPhotos = [
   { image: travelSwing, pos: '40% 50%' },
   { image: travelMuseum, pos: '35% 50%' },
   { image: portraitPhoto, pos: '45% 60%' },
-].map((p, i) => ({ ...p, alt: c.photos[i] }));
+].map((p, i) => ({ ...p, alt: c.photos[i] }))
+  // Display order on the strip (by the list above, 0 = temple): stadium, swing, forest, museum, egg coffee, temple.
+  .map((_, i, all) => all[[5, 3, 2, 4, 1, 0][i]]);
 
 const tile = 'rounded-3xl border border-[#2c2c2c] bg-surface-raised';
 const label = 'text-xs font-bold tracking-[0.1em] text-[#c9a04a] uppercase';
@@ -178,7 +180,7 @@ const iconButton =
               {c.intro}
             </p>
           </div>
-          <p class="text-sm font-medium">{site.owner} · {c.role}</p>
+          <p class="text-sm font-medium">{c.role}</p>
         </div>
 
         <div class:list={[tile, 'flex h-90 p-3 lg:h-auto lg:w-72 lg:shrink-0']}>
@@ -254,8 +256,8 @@ const iconButton =
       </div>
 
       <!-- Beyond work -->
-      <div class="grid gap-4 xl:h-72 xl:grid-cols-2">
-        <div class:list={[tile, 'flex h-72 flex-col gap-3 p-6 xl:h-auto']}>
+      <div class="grid gap-4 xl:h-104 xl:grid-cols-2">
+        <div class:list={[tile, 'flex h-96 flex-col gap-3 p-6 xl:h-auto']}>
           <div class="flex items-end gap-4">
             <div class="flex flex-1 flex-col gap-1.5">
               <p class={label}>{c.beyondWork}</p>
@@ -315,7 +317,7 @@ const iconButton =
                   height={s.image.height}
                   draggable="false"
                   style={`--w:${s.image.width}px`}
-                  class="invisible absolute top-0 left-0 h-auto w-[calc(var(--w)*1.3)] max-w-none cursor-grab touch-none drop-shadow-lg select-none sm:w-[calc(var(--w)*1.65)] xl:w-[calc(var(--w)*1.05)]"
+                  class="invisible absolute top-0 left-0 h-auto w-[calc(var(--w)*0.85)] max-w-none cursor-grab touch-none drop-shadow-lg select-none sm:w-[calc(var(--w)*1.65)] xl:w-[calc(var(--w)*1.15)]"
                   data-sticker={s.shape}
                 />
               ))
@@ -354,8 +356,18 @@ const iconButton =
 
     // One stop per frame, spread evenly from the start of the strip to its end. (Lining each frame up with
     // the left edge gave the last frames the same clamped stop, so short drags snapped back to frame 1.)
+    // Leftmost position: measured from where the last photo really ends, not track.offsetWidth. Safari can
+    // report the row's content width far too small (aspect-ratio frames with a % height), which made the
+    // strip think there was nothing to scroll and pull it back to the start on release.
+    const endPad = parseFloat(getComputedStyle(track).paddingRight) || 0;
+    const minXNow = () => {
+      const last = frames[frames.length - 1];
+      return last ? Math.min(0, film.clientWidth - (last.offsetLeft + last.offsetWidth + endPad)) : 0;
+    };
+    const limits = () => ({ minX: minXNow(), maxX: 0 });
+
     const stops = () => {
-      const minX = Math.min(0, film.clientWidth - track.offsetWidth);
+      const minX = minXNow();
       return frames.map((_, i) => (frames.length > 1 ? (minX * i) / (frames.length - 1) : 0));
     };
     const nearest = (x: number) => {
@@ -368,7 +380,7 @@ const iconButton =
 
     const [drag] = Draggable.create(track, {
       type: 'x',
-      bounds: film,
+      bounds: limits(),
       inertia: !reduceMotion,
       edgeResistance: 0.85,
       dragClickables: true,
@@ -414,10 +426,14 @@ const iconButton =
     });
 
     new ResizeObserver(() => {
-      drag.applyBounds(film);
-      // Keep the strip where it is, only pulling it back inside if the window got wider.
-      gsap.set(track, { x: Math.max(Math.min(0, film.clientWidth - track.offsetWidth), Math.min(0, drag.x)) });
+      // Keep the strip where it is (read from the element itself, not Draggable's cached x, which could be
+      // stale and sent it back to the start), only pulling it back inside if the window got wider.
+      const current = Number(gsap.getProperty(track, 'x')) || 0;
+      const minX = minXNow();
+      gsap.set(track, { x: Math.max(minX, Math.min(0, current)) });
+      drag.applyBounds(limits());
       drag.update();
+      show(Number(gsap.getProperty(track, 'x')) || 0);
     }).observe(film);
   }
 

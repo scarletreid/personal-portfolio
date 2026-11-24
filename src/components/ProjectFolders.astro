@@ -9,6 +9,10 @@ const projects = projectsFor(lang);
 ---
 
 {/*
+  Desktop: the open folder stretches to fill the screen. Phones: it fits its text, and the last folder
+  stretches instead, so there's no empty gap under the open folder's headline.
+*/}
+{/*
   Black behind the stack, starting below the first tab row (+16px so the first folder's
   rounded corners still show): no gray peeks through while folders resize on switch.
 */}
@@ -20,7 +24,7 @@ const projects = projectsFor(lang);
     projects.map((p, i) => (
       <section
         class:list={[
-          'folder group relative flex flex-col transition-[flex-grow] duration-300 ease-out not-first:-mt-10.75 data-open:grow',
+          'folder group relative flex flex-col transition-[flex-grow] duration-300 ease-out not-first:-mt-10.75 max-md:last:grow md:data-open:grow',
           i % 2 === 0 ? '[--folder-bg:var(--color-surface)]' : '[--folder-bg:var(--color-primary)]',
         ]}
         style={`--tab-offset:${p.tabOffset}px`}
@@ -29,10 +33,10 @@ const projects = projectsFor(lang);
         {/*
           The spacer sets the tab's offset. It shrinks when space runs out, so the tab
           never pushes past the right edge; pr-9 / min-w-9 leave room for the slanted sides.
-          Mobile: tabs sit at the left.
+          Mobile: the same staircase, scaled down to fit the narrow screen.
         */}
         <div class="flex h-10.75 pr-9">
-          <span class="min-w-9 basis-0 md:basis-(--tab-offset)" aria-hidden="true"></span>
+          <span class="min-w-9 basis-[calc(var(--tab-offset)*0.3)] md:basis-(--tab-offset)" aria-hidden="true"></span>
           <h2 class="relative shrink-0">
             <button
               type="button"
@@ -50,10 +54,10 @@ const projects = projectsFor(lang);
         <div
           id={`folder-${p.slug}`}
           data-preview={p.image}
-          class="h-14 min-h-14 overflow-hidden max-md:group-[:last-child:not([data-open])]:h-18 max-md:group-[:last-child:not([data-open])]:min-h-18 bg-(--folder-bg) md:rounded-t-2xl transition-[flex-grow,min-height] duration-300 ease-out group-data-open:min-h-fit group-data-open:grow md:group-data-open:min-h-73.25"
+          class="h-14 min-h-14 overflow-hidden max-md:group-[:last-child:not([data-open])]:h-18 max-md:group-[:last-child:not([data-open])]:min-h-18 bg-(--folder-bg) md:rounded-t-2xl transition-[flex-grow,min-height] duration-300 ease-out group-data-open:min-h-fit max-md:group-last:grow md:group-data-open:grow md:group-data-open:min-h-73.25"
         >
           {/* Bottom padding clears the next folder's tab, which overlaps this body by its height. */}
-          <div class="invisible px-5 pt-5 pb-15 opacity-0 transition-opacity duration-300 group-data-open:visible group-data-open:opacity-100 md:p-8">
+          <div class="invisible px-5 pt-5 pb-16 opacity-0 transition-opacity duration-300 group-data-open:visible group-data-open:opacity-100 md:p-8">
             <div class="flex items-start justify-between gap-6">
               <div class="max-w-120">
                 <span class="inline-block rounded-full bg-chip px-2 py-0.5 text-sm text-chip-ink">{p.tag}</span>
@@ -63,13 +67,6 @@ const projects = projectsFor(lang);
                 {ui.details} <ArrowIcon class="h-2 w-5 md:h-2.5 md:w-7" />
               </a>
             </div>
-            {/* On touch screens there's no cursor preview, so show the image in the folder. */}
-            <img
-              src={p.image}
-              alt=""
-              loading="lazy"
-              class="mt-4 aspect-2/1 w-full rounded-lg object-cover md:hidden"
-            />
           </div>
         </div>
       </section>

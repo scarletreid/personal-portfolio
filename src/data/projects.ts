@@ -13,24 +13,33 @@ export interface Project {
 }
 
 const allProjects: Project[] = [
+  // Newest first (by when each project ended). The Chinese text in src/data/zh/projects.ts follows this order.
   {
-    slug: 'online-order-system',
-    name: 'Online Order System',
-    year: 2024,
-    tag: 'Web Ordering',
-    title: 'A more modern, more guiding way to order from food & beverage stores',
-    tabOffset: 68,
-    image: '/images/projects/online-order-cover-v1.webp',
+    slug: 'smart-purchasing',
+    name: 'Smart Purchasing',
+    year: 2026,
+    tag: 'AI Purchasing',
+    title: 'Turning AI milk-order recommendations into clear decisions for cafés and drink shops',
+    tabOffset: 24,
+    image: '/images/projects/smart-purchasing-cover-v2.webp',
   },
   {
-    slug: 'company-website',
-    name: 'Company Official Website',
-    year: 2024,
-    tag: 'Web Design',
-    title: 'One website that explains three very different businesses, and leaves an impression',
-    tabOffset: 218,
-    // npm run cover -- scripts/covers/company-website-card.json
-    image: '/images/projects/company-website-cover-v1.webp',
+    slug: 'pos-tablet',
+    name: 'POS Tablet Redesign',
+    year: 2026,
+    tag: 'Tablet POS',
+    title: 'Redesigning our POS as a simple tablet app for food & beverage and retail stores',
+    tabOffset: 130,
+    image: '/images/projects/pos-tablet-cover-v2.webp',
+  },
+  {
+    slug: 'supermarket-app',
+    name: 'Supermarket App',
+    year: 2026,
+    tag: 'LINE App',
+    title: 'Moving a supermarket app into LINE, from home to checkout, tickets and account',
+    tabOffset: 236,
+    image: '/images/projects/fengkang-cover-redeem-v3.webp',
   },
   {
     slug: 'golf-self-checkout',
@@ -38,10 +47,38 @@ const allProjects: Project[] = [
     year: 2025,
     tag: 'Kiosk',
     title: 'A self-checkout kiosk that golfers of every age can finish without getting stuck',
-    tabOffset: 398,
+    tabOffset: 300,
     image: '/images/projects/golf-cover-v1.webp',
     // The case isn't finished (Prototyping and the wrap-up are still to write). Delete this line to show it.
     hidden: true,
+  },
+  {
+    slug: 'goods-receiving',
+    name: 'Receiving Inspection System',
+    year: 2025,
+    tag: 'Warehouse',
+    title: 'Checking every delivery against its order, item by item',
+    tabOffset: 342,
+    image: '/images/projects/goods-receiving-cover-v1.webp',
+  },
+  {
+    slug: 'company-website',
+    name: 'Company Official Website',
+    year: 2024,
+    tag: 'Web Design',
+    title: 'One website that explains three very different businesses, and leaves an impression',
+    tabOffset: 448,
+    // npm run cover -- scripts/covers/company-website-card.json
+    image: '/images/projects/company-website-cover-v1.webp',
+  },
+  {
+    slug: 'online-order-system',
+    name: 'Online Order System',
+    year: 2024,
+    tag: 'Web Ordering',
+    title: 'A more modern, more guiding way to order from food & beverage stores',
+    tabOffset: 554,
+    image: '/images/projects/online-order-cover-v1.webp',
   },
 ];
 
@@ -64,7 +101,7 @@ export const favorites: FavoriteProject[] = [
 
 export const site = {
   owner: 'Medelin Oslo',
-  yearRange: '24-26',
+  yearRange: '23-26',
   updatedOn: '2026/09/18',
   /**
    * Where the contact form sends messages. Create a free form at https://formspree.io

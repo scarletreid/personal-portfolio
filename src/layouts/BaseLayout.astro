@@ -18,6 +18,22 @@ const { title = ui.siteTitle } = Astro.props;
 <html lang={ui.htmlLang} class="max-md:data-menu-open:overflow-hidden">
   <head>
     <meta charset="utf-8" />
+    <!--
+      Language: the site opens in Chinese, unless the visitor picked a language before (EN / 中文 in the
+      sidebar), which is remembered in this browser. Runs first, before anything is drawn, so there's no flash.
+    -->
+    <script is:inline>
+      (function () {
+        try {
+          var p = location.pathname;
+          var isZh = /^\/zh(\/|$)/.test(p);
+          var want = localStorage.getItem('site-lang') || 'zh';
+          var rest = location.search + location.hash;
+          if (want === 'zh' && !isZh) location.replace((p === '/' ? '/zh' : '/zh' + p) + rest);
+          else if (want === 'en' && isZh) location.replace((p.replace(/^\/zh/, '') || '/') + rest);
+        } catch (e) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Tab icon: yellow star on a rust-brown circle. -->
     <link rel="icon" type="image/svg+xml" href="/favicon-star.svg" />
@@ -41,8 +57,9 @@ const { title = ui.siteTitle } = Astro.props;
         aria-controls="site-menu"
         data-menu-toggle
       >
-        <span class="h-px w-5 bg-ink transition-transform duration-200 group-aria-expanded:translate-y-0.875 group-aria-expanded:rotate-45"></span>
-        <span class="h-px w-5 bg-ink transition-transform duration-200 group-aria-expanded:-translate-y-0.875 group-aria-expanded:-rotate-45"></span>
+        <!-- The lines are 7px apart (1px line + 6px gap), so each moves 3.5px to meet in the middle as an X. -->
+        <span class="h-px w-5 bg-ink transition-transform duration-200 group-aria-expanded:translate-y-[3.5px] group-aria-expanded:rotate-45"></span>
+        <span class="h-px w-5 bg-ink transition-transform duration-200 group-aria-expanded:-translate-y-[3.5px] group-aria-expanded:-rotate-45"></span>
       </button>
     </header>
 
@@ -68,6 +85,16 @@ const { title = ui.siteTitle } = Astro.props;
   const isMedia = (t: EventTarget | null) => t instanceof Element && !!t.closest('img, picture, video, svg image');
   document.addEventListener('contextmenu', (e) => { if (isMedia(e.target)) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => { if (isMedia(e.target)) e.preventDefault(); });
+
+  // Remember the language the visitor picks (EN / 中文 in the sidebar) for their next visits.
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element | null)?.closest<HTMLElement>('[data-set-lang]');
+    if (link) {
+      try {
+        localStorage.setItem('site-lang', link.dataset.setLang ?? '');
+      } catch {}
+    }
+  });
 
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = document.getElementById('site-menu');
