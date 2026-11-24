@@ -4,7 +4,10 @@ export interface Project {
   year: number;
   tag: string;
   title: string;
-  /** Horizontal offset of the folder tab, in px, at desktop width. */
+  /**
+   * Horizontal offset of the folder tab, in px, at desktop width. Mixed left and right rather than a staircase;
+   * keep it 72+ so the tab's slanted side clears the folder's rounded left corner.
+   */
   tabOffset: number;
   /** Preview image shown beside the cursor on hover. */
   image: string;
@@ -20,7 +23,7 @@ const allProjects: Project[] = [
     year: 2026,
     tag: 'AI Purchasing',
     title: 'Turning AI milk-order recommendations into clear decisions for cafés and drink shops',
-    tabOffset: 24,
+    tabOffset: 72,
     image: '/images/projects/smart-purchasing-cover-v2.webp',
   },
   {
@@ -29,7 +32,7 @@ const allProjects: Project[] = [
     year: 2026,
     tag: 'Tablet POS',
     title: 'Redesigning our POS as a simple tablet app for food & beverage and retail stores',
-    tabOffset: 130,
+    tabOffset: 420,
     image: '/images/projects/pos-tablet-cover-v2.webp',
   },
   {
@@ -38,7 +41,7 @@ const allProjects: Project[] = [
     year: 2026,
     tag: 'LINE App',
     title: 'Moving a supermarket app into LINE, from home to checkout, tickets and account',
-    tabOffset: 236,
+    tabOffset: 150,
     image: '/images/projects/fengkang-cover-redeem-v3.webp',
   },
   {
@@ -58,7 +61,7 @@ const allProjects: Project[] = [
     year: 2025,
     tag: 'Warehouse',
     title: 'Checking every delivery against its order, item by item',
-    tabOffset: 342,
+    tabOffset: 560,
     image: '/images/projects/goods-receiving-cover-v1.webp',
   },
   {
@@ -67,7 +70,7 @@ const allProjects: Project[] = [
     year: 2024,
     tag: 'Web Design',
     title: 'One website that explains three very different businesses, and leaves an impression',
-    tabOffset: 448,
+    tabOffset: 260,
     // npm run cover -- scripts/covers/company-website-card.json
     image: '/images/projects/company-website-cover-v1.webp',
   },
@@ -77,7 +80,7 @@ const allProjects: Project[] = [
     year: 2024,
     tag: 'Web Ordering',
     title: 'A more modern, more guiding way to order from food & beverage stores',
-    tabOffset: 554,
+    tabOffset: 480,
     image: '/images/projects/online-order-cover-v1.webp',
   },
 ];
