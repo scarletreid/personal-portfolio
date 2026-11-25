@@ -2,6 +2,15 @@
 import { defineConfig, envField } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import netlify from '@astrojs/netlify';
+import { execSync } from 'node:child_process';
+
+// "Updated on" date in the sidebar: the date of the latest git commit (Taiwan time), so it moves forward with
+// every push. Falls back to today's date if git isn't available.
+const ymd = (d) => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' }).replaceAll('-', '/');
+let siteUpdated = ymd(new Date());
+try {
+  siteUpdated = ymd(new Date(Number(execSync('git log -1 --format=%ct', { encoding: 'utf8' }).trim()) * 1000));
+} catch {}
 
 // https://astro.build/config
 export default defineConfig({
@@ -17,6 +26,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    define: { __SITE_UPDATED__: JSON.stringify(siteUpdated) },
     // Bundle the About page's animation libraries at startup. Otherwise Vite discovers them on first
     // visit and re-bundles, and the page's script fails with "504 Outdated Optimize Dep" (no stickers).
     optimizeDeps: {

@@ -53,15 +53,15 @@ export const fengkang: CaseStudy = {
   // Made with: npm run cover -- scripts/covers/fengkang.json
   headerImage: coverBanner,
   // Shown instead of headerImage: a phone playing the recording, beside the title and meta squares.
-  // Animated in Figma (file HGd5qZou21udhrpaS7GUWc, page "Hero Video", frame 2018:597; 楓康 patched to 綠色, logos swapped for the cup mascot, clocks all 5:25), exported and compressed to ~2.6 MB.
+  // Animated in Figma (file HGd5qZou21udhrpaS7GUWc, page "Hero Video", frame 2018:597; real 楓康 name and logos, clocks all 5:25), exported and compressed to ~2.4 MB.
   headerVideo: {
-    src: '/videos/fengkang/hero-v3.mp4',
-    poster: '/videos/fengkang/hero-v3.jpg',
+    src: '/videos/fengkang/hero-v4.mp4',
+    poster: '/videos/fengkang/hero-v4.jpg',
     bg: 'radial-gradient(circle at 15% 15%, #1c5233 0, transparent 55%), radial-gradient(circle at 90% 90%, #1c5233 0, transparent 50%), #0a1f13',
   },
   meta: [
     { label: 'GOAL', value: 'Shop without downloading an app' },
-    { label: 'CLIENT', value: 'Supermarket chain in Taiwan' },
+    { label: 'CLIENT', value: 'Fengkang Supermarket, Taiwan' },
     { label: 'ROLE', value: 'Product Designer, customer side' },
     { label: 'TIMELINE', value: 'Oct 2025 – Jan 2026' },
     { label: 'TOOLS', value: 'Figma, ChatGPT (wording, mascots)' },

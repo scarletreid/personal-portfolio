@@ -1,13 +1,15 @@
 import { defineMiddleware } from 'astro:middleware';
 import { hasCaseAccess } from './lib/case-access';
+import { lockedSlugs } from './data/projects';
 
-// Case studies (/cases/… and /zh/cases/…) need the password; without it, visitors go to the unlock page
-// and come back here once they've entered it. Every other page is public.
-const CASE_PATH = /^(\/zh)?\/cases\//;
+// Only the locked case studies (`locked: true` in src/data/projects.ts) need the password; without it,
+// visitors go to the unlock page and come back here once they've entered it. Every other page is public.
+const CASE_PATH = /^(\/zh)?\/cases\/([^/]+)/;
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname, search } = context.url;
-  const match = pathname.match(CASE_PATH);
+  const caseMatch = pathname.match(CASE_PATH);
+  const match = caseMatch && lockedSlugs.has(caseMatch[2]) ? caseMatch : null;
   if (match && !(await hasCaseAccess(context.cookies))) {
     const unlock = `${match[1] ?? ''}/unlock?next=${encodeURIComponent(pathname + search)}`;
     return context.redirect(unlock, 302);

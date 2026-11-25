@@ -13,12 +13,15 @@ export interface Project {
   image: string;
   /** Not finished yet: left out of the homepage, All Projects and case pages until this is removed. */
   hidden?: boolean;
+  /** The case page needs the password (see src/middleware.ts); every other case is open to everyone. */
+  locked?: boolean;
 }
 
 const allProjects: Project[] = [
   // Newest first (by when each project ended). The Chinese text in src/data/zh/projects.ts follows this order.
   {
     slug: 'smart-purchasing',
+    locked: true,
     name: 'Smart Purchasing',
     year: 2026,
     tag: 'AI Purchasing',
@@ -57,6 +60,7 @@ const allProjects: Project[] = [
   },
   {
     slug: 'goods-receiving',
+    locked: true,
     name: 'Receiving Inspection System',
     year: 2025,
     tag: 'Warehouse',
@@ -85,6 +89,9 @@ const allProjects: Project[] = [
   },
 ];
 
+/** Slugs of the cases that need the password. */
+export const lockedSlugs = new Set(allProjects.filter((p) => p.locked).map((p) => p.slug));
+
 /** The projects that are shown (unfinished ones are hidden). */
 export const projects: Project[] = allProjects.filter((p) => !p.hidden);
 
@@ -105,7 +112,8 @@ export const favorites: FavoriteProject[] = [
 export const site = {
   owner: 'Medelin Oslo',
   yearRange: '23-26',
-  updatedOn: '2026/09/18',
+  /** Date of the latest git commit, set at build time in astro.config.mjs. */
+  updatedOn: __SITE_UPDATED__,
   /**
    * Where the contact form sends messages. Create a free form at https://formspree.io
    * and paste its endpoint here, e.g. 'https://formspree.io/f/abcdwxyz'.

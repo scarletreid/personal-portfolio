@@ -3,6 +3,7 @@
 // password on the server and set the access cookie.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { href, langOf } from '../../i18n';
+import { projectsFor } from '../../data/projects';
 import { hasCaseAccess, passwordMissing, safeNext, tryUnlock } from '../../lib/case-access';
 
 export const prerender = false;
@@ -15,27 +16,32 @@ const c = zh
   ? {
       title: '輸入密碼 — Medelin Oslo',
       label: '案例研究',
-      heading: '這些案例需要密碼',
-      body: '密碼在我寄給你的訊息裡。輸入一次後，30 天內都能瀏覽所有案例。',
+      heading: '這個案例需要密碼',
+      body: '密碼在我寄給你的訊息裡。輸入一次後，30 天內都能瀏覽有密碼的案例。',
       field: '密碼',
       submit: '查看案例',
       wrong: '密碼不正確，請再試一次。',
       missing: '案例目前無法開啟，請稍後再試。',
-      ask: '沒有密碼？聯絡我',
+      ask: '想看這個案例？向我索取密碼',
       back: '← 回到作品',
+      orSee: '或先看看不需要密碼的案例',
     }
   : {
       title: 'Enter password — Medelin Oslo',
       label: 'Case studies',
-      heading: 'These case studies are password-protected',
-      body: "You'll find the password in the message I sent you. Enter it once and all cases stay open for 30 days.",
+      heading: 'This case study is password-protected',
+      body: "You'll find the password in the message I sent you. Enter it once and the protected cases stay open for 30 days.",
       field: 'Password',
       submit: 'View cases',
       wrong: "That password isn't right. Please try again.",
       missing: "The cases can't be opened right now. Please try again later.",
-      ask: "Don't have it? Contact me",
+      ask: 'Want to see this case? Ask me for the password',
       back: '← Back to projects',
+      orSee: 'Or see a case that needs no password',
     };
+
+// Cases anyone can open, suggested below the form for visitors without the password.
+const openCases = projectsFor(lang).filter((p) => !p.locked);
 
 const next = safeNext(Astro.url.searchParams.get('next'), href(lang, '/projects'));
 
@@ -53,7 +59,7 @@ if (Astro.request.method === 'POST' && !error) {
 ---
 
 <BaseLayout title={c.title}>
-  <section class="flex min-h-[70dvh] items-center justify-center px-5 py-12">
+  <section class="flex min-h-[70dvh] flex-col items-center justify-center gap-8 px-5 py-12">
     <form method="post" class="flex w-full max-w-md flex-col gap-5 rounded-3xl bg-surface-raised p-7 text-ink md:p-9">
       <p class="flex items-center gap-2 text-xs font-bold tracking-[0.1em] text-accent uppercase">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -89,6 +95,30 @@ if (Astro.request.method === 'POST' && !error) {
         <button type="button" class="cursor-pointer text-accent hover:underline" data-contact-open>{c.ask}</button>
       </div>
     </form>
+
+    {
+      openCases.length > 0 && (
+        <div class="flex w-full max-w-md flex-col gap-3">
+          <h2 class="text-sm font-medium text-ink-muted">{c.orSee}</h2>
+          <ul class="grid grid-cols-2 gap-3">
+            {openCases.map((p) => (
+              <li>
+                <a
+                  href={href(lang, `/cases/${p.slug}`)}
+                  class="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface-raised transition-colors hover:bg-neutral-800"
+                >
+                  <img src={p.image} alt="" loading="lazy" class="aspect-3/2 w-full bg-placeholder object-cover" />
+                  <span class="flex flex-1 items-start justify-between gap-2 p-3 text-sm leading-tight font-medium">
+                    {p.name}
+                    <span class="text-ink-muted transition-colors group-hover:text-accent" aria-hidden="true">→</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
   </section>
 </BaseLayout>
 

@@ -8,7 +8,7 @@ export const zhFengkang: Layer<CaseStudy> = {
   title: '把超市 App 搬進 LINE：從首頁、結帳、票券到會員帳戶',
   meta: [
     { label: '目標', value: '不用下載 App 也能購物' },
-    { label: '客戶', value: '台灣連鎖超市' },
+    { label: '客戶', value: '楓康超市' },
     { label: '角色', value: '產品設計師（顧客端）' },
     { label: '時程', value: '2025 年 10 月 – 2026 年 1 月' },
     { label: '工具', value: 'Figma、ChatGPT（文案、吉祥物）' },
