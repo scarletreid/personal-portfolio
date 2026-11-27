@@ -33,6 +33,7 @@ const en = {
   updatedOn: 'updated on',
   works: 'Works',
   details: 'Details',
+  story: { role: 'My role', problem: 'The problem', did: 'What I did', result: 'Result' },
   others: 'Others',
   filters: { 'App Design': 'App Design', 'Web Design': 'Web Design' } as Record<string, string>,
   // Contact form
@@ -93,6 +94,7 @@ const zh: UI = {
   updatedOn: '更新於',
   works: '作品',
   details: '查看',
+  story: { role: '我的角色', problem: '問題', did: '我做了什麼', result: '成果' },
   others: '其他',
   filters: { 'App Design': 'App 設計', 'Web Design': '網頁設計' },
   contactTitle: '聯絡我',

@@ -32,10 +32,11 @@ const projects = projectsFor(lang);
       >
         {/*
           The spacer sets the tab's offset. It shrinks when space runs out, so the tab
-          never pushes past the right edge; pr-9 / min-w-9 leave room for the slanted sides.
+          never pushes past the right edge; pr-9 / min-w-9 leave room for the slanted sides. On desktop, pr-18 keeps
+          the same gap on the right as the first tab's 72px offset on the left.
           Mobile: the same staircase, scaled down to fit the narrow screen.
         */}
-        <div class="flex h-10.75 pr-9">
+        <div class="flex h-10.75 pr-9 md:pr-18">
           <span class="min-w-9 basis-[calc(var(--tab-offset)*0.3)] md:basis-(--tab-offset)" aria-hidden="true"></span>
           <h2 class="relative shrink-0">
             <button
@@ -54,12 +55,16 @@ const projects = projectsFor(lang);
         <div
           id={`folder-${p.slug}`}
           data-preview={p.image}
-          class="h-14 min-h-14 overflow-hidden max-md:group-[:last-child:not([data-open])]:h-18 max-md:group-[:last-child:not([data-open])]:min-h-18 bg-(--folder-bg) md:rounded-t-2xl transition-[flex-grow,min-height] duration-300 ease-out group-data-open:min-h-fit max-md:group-last:grow md:group-data-open:grow md:group-data-open:min-h-73.25"
+          class="h-14 min-h-14 overflow-hidden max-md:group-[:last-child:not([data-open])]:h-18 max-md:group-[:last-child:not([data-open])]:min-h-18 bg-(--folder-bg) md:rounded-t-2xl transition-[flex-grow,min-height] duration-300 ease-out group-data-open:h-auto group-data-open:min-h-auto group-data-open:overflow-visible max-md:group-last:grow md:group-data-open:grow"
         >
-          {/* Bottom padding clears the next folder's tab, which overlaps this body by its height. */}
-          <div class="invisible px-5 pt-5 pb-16 opacity-0 transition-opacity duration-300 group-data-open:visible group-data-open:opacity-100 md:p-8">
-            <div class="flex items-start justify-between gap-6">
-              <div class="max-w-120">
+          {/*
+            Bottom padding clears the next folder's tab, which overlaps this body by its height (~43px).
+            Open, the body is never shorter than this content: overflow-visible lets min-h-auto use the content's height
+            (min-height: fit-content isn't reliable in Safari). Closed bodies stay overflow-hidden to clip it.
+          */}
+          <div class="invisible px-5 pt-5 pb-16 opacity-0 transition-opacity duration-300 group-data-open:visible group-data-open:opacity-100 md:min-h-73.25 md:px-8 md:pt-8 md:pb-20">
+            <div class="flex items-start justify-between gap-6 md:gap-16">
+              <div class="max-w-200 min-w-0">
                 <span class="inline-block rounded-full bg-chip px-2 py-0.5 text-sm text-chip-ink">{p.tag}</span>
                 <p class="mt-3 text-xl leading-tight md:text-3xl">{p.title}</p>
               </div>
@@ -67,6 +72,17 @@ const projects = projectsFor(lang);
                 {ui.details} <ArrowIcon class="h-2 w-5 md:h-2.5 md:w-7" />
               </a>
             </div>
+            {/* The project as a short story (Chinese text in src/data/zh/projects.ts). */}
+            {p.story && (
+              <dl class="mt-6 grid gap-x-8 gap-y-4 border-t border-current/15 pt-5 text-15 leading-snug sm:grid-cols-2 xl:grid-cols-4 md:mt-8">
+                {(['role', 'problem', 'did', 'result'] as const).map((k) => (
+                  <div>
+                    <dt class="text-xs tracking-wide uppercase opacity-60">{ui.story[k]}</dt>
+                    <dd class="mt-1.5">{p.story![k]}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
         </div>
       </section>
@@ -125,6 +141,14 @@ const projects = projectsFor(lang);
       const tab = folder.querySelector('.tab');
       tab?.addEventListener('click', () => open(folder));
       tab?.addEventListener('focus', () => open(folder));
+      // Phones: the whole folder is tappable. A closed folder opens; tapping the open folder goes to the case.
+      const body = folder.querySelector<HTMLElement>('[id^="folder-"]');
+      body?.addEventListener('click', (e) => {
+        if ((e as PointerEvent).pointerType === 'mouse' || (e.target as Element).closest('a')) return;
+        if (!folder.hasAttribute('data-open')) return open(folder);
+        const link = body.querySelector<HTMLAnchorElement>('a[href]');
+        if (link) location.href = link.href;
+      });
     });
   });
 </script>

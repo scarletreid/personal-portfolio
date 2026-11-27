@@ -15,6 +15,11 @@ export interface Project {
   hidden?: boolean;
   /** The case page needs the password (see src/middleware.ts); every other case is open to everyone. */
   locked?: boolean;
+  /**
+   * The project as a short story, shown in the open homepage folder: my role, the problem,
+   * what I did, and the result. Keep each to one or two sentences; the case page has the details.
+   */
+  story?: { role: string; problem: string; did: string; result: string };
 }
 
 const allProjects: Project[] = [
@@ -28,6 +33,12 @@ const allProjects: Project[] = [
     title: 'Turning AI milk-order recommendations into clear decisions for cafés and drink shops',
     tabOffset: 72,
     image: '/images/projects/smart-purchasing-cover-v2.webp',
+    story: {
+      role: 'Product Designer, all pages · Me + 1 engineer · 2 weeks',
+      problem: 'The AI could recommend how much milk each shop should order, but the screens were flooded with numbers and gave no direction on what to do next.',
+      did: 'Redesigned every page on both the supplier and shop sides around tables and one clear decision per recommendation, iterating fast with Claude and the Figma MCP.',
+      result: 'A working prototype in two weeks that turns each AI recommendation into a decision. Still ongoing with the client.',
+    },
   },
   {
     slug: 'pos-tablet',
@@ -37,6 +48,12 @@ const allProjects: Project[] = [
     title: 'Redesigning our POS as a simple tablet app for food & beverage and retail stores',
     tabOffset: 420,
     image: '/images/projects/pos-tablet-cover-v2.webp',
+    story: {
+      role: 'Product Designer · Me + 1 front-end engineer',
+      problem: 'Store owners wanted a simple POS on a tablet, and it had to work for both food & beverage and retail stores.',
+      did: 'Questioned the common POS layouts instead of copying them, and designed one tablet app with a separate vertical layout for retail.',
+      result: 'In internal testing, the team completed sales without much of a learning curve.',
+    },
   },
   {
     slug: 'supermarket-app',
@@ -46,6 +63,12 @@ const allProjects: Project[] = [
     title: 'Moving a supermarket app into LINE, from home to checkout, tickets and account',
     tabOffset: 150,
     image: '/images/projects/fengkang-cover-redeem-v3.webp',
+    story: {
+      role: 'Product Designer, whole customer side · 4 months · 2–3 engineers',
+      problem: 'The old app was hard to use, felt dated, had to be maintained twice for iOS and Android, and many shoppers are older.',
+      did: 'Moved shopping into a LINE app with no download, redesigned home to checkout, tickets and account, and split tickets from one-time orders.',
+      result: 'Launched January 2026 with faster checkout and quicker access to barcodes; the most confusing part of the old app is now clear. The client was happy with it.',
+    },
   },
   {
     slug: 'golf-self-checkout',
@@ -67,6 +90,12 @@ const allProjects: Project[] = [
     title: 'Checking every delivery against its order, item by item',
     tabOffset: 560,
     image: '/images/projects/goods-receiving-cover-v1.webp',
+    story: {
+      role: 'Product Designer · Me + 1 engineer',
+      problem: 'Staff need to check that every delivered item and quantity matches the order, and I had never worked in receiving.',
+      did: 'Learned the domain from scratch through competitor apps, interviews and AI research, then designed the full flow from incoming delivery to confirming each item.',
+      result: 'A complete, tested design. The company chose not to sell it, so the case focuses on the process and decisions.',
+    },
   },
   {
     slug: 'company-website',
@@ -77,6 +106,12 @@ const allProjects: Project[] = [
     tabOffset: 260,
     // npm run cover -- scripts/covers/company-website-card.json
     image: '/images/projects/company-website-cover-v1.webp',
+    story: {
+      role: 'Product Designer and front-end developer · Solo',
+      problem: 'The old site made a 40-year company look like it had stopped moving, and had to explain three very different businesses.',
+      did: 'Simplified the structure, gave every product the same layout, then designed it in Figma and built it myself with Astro and Tailwind.',
+      result: 'Live for over a year; prices and content are now quick to update, and I keep adding pages.',
+    },
   },
   {
     slug: 'online-order-system',
@@ -86,6 +121,12 @@ const allProjects: Project[] = [
     title: 'A more modern, more guiding way to order from food & beverage stores',
     tabOffset: 480,
     image: '/images/projects/online-order-cover-v1.webp',
+    story: {
+      role: 'Product Designer + front-end CSS · Me + 3 engineers',
+      problem: 'The existing ordering system looked dated and didn\'t guide customers through each step.',
+      did: 'Redesigned every step from menu to order tracking with a clear next action on each page, and wrote the responsive CSS myself.',
+      result: 'My first complex system: a more modern flow that guides customers to finish their order on any screen size.',
+    },
   },
 ];
 

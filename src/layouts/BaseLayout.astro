@@ -19,15 +19,26 @@ const { title = ui.siteTitle } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <!--
-      Language: the site opens in Chinese, unless the visitor picked a language before (EN / 中文 in the
-      sidebar), which is remembered in this browser. Runs first, before anything is drawn, so there's no flash.
+      Language: the site opens in the visitor's browser language (Chinese or English; other languages get English),
+      unless they picked one before (EN / 中文 in the sidebar), which is remembered in this browser. Runs first, before anything is drawn, so there's no flash.
     -->
     <script is:inline>
       (function () {
         try {
           var p = location.pathname;
           var isZh = /^\/zh(\/|$)/.test(p);
-          var want = localStorage.getItem('site-lang') || 'zh';
+          var want = localStorage.getItem('site-lang');
+          if (!want) {
+            // First visit: follow the browser's language list (first Chinese or English entry wins);
+            // any other language gets English.
+            var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+            want = 'en';
+            for (var i = 0; i < list.length; i++) {
+              var l = String(list[i]).toLowerCase();
+              if (l.indexOf('zh') === 0) { want = 'zh'; break; }
+              if (l.indexOf('en') === 0) break;
+            }
+          }
           var rest = location.search + location.hash;
           if (want === 'zh' && !isZh) location.replace((p === '/' ? '/zh' : '/zh' + p) + rest);
           else if (want === 'en' && isZh) location.replace((p.replace(/^\/zh/, '') || '/') + rest);
