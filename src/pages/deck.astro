@@ -33,6 +33,7 @@ export const prerender = false;
 if (import.meta.env.PROD) return new Response('Not found', { status: 404 });
 // Loaded here rather than at the top, so the deployed site never includes it.
 const { default: sharp } = await import('sharp');
+const { readFile } = await import('node:fs/promises');
 
 const lang = 'en';
 const written = writtenFor(lang);
@@ -42,8 +43,8 @@ const cases: CaseStudy[] = projectsFor(lang)
 const project = Object.fromEntries(projectsFor(lang).map((p) => [p.slug, p]));
 const ui = t(lang);
 const storyKeys = ['role', 'problem', 'did', 'result'] as const;
-/** The live site, linked from the first slide. */
-const website = 'https://medelinoslo.netlify.app';
+/** Address shown on the first slide. Kept in deck-website.txt, which is only on this computer (ignored by Git). */
+const website = (await readFile('deck-website.txt', 'utf-8').catch(() => '')).trim();
 
 /**
  * Is any pixel see-through? Chrome keeps JPEGs as they are in the PDF but stores other formats

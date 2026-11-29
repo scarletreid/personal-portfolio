@@ -32,3 +32,6 @@ pnpm-debug.log*
 # Exported slide deck (npm run deck)
 portfolio-deck*.pdf
 medelin-portfolio*.pdf
+
+# The website address shown on the local /deck page
+deck-website.txt
