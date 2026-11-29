@@ -25,7 +25,7 @@ const card = [
 ];
 const ratio = (s: Slide) => (s.image ? s.image.width / s.image.height : 4 / 3);
 const roundButton =
-  'flex size-12.5 cursor-pointer items-center justify-center rounded-full bg-surface-raised text-xl transition-colors hover:bg-primary';
+  'flex size-12.5 cursor-pointer items-center justify-center rounded-full bg-surface-raised text-xl transition-colors hover:bg-primary hover:text-on-primary';
 ---
 
 <div class="flex flex-col gap-7.5 overflow-hidden rounded-2xl bg-panel px-5 py-6" data-carousel>
@@ -47,7 +47,7 @@ const roundButton =
             data-zoom-src={zoomed[i]?.src}
             data-zoom-alt={s.title}
           >
-            <MediaFrame image={s.image} alt={s.title} class="size-full bg-neutral-700 object-contain!" />
+            <MediaFrame image={s.image} alt={s.title} class="size-full bg-raised object-contain!" />
           </button>
         ) : (
           <div
@@ -67,7 +67,7 @@ const roundButton =
     {
       slides.map((s, i) => (
         <div class="flex flex-1 flex-col gap-2.5" hidden={i !== 0} data-slide-text>
-          <h3 class="text-xl leading-tight">{s.title}</h3>
+          {!s.hideTitle && <h3 class="text-xl leading-tight">{s.title}</h3>}
           {/* **Main point** in a description is shown in the bright accent color. */}
           <p class="text-base leading-tight">
             {s.description
@@ -77,6 +77,8 @@ const roundButton =
         </div>
       ))
     }
+    {/* A single image needs no previous / next. */}
+    {n > 1 && (
     <div class="flex items-center justify-end gap-2.5">
       <button type="button" class={roundButton} aria-label={ui.previousSlide} data-slide-prev>
         <ArrowIcon direction="left" class="h-2 w-5" />
@@ -88,6 +90,7 @@ const roundButton =
         <ArrowIcon class="h-2 w-5" />
       </button>
     </div>
+    )}
   </div>
 
   <dialog

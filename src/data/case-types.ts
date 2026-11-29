@@ -30,6 +30,8 @@ export interface Finding {
 
 export interface Slide {
   title: string;
+  /** Don't show the title on the page; it still names the image for screen readers and the zoom button. */
+  hideTitle?: boolean;
   description: string;
   image?: ImageMetadata;
 }
@@ -115,9 +117,16 @@ export type CaseModule =
 
 export interface CaseSection {
   id: string;
+  /** Name in the section menu; also the heading when there's no `title`. */
   label: string;
+  /** A headline that states the point of the section, with a small line above it (`kicker`, or the label). */
+  title?: string;
+  kicker?: string;
   overview: string;
+  /** The section's content. With `process`, this is the first tab ("Final solution"). */
   modules: CaseModule[];
+  /** Sketches, experiments and wireframes behind a decision, kept in a second tab. */
+  process?: CaseModule[];
 }
 
 export interface CaseMeta {
@@ -158,5 +167,8 @@ export interface CaseStudy {
   meta: CaseMeta[];
   summary: string;
   sections: CaseSection[];
+  /** Heading for the closing text, instead of "Wrap Up", with an optional small line above it. */
+  wrapUpKicker?: string;
+  wrapUpTitle?: string;
   wrapUp: string;
 }

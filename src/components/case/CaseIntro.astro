@@ -48,17 +48,17 @@ const narrow = device === 'phone' || (bare && tablet!.image.height > tablet!.ima
   }
   <div
     class:list={[
-      side ? 'grid gap-6 lg:items-stretch' : 'contents',
+      side ? 'grid grid-cols-1 gap-6 xl:items-stretch' : 'contents',
       // A landscape tablet needs a wider column than a phone.
-      video && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]',
-      tablet && !narrow && 'lg:grid-cols-2',
-      tablet && narrow && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]',
+      video && 'xl:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]',
+      tablet && !narrow && 'xl:grid-cols-2',
+      tablet && narrow && 'xl:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]',
     ]}
   >
     {
       video && (
         <div
-          class="flex items-center justify-center rounded-lg px-6 py-8 lg:order-last"
+          class="flex items-center justify-center rounded-lg px-6 py-8 xl:order-last"
           style={`background: ${video.bg ?? 'var(--color-surface-raised)'}`}
         >
           <div class="aspect-9/19 w-full max-w-44 overflow-hidden rounded-4xl border-4 border-neutral-700 bg-placeholder shadow-2xl md:max-w-52">
@@ -69,7 +69,7 @@ const narrow = device === 'phone' || (bare && tablet!.image.height > tablet!.ima
     }
     {
       tablet && bare && (
-        <div class="overflow-hidden rounded-lg bg-placeholder lg:order-last lg:self-center">
+        <div class="overflow-hidden rounded-lg bg-placeholder xl:order-last xl:self-center">
           <Image src={tablet.image} alt={tablet.alt} width={1600} loading="eager" class="block h-auto w-full" />
         </div>
       )
@@ -77,7 +77,7 @@ const narrow = device === 'phone' || (bare && tablet!.image.height > tablet!.ima
     {
       tablet && !bare && (
         <div
-          class="flex items-center justify-center rounded-lg px-5 py-8 lg:order-last"
+          class="flex items-center justify-center rounded-lg px-5 py-8 xl:order-last"
           style={`background: ${tablet.bg ?? 'var(--color-surface-raised)'}`}
         >
           <div class:list={['w-full overflow-hidden border-neutral-800 bg-placeholder shadow-2xl', frame]}>
@@ -104,16 +104,17 @@ const narrow = device === 'phone' || (bare && tablet!.image.height > tablet!.ima
         </div>
       )
     }
-    <div class="flex flex-col justify-end gap-4">
+    <div class="@container flex min-w-0 flex-col justify-end gap-4">
       <div class="flex flex-col gap-3">
         <div class="flex items-center gap-3">
           <p class="text-xl leading-tight text-ink-muted">{study.year}</p>
           <span class="rounded-full bg-chip px-2 py-0.5 text-sm text-chip-ink">{study.tag}</span>
         </div>
-        <h1 class="text-4xl leading-tight font-medium md:text-6xl">{study.name}</h1>
+        {/* Sized by this column's width (not the window's), so the longest word always fits. */}
+        <h1 class="text-4xl leading-[1.1] font-medium md:@min-[18rem]:text-5xl md:@min-[22rem]:text-6xl">{study.name}</h1>
         <p class="text-xl leading-tight">{study.title}</p>
       </div>
-      <dl class:list={['mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3', !side && 'lg:grid-cols-5', tablet && !narrow && 'lg:grid-cols-2']}>
+      <dl class="mt-4 grid grid-cols-1 gap-4 @min-[16rem]:grid-cols-2 @min-[27rem]:grid-cols-3 @min-[50rem]:grid-cols-5">
         {
           study.meta.map((m) => (
             <div class="flex flex-col gap-1.5 rounded-lg bg-surface-raised p-4">
@@ -125,7 +126,12 @@ const narrow = device === 'phone' || (bare && tablet!.image.height > tablet!.ima
       </dl>
     </div>
   </div>
-  <p class="text-base leading-snug">{study.summary}</p>
+  {/* **Main point** in the summary is shown in the bright accent color. */}
+  <p class="text-base leading-snug">
+    {study.summary
+      .split(/\*\*(.+?)\*\*/)
+      .map((part, j) => (j % 2 ? <strong class="font-medium text-accent">{part}</strong> : part))}
+  </p>
 </section>
 
 <script>

@@ -28,3 +28,7 @@ pnpm-debug.log*
 
 # Personal Claude Code settings for this computer
 .claude/settings.local.json
+
+# Exported slide deck (npm run deck)
+portfolio-deck*.pdf
+medelin-portfolio*.pdf

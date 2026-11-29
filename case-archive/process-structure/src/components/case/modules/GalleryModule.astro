@@ -1,0 +1,21 @@
+---
+import type { ImageMetadata } from 'astro';
+import MediaFrame from '../ui/MediaFrame.astro';
+
+// Layout: 1 wide image, then 2 halves, then up to 5 small ones.
+interface Props {
+  images: (ImageMetadata | undefined)[];
+}
+const { images } = Astro.props;
+const [wide, ...rest] = images;
+---
+
+<div class="flex flex-col gap-5">
+  <MediaFrame image={wide} alt="Final design" class="h-63 w-full" />
+  <div class="grid grid-cols-2 gap-5">
+    {rest.slice(0, 2).map((img) => <MediaFrame image={img} alt="Final design" class="h-36 w-full md:h-63" />)}
+  </div>
+  <div class="grid grid-cols-3 gap-5 md:grid-cols-5">
+    {rest.slice(2, 7).map((img) => <MediaFrame image={img} alt="Final design detail" class="h-28 w-full" />)}
+  </div>
+</div>

@@ -1,0 +1,22 @@
+---
+import type { Finding } from '../../../data/case-types';
+import FindingCard from '../ui/FindingCard.astro';
+import { langOf, t } from '../../../i18n';
+
+interface Props {
+  heading?: string;
+  feedback?: boolean;
+  findings: Finding[];
+}
+const { heading = t(langOf(Astro.url)).keyFindings, feedback = false, findings } = Astro.props;
+// One column per card, up to three, so a single card spans the full width.
+// 4 findings sit 2 × 2 instead of leaving one alone on a second row.
+const cols = ['', 'sm:grid-cols-1', 'sm:grid-cols-2', 'sm:grid-cols-3', 'sm:grid-cols-2'][Math.min(findings.length, 4)];
+---
+
+<div class="flex flex-col gap-5">
+  <h3 class="text-xl leading-tight">{heading}</h3>
+  <div class:list={['grid gap-4', cols]}>
+    {findings.map((f) => <FindingCard finding={f} feedback={feedback} />)}
+  </div>
+</div>

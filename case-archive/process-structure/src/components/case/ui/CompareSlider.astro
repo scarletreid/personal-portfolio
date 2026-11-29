@@ -1,0 +1,62 @@
+---
+import type { ImageMetadata } from 'astro';
+import MediaFrame from './MediaFrame.astro';
+import handle from '../../../assets/cases/compare-handle.svg';
+import { langOf, t } from '../../../i18n';
+
+// Before/after comparison (old screen on the left of the line, new on the right). Drag the "< >" handle
+// (or use arrow keys) to reveal more of either side. Every frame takes the image's own proportions: phone
+// screens stay narrow, wide screens (tablets, web pages) take the full width.
+interface Props {
+  label: string;
+  before?: ImageMetadata;
+  after?: ImageMetadata;
+}
+const { label, before, after } = Astro.props;
+const ui = t(langOf(Astro.url));
+const shape = after ?? before;
+const wide = shape ? shape.width > shape.height : false;
+// Portrait crops that are shorter than a full phone screen get a wider frame, so their text stays readable.
+const short = !wide && shape ? shape.width / shape.height > 0.55 : false;
+---
+
+<div
+  class:list={[
+    'relative mx-auto w-full overflow-hidden [--pos:50%]',
+    wide ? 'rounded-lg' : short ? 'max-w-80 rounded-2xl md:w-80' : 'max-w-64 rounded-2xl md:w-64',
+  ]}
+  style={shape ? `aspect-ratio: ${shape.width} / ${shape.height}` : 'aspect-ratio: 23 / 50'}
+  data-compare
+>
+  <MediaFrame image={after} alt={`${label}, ${ui.after}`} class="absolute inset-0 size-full object-top" />
+  <div class="absolute inset-0 [clip-path:inset(0_calc(100%-var(--pos))_0_0)]">
+    <MediaFrame image={before} alt={`${label}, ${ui.before}`} class="size-full bg-neutral-500! object-top" />
+  </div>
+  <span class="absolute bottom-3 left-3 rounded-full bg-black/60 px-2 py-0.5 text-xs">{ui.before}</span>
+  <span class="absolute right-3 bottom-3 rounded-full bg-black/60 px-2 py-0.5 text-xs">{ui.after}</span>
+
+  <div class="pointer-events-none absolute inset-y-0 left-(--pos) w-px -translate-x-1/2 bg-white/70"></div>
+  <div
+    class="pointer-events-none absolute top-1/2 left-(--pos) flex size-10.5 -translate-1/2 items-center justify-center text-xl text-black"
+  >
+    <img src={handle.src} alt="" width="42" height="42" class="absolute inset-0" />
+    <span class="relative">&lt; &gt;</span>
+  </div>
+
+  <input
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    aria-label={ui.compare(label)}
+    class="absolute inset-0 size-full cursor-ew-resize opacity-0"
+    data-compare-input
+  />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((root) => {
+    const input = root.querySelector<HTMLInputElement>('[data-compare-input]');
+    input?.addEventListener('input', () => root.style.setProperty('--pos', `${input.value}%`));
+  });
+</script>

@@ -48,7 +48,7 @@ const shapeOf = (t: MediaTab) => {
                         data-arrow
                       >
                         {s.or ? (
-                          <span class="text-sm">or</span>
+                          <span class="text-sm">{ui.or}</span>
                         ) : (
                           <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 12h14M13 6l6 6-6 6" />
@@ -68,7 +68,7 @@ const shapeOf = (t: MediaTab) => {
                       <Image
                         src={s.image}
                         alt={s.caption}
-                        width={shapeOf(t) === 'landscape' ? 800 : 480}
+                        width={shapeOf(t) === 'landscape' ? 1000 : 480}
                         class="block h-auto w-full rounded-xl"
                       />
                     </div>

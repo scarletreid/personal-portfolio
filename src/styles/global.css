@@ -3,6 +3,8 @@
 
 /* Don't scan old build output for class names (it can point at deleted images). */
 @source not "../../dist";
+/* Nor the saved old case versions, so they never add styles to the site. */
+@source not "../../case-archive";
 
 /*
  * Primary design tokens.
@@ -15,12 +17,14 @@
   /* Brand */
   --color-primary: var(--color-orange-900); /* rust: #7c311e in Figma */
   --color-accent: var(--color-amber-500); /* gold star: #e2a226 */
+  --color-on-primary: var(--color-stone-200); /* text on rust; stays light in light mode too */
 
   /* Surfaces */
   --color-canvas: var(--color-neutral-800); /* page background: #2d2d2d */
   --color-surface: var(--color-neutral-950); /* panels, sidebar: #0a0a0a */
   --color-surface-raised: var(--color-neutral-900); /* cards, menu rows: #1e1e1e */
   --color-line: var(--color-neutral-800); /* dividers between cards */
+  --color-hover: var(--color-neutral-800); /* sidebar rows on hover */
 
   /* Text: one warm white and one warm gray family, used on every page */
   --color-ink: var(--color-stone-200); /* primary text: #f0ebe0 */
@@ -31,6 +35,7 @@
 
   /* Case page */
   --color-raised: var(--color-neutral-700); /* finding cards: #444444 */
+  --color-raised-hover: var(--color-neutral-600); /* Previous / Next cards on hover */
   --color-line-strong: var(--color-neutral-600); /* finding card border: #5a5a5a */
   --color-panel: var(--color-neutral-600); /* experiment / prototype panels: #494949 */
   --color-placeholder: var(--color-neutral-400); /* image placeholders: #949494 */
@@ -49,6 +54,30 @@
   --font-body: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --text-15: 0.9375rem; /* 15px: sidebar favorite cards (between sm 14px and base 16px) */
   --text-15--line-height: 1.25;
+}
+
+/*
+ * Light theme: the same tokens, warm paper instead of near-black. Applied when <html data-theme="light">,
+ * which only pages that opt in set (see `themeable` in src/layouts/BaseLayout.astro). Brand rust stays.
+ */
+[data-theme='light'] {
+  color-scheme: light;
+  --color-accent: #a8700c; /* deeper gold so highlighted and hover text reads on light */
+  --color-canvas: #f1ede6; /* page background */
+  --color-surface: #faf8f4; /* panels, sidebar, mobile bar */
+  --color-surface-raised: #ffffff; /* cards, menu rows */
+  --color-line: #e3ded5;
+  --color-hover: #ece7de;
+  --color-ink: #1f1b16;
+  --color-ink-muted: #5e574d;
+  --color-ink-faint: #8a8276;
+  --color-chip: #1f1b16;
+  --color-chip-ink: #ffffff;
+  --color-raised: #ffffff; /* finding cards */
+  --color-raised-hover: #ece7de;
+  --color-line-strong: #d8d2c7;
+  --color-panel: #e6e1d8; /* experiment / prototype panels */
+  --color-placeholder: #cfc9be;
 }
 
 @layer base {

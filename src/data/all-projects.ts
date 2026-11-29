@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 import researchImage from '../assets/cases/research.png';
 import introHeader from '../assets/cases/intro-header.jpg';
 import { favoritesFor, projects, projectsFor } from './projects';
-import { writtenFor } from './cases';
+import { endedOn, writtenFor } from './cases';
 import { href, type Lang } from '../i18n';
 
 export type ProjectCategory = 'App Design' | 'Web Design';
@@ -15,7 +15,7 @@ export interface ProjectCard {
   href?: string;
   /**
    * The first image is the card cover. Hovering a card shows the rest in the other
-   * card slots (6 images max); slots without an image are hidden.
+   * card slots (6 images max); cards without one fade to 10%.
    * Use an imported asset or a path under /public.
    */
   images: (ImageMetadata | string)[];
@@ -50,21 +50,10 @@ const dateOf = (lang: Lang, slug: string) => {
   return t && !t.startsWith('[') ? t : String(c?.year ?? '');
 };
 
-const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-
-/**
- * When a case ended, as a sortable number (YYYYMMDD), read from its English TIMELINE, e.g.
- * "Jun 4 – Oct 23, 2024", "Nov 1 – 13, 2026" or "Oct 2025 – Jan 2026". Falls back to the case year.
- */
-const endedOn = (slug: string) => {
+/** When a project ended; one without a written case sorts last. */
+const endedOnSlug = (slug: string) => {
   const c = writtenFor('en').find((w) => w.slug === slug);
-  const timeline = c?.meta.find((m) => m.label === 'TIMELINE')?.value ?? '';
-  const [start, end = start] = timeline.split(/\s+[–-]\s+/);
-  const monthIn = (s: string) => MONTHS.findIndex((m) => s.toLowerCase().includes(m));
-  const year = Number(end.match(/\d{4}/)?.[0] ?? start.match(/\d{4}/)?.[0] ?? c?.year ?? 0);
-  const month = monthIn(end) >= 0 ? monthIn(end) : Math.max(0, monthIn(start));
-  const day = Number(end.replace(/\d{4}/, '').match(/\b\d{1,2}\b/)?.[0] ?? 28);
-  return year * 10000 + (month + 1) * 100 + day;
+  return c ? endedOn(c) : 0;
 };
 
 /** UI/UX work: the homepage projects plus the favorites, each linking to its case, newest first. */
@@ -90,7 +79,7 @@ export const workProjectsFor = (lang: Lang): ProjectCard[] => {
         href: href(lang, `/cases/${f.slug}`),
         images: caseImages[f.slug] ?? gallery(f.image, [3, 6, 4, 2][i % 4]),
       })),
-  ] as ProjectCard[]).sort((a, b) => endedOn(slugOf(b)) - endedOn(slugOf(a)));
+  ] as ProjectCard[]).sort((a, b) => endedOnSlug(slugOf(b)) - endedOnSlug(slugOf(a)));
 };
 
 /** Fun / hobby projects shown in the "Others" tab. Placeholders until filled in. */

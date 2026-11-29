@@ -1,0 +1,714 @@
+---
+/*
+ * Portfolio slide deck (16:9, 1920×1080 per slide), built from the same data as the site.
+ * Dev only: it includes the password-locked cases, so it returns 404 in the deployed site.
+ *
+ *   npm run dev            then open http://localhost:4321/deck
+ *   npm run deck           saves portfolio-deck.pdf (needs the dev server running)
+ *
+ * Order: 1. the website link, or a quick look here; 2. all the cases; 3. each project at a glance
+ * (the homepage's stories). Pages 2 and 3 link to each case: cover, key findings, final design and
+ * reflection. Beyond work, past experience, skills and the closing come last.
+ * The short case text is in src/components/deck/deck-copy.ts.
+ */
+import '@fontsource-variable/inter';
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { projectsFor } from '../data/projects';
+import { writtenFor } from '../data/cases';
+import type { CaseModule, CaseStudy } from '../data/case-types';
+import { t } from '../i18n';
+import { deckCopy } from '../components/deck/deck-copy';
+import Slide from '../components/deck/DeckSlide.astro';
+import travelTemple from '../assets/about/travel-1-temple.jpg';
+import travelEggCoffee from '../assets/about/travel-2-egg-coffee.jpg';
+import travelForest from '../assets/about/travel-3-forest.jpg';
+import travelSwing from '../assets/about/travel-4-swing.jpg';
+import travelMuseum from '../assets/about/travel-5-museum.jpg';
+import portraitPhoto from '../assets/about/portrait-stadium.jpg';
+
+export const prerender = false;
+if (import.meta.env.PROD) return new Response('Not found', { status: 404 });
+// Loaded here rather than at the top, so the deployed site never includes it.
+const { default: sharp } = await import('sharp');
+
+const lang = 'en';
+const written = writtenFor(lang);
+const cases: CaseStudy[] = projectsFor(lang)
+  .map((p) => written.find((c) => c.slug === p.slug))
+  .filter((c): c is CaseStudy => !!c);
+const project = Object.fromEntries(projectsFor(lang).map((p) => [p.slug, p]));
+const ui = t(lang);
+const storyKeys = ['role', 'problem', 'did', 'result'] as const;
+/** The live site, linked from the first slide. */
+const website = 'https://medelinoslo.netlify.app';
+
+/**
+ * Is any pixel see-through? Chrome keeps JPEGs as they are in the PDF but stores other formats
+ * uncompressed, so opaque images go in as JPEG and only see-through ones stay WebP (never flattened).
+ */
+const seeThrough = async (image: ImageMetadata) => {
+  const path = (image as ImageMetadata & { fsPath?: string }).fsPath;
+  if (!path) return true;
+  const { isOpaque } = await sharp(path).stats();
+  return !isOpaque;
+};
+
+/** A resized copy for the PDF. */
+const img = async (image: ImageMetadata | undefined, width = 1400) => {
+  if (!image) return undefined;
+  const format = (await seeThrough(image)) ? 'webp' : 'jpg';
+  return (await getImage({ src: image, width: Math.min(width, image.width), format, quality: 80 })).src;
+};
+
+/** "some *italic* words" → [text, italic, text, ...]; odd parts are italic. */
+const parts = (s: string) => s.split(/\*(.+?)\*/);
+
+const mod = <T extends CaseModule['type']>(c: CaseStudy, id: string, type: T) =>
+  c.sections.find((s) => s.id === id)?.modules.filter((m): m is Extract<CaseModule, { type: T }> => m.type === type) ?? [];
+
+// Everything each case slide needs, with images already resized.
+const decks = await Promise.all(
+  cases.map(async (c, i) => {
+    const copy = deckCopy[c.slug];
+    if (!copy) throw new Error(`Add "${c.slug}" to src/components/deck/deck-copy.ts`);
+    const facts = c.meta.filter((m) => ['role', 'team', 'client', 'timeline'].includes(m.label.toLowerCase()));
+    const { findings } = copy;
+    const collage = mod(c, 'final-design', 'collage')[0];
+    const final = collage && { hero: await img(collage.hero, 1500), heroAlt: collage.heroAlt };
+    const hero = c.headerTablet
+      ? { src: await img(c.headerTablet.image, 1100), bg: c.headerTablet.bg, framed: (c.headerTablet.device ?? 'tablet') !== 'none' }
+      : c.headerVideo
+        ? { src: c.headerVideo.poster, bg: c.headerVideo.bg, framed: false }
+        : { src: await img(c.headerImage, 1100), bg: undefined, framed: false };
+    return { c, n: String(i + 1).padStart(2, '0'), copy, facts, hero, findings, final };
+  }),
+);
+
+// Travel photos from the About page, in its film-strip order.
+const travel = await Promise.all(
+  [portraitPhoto, travelSwing, travelForest, travelMuseum, travelEggCoffee, travelTemple].map((p) => img(p, 500)),
+);
+const jobs = [
+  { company: 'Knowledge and Service', role: 'Product Designer', when: '2023 – now' },
+  { company: 'Zhengdian', role: 'Product Design Intern', when: '2022 – 2023' },
+];
+const skills = ['User research', 'UI design', 'Finding UX problems', 'AI prototyping', 'AI iteration', 'Front-end coding'];
+const tools = ['Figma', 'Claude Design', 'Claude', 'ChatGPT', 'VS Code', 'Astro', 'Tailwind CSS', 'Adobe Illustrator'];
+const languages = [
+  ['Indonesian', 'Native'],
+  ['English', 'Second language'],
+  ['Chinese', 'B2'],
+  ['Japanese', 'N2'],
+];
+
+let page = 0;
+const next = () => String(++page).padStart(2, '0');
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Medelin Oslo — Portfolio Presentation</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <!-- Start: the full website, or a quick look in this PDF -->
+    <Slide class="statement start" page={next()}>
+      <h1 class="serif">
+        I’m Medelin, a product designer who designs systems that <em>need no manual.</em>
+      </h1>
+      <div class="doors">
+        <a href={website}>
+          <span class="muted">See the full case studies on my website</span>
+          <span class="serif door-link">{website.replace('https://', '')} ↗</span>
+        </a>
+        <a href="#projects">
+          <span class="muted">Just want a glimpse of my work?</span>
+          <span class="serif door-link">Check it here →</span>
+        </a>
+      </div>
+    </Slide>
+
+    <!-- All the cases -->
+    <Slide id="projects" class="index" page={next()}>
+      <h2 class="serif index-title">Project Walkthroughs</h2>
+      <div class="index-grid">
+        {
+          decks.map((d) => (
+            <a class="index-item" href={`#${d.c.slug}`}>
+              <img src={project[d.c.slug].image} alt="" />
+              <p class="index-name">{d.c.name}</p>
+              <p class="muted index-meta">
+                {d.c.tag} · {d.c.year}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </Slide>
+
+    <!-- Quick introduction: the homepage's project stories. Each row opens its case. -->
+    <Slide id="overview" class="glance" page={next()}>
+      <div class="glance-row glance-head">
+        <h2 class="serif">At a glance</h2>
+        {storyKeys.map((k) => <p>{ui.story[k]}</p>)}
+      </div>
+      {
+        decks.map((d) => (
+          <a class="glance-row" href={`#${d.c.slug}`}>
+            <div>
+              <p class="serif glance-name">{d.c.name}</p>
+              <p class="glance-go">Details →</p>
+            </div>
+            {/* The word joiner keeps ranges like "2–3" on one line. */}
+            {storyKeys.map((k) => <p>{project[d.c.slug].story?.[k].replace(/–/g, '–\u2060')}</p>)}
+          </a>
+        ))
+      }
+    </Slide>
+
+    {
+      decks.map((d) => (
+        <>
+          {/* Case cover: image on the left, the headline on the right */}
+          <Slide id={d.c.slug} class="case-cover" page={next()} back>
+            <div class:list={['cover-media', { framed: d.hero.framed }]} style={d.hero.bg ? `background:${d.hero.bg}` : undefined}>
+              {d.hero.src && <img src={d.hero.src} alt="" />}
+            </div>
+            <div class="cover-copy">
+              <p class="slide-label static">
+                {d.n} · {d.c.name} · {d.c.year}
+              </p>
+              <h2 class="serif">{d.c.title}</h2>
+              <p class="cover-intro">{d.copy.intro}</p>
+              <dl class="meta">
+                {d.facts.map((m) => (
+                  <div>
+                    <dt>{m.label.toLowerCase()}</dt>
+                    <dd>{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Slide>
+
+          {/* Key findings */}
+          {d.findings.length > 0 && (
+            <Slide label={`${d.n} · Key findings`} page={next()} back>
+              <div class="findings">
+                {d.findings.map((f, i) => (
+                  <div class="finding">
+                    <p class="finding-n">{String(i + 1).padStart(2, '0')}</p>
+                    <p class="serif finding-insight">{f.insight}</p>
+                    {f.soWhat && (
+                      <p class="decision">
+                        <span>→</span> {f.soWhat}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </Slide>
+          )}
+
+          {/* Final design: the one dark slide in each case */}
+          {d.final && (
+            <Slide class="final dark" label={`${d.n} · Final design`} page={next()} back bg={d.hero.bg ?? '#141414'}>
+              <img class="final-img" src={d.final.hero} alt={d.final.heroAlt} />
+              <p class="final-caption">{d.copy.final}</p>
+            </Slide>
+          )}
+
+          {/* Reflection */}
+          <Slide class="reflection" label={`${d.n} · Reflection`} page={next()} back>
+            <h2 class="serif">{parts(d.copy.takeaway).map((p, j) => (j % 2 ? <em>{p}</em> : p))}</h2>
+            <p class="body">{d.copy.note}</p>
+          </Slide>
+        </>
+      ))
+    }
+
+    <!-- Beyond work: the story before the work -->
+    <Slide class="story" label="Beyond work" page={next()}>
+      <div class="story-text">
+        <h2 class="serif">Every trip makes me a <em>beginner</em> again.</h2>
+        <p class="body">
+          I bring that back to my work, and design systems anyone can use the first time. I’m impatient with systems
+          that don’t help me, which makes me a critical designer.
+        </p>
+      </div>
+      <div class="film">{travel.map((src) => <img src={src} alt="" />)}</div>
+    </Slide>
+
+    <!-- Past experience -->
+    <Slide class="list-slide" label="Past experience" page={next()}>
+      <ul class="big-list">
+        {
+          jobs.map((j) => (
+            <li>
+              {j.company} <span class="muted">{j.role}</span>
+              <span class="when">{j.when}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </Slide>
+
+    <!-- Skills & tools -->
+    <Slide class="toolkit" label="What I bring" page={next()}>
+      <div class="toolkit-cols">
+        <div>
+          <p class="col-head">Skills</p>
+          <ul class="serif-list">{skills.map((s) => <li>{s}</li>)}</ul>
+        </div>
+        <div>
+          <p class="col-head">Tools</p>
+          <ul class="serif-list">{tools.map((s) => <li>{s}</li>)}</ul>
+        </div>
+        <div>
+          <p class="col-head">Languages</p>
+          <ul class="serif-list">
+            {
+              languages.map(([l, lvl]) => (
+                <li>
+                  {l} <span class="muted">{lvl}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </Slide>
+
+    <!-- Closing -->
+    <Slide class="statement" page={next()}>
+      <h1 class="serif">Thank you. Let’s build something people can use <em>the first time.</em></h1>
+    </Slide>
+  </body>
+</html>
+
+<style is:global>
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+  :root {
+    --paper: #ffffff;
+    --ink: #1b1b1a;
+    --body: #4a4946;
+    --muted: #9a9893;
+    --line: #e7e5e0;
+    --panel: #f3f2ef;
+    --serif: 'Newsreader Variable', Georgia, serif;
+    --sans: 'Inter Variable', system-ui, sans-serif;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html,
+  body {
+    background: #d9d7d2;
+    font-family: var(--sans);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  img {
+    display: block;
+  }
+  h1,
+  h2,
+  .final-caption {
+    text-wrap: balance;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ul {
+    list-style: none;
+  }
+  .slide {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #fbfbfa 0%, #ffffff 30%, #ffffff 100%);
+    padding: 132px 120px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    break-after: page;
+    margin: 0 auto 24px;
+  }
+  @media print {
+    html,
+    body {
+      background: #fff;
+    }
+    .slide {
+      margin: 0;
+    }
+  }
+  .slide-label {
+    position: absolute;
+    top: 52px;
+    left: 120px;
+    font-size: 17px;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+  .slide-label.static {
+    position: static;
+  }
+  .slide-foot {
+    position: absolute;
+    left: 120px;
+    right: 120px;
+    bottom: 44px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .slide-foot b {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .dark .slide-label,
+  .dark .slide-foot,
+  .dark .slide-foot b {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .serif {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .serif em {
+    font-style: italic;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .body {
+    font-size: 26px;
+    line-height: 1.5;
+    color: var(--body);
+  }
+  /* Statement slides (intro, closing) */
+  .statement {
+    justify-content: center;
+  }
+  .statement h1 {
+    font-size: 104px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 1500px;
+  }
+
+  .start {
+    gap: 120px;
+  }
+  .doors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+  }
+  .doors a {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 28px;
+    border-top: 1px solid var(--ink);
+    font-size: 24px;
+  }
+  .door-link {
+    font-size: 48px;
+    line-height: 1.2;
+  }
+
+  /* Beyond work */
+  .story {
+    flex-direction: row;
+    align-items: center;
+    gap: 96px;
+  }
+  .story-text {
+    width: 640px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .story-text h2 {
+    font-size: 72px;
+    line-height: 1.08;
+  }
+  .film {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .film img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  /* Past experience */
+  .list-slide {
+    justify-content: flex-end;
+  }
+  .big-list li {
+    font-family: var(--serif);
+    font-size: 76px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: baseline;
+    gap: 0.3em;
+  }
+  .big-list .when {
+    margin-left: auto;
+    font-family: var(--sans);
+    font-size: 22px;
+    color: var(--muted);
+  }
+
+  /* Skills & tools */
+  .toolkit {
+    justify-content: flex-end;
+  }
+  .toolkit-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 64px;
+  }
+  .col-head {
+    font-size: 17px;
+    color: var(--muted);
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .serif-list li {
+    font-family: var(--serif);
+    font-size: 38px;
+    line-height: 1.4;
+  }
+  .serif-list .muted {
+    font-size: 0.8em;
+  }
+
+  /* Project index */
+  .index {
+    padding-top: 88px;
+    gap: 56px;
+  }
+  .index-title {
+    font-size: 40px;
+    text-align: center;
+  }
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px 40px;
+  }
+  .index-item img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--panel);
+    margin-bottom: 14px;
+  }
+  .index-name {
+    font-size: 21px;
+    font-weight: 500;
+  }
+  .index-meta {
+    font-size: 17px;
+    margin-top: 2px;
+  }
+
+  /* At a glance */
+  .glance {
+    padding: 64px 120px 88px;
+    gap: 0;
+  }
+  .glance-row {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 290px 240px 1fr 1fr 1fr;
+    gap: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--body);
+  }
+  .glance-head {
+    flex: none;
+    align-items: end;
+    padding: 0 0 18px;
+    border: 0;
+    color: var(--muted);
+  }
+  .glance-head h2 {
+    font-size: 40px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .glance-name {
+    font-size: 28px;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .glance-go {
+    margin-top: 8px;
+    color: var(--ink);
+  }
+
+  /* Case cover */
+  .case-cover {
+    flex-direction: row;
+    padding: 0;
+    gap: 0;
+  }
+  .cover-media {
+    width: 50%;
+    height: 100%;
+    background: #141414;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 72px;
+  }
+  .cover-media img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 16px;
+  }
+  .cover-media.framed img {
+    border: 12px solid #111;
+    border-radius: 26px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  }
+  .case-cover .slide-foot span:first-child,
+  .case-cover .slide-foot b {
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .cover-copy {
+    width: 50%;
+    padding: 0 120px 0 104px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+  }
+  .cover-copy h2 {
+    font-size: 64px;
+    line-height: 1.1;
+  }
+  .cover-intro {
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--body);
+  }
+  .meta {
+    margin-top: 12px;
+  }
+  .meta div {
+    display: flex;
+    gap: 24px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    font-size: 19px;
+    line-height: 1.4;
+  }
+  .meta dt {
+    width: 110px;
+    flex-shrink: 0;
+    color: var(--muted);
+    text-transform: capitalize;
+  }
+
+  /* Key findings */
+  .findings {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 72px;
+  }
+  .finding {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 28px;
+    border-top: 1px solid var(--ink);
+  }
+  .finding-n {
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .finding-insight {
+    font-size: 52px;
+    line-height: 1.1;
+    min-height: 3.3em;
+  }
+  .decision {
+    font-size: 26px;
+    line-height: 1.45;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .decision span {
+    color: var(--muted);
+  }
+
+  /* Final design */
+  .final {
+    align-items: center;
+    padding-top: 110px;
+    padding-bottom: 100px;
+    gap: 32px;
+  }
+  .final-img {
+    flex: 1;
+    min-height: 0;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 18px;
+  }
+  .final-caption {
+    max-width: 1300px;
+    text-align: center;
+    font-size: 24px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  /* Reflection */
+  .reflection {
+    justify-content: center;
+  }
+  .reflection h2 {
+    font-size: 84px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 1500px;
+  }
+  .reflection .body {
+    max-width: 1100px;
+  }
+</style>

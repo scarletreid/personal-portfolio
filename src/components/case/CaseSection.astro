@@ -1,6 +1,8 @@
 ---
 import type { CaseSection } from '../../data/case-types';
 import CaseModule from './CaseModule.astro';
+import Tabs from './ui/Tabs.astro';
+import { langOf, t } from '../../i18n';
 
 // One case section: a black card at least a screen tall, holding the overview line
 // and its modules. The card clips open/closed and its content reveals on scroll.
@@ -8,6 +10,7 @@ interface Props {
   section: CaseSection;
 }
 const { section } = Astro.props;
+const ui = t(langOf(Astro.url));
 ---
 
 <section
@@ -17,10 +20,22 @@ const { section } = Astro.props;
 >
   <div class="flex flex-col gap-7.5" data-clip-content>
     <div class="flex flex-col gap-2">
-      <h2 class="text-3xl leading-tight">{section.label}</h2>
+      {section.title && <p class="text-sm leading-tight text-accent">{section.kicker ?? section.label}</p>}
+      <h2 class="text-3xl leading-tight">{section.title ?? section.label}</h2>
       <p class="text-base leading-tight text-ink-muted">{section.overview}</p>
     </div>
-    {section.modules.map((m) => <CaseModule module={m} />)}
+    {/* The final solution comes first; how I got there is one tab away. */}
+    {section.process ? (
+      <Tabs labels={[ui.finalSolution, ui.sketchesExperiments]} pills>
+        {[section.modules, section.process].map((modules) => (
+          <div class="flex flex-col gap-7.5" data-tab-panel>
+            {modules.map((m) => <CaseModule module={m} />)}
+          </div>
+        ))}
+      </Tabs>
+    ) : (
+      section.modules.map((m) => <CaseModule module={m} />)
+    )}
   </div>
 </section>
 

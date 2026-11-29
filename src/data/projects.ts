@@ -30,7 +30,7 @@ const allProjects: Project[] = [
     name: 'Smart Purchasing',
     year: 2026,
     tag: 'AI Purchasing',
-    title: 'Turning AI milk-order recommendations into clear decisions for cafés and drink shops',
+    title: 'Turning AI order suggestions into clear decisions for a milk supplier and its customers',
     tabOffset: 72,
     image: '/images/projects/smart-purchasing-cover-v2.webp',
     story: {
@@ -45,7 +45,7 @@ const allProjects: Project[] = [
     name: 'POS Tablet Redesign',
     year: 2026,
     tag: 'Tablet POS',
-    title: 'Redesigning our POS as a simple tablet app for food & beverage and retail stores',
+    title: 'A tablet POS that shows cashiers only what each sale needs',
     tabOffset: 420,
     image: '/images/projects/pos-tablet-cover-v2.webp',
     story: {
@@ -60,13 +60,13 @@ const allProjects: Project[] = [
     name: 'Supermarket App',
     year: 2026,
     tag: 'LINE App',
-    title: 'Moving a supermarket app into LINE, from home to checkout, tickets and account',
+    title: 'A supermarket app in LINE that makes the next step clear',
     tabOffset: 150,
     image: '/images/projects/fengkang-cover-redeem-v3.webp',
     story: {
       role: 'Product Designer, whole customer side · 4 months · 2–3 engineers',
       problem: 'The old app was hard to use, felt dated, had to be maintained twice for iOS and Android, and many shoppers are older.',
-      did: 'Moved shopping into a LINE app with no download, redesigned home to checkout, tickets and account, and split tickets from one-time orders.',
+      did: 'Moved shopping into a LINE app with no download, redesigned home to checkout, vouchers and account, and split vouchers from one-time orders.',
       result: 'Launched January 2026 with faster checkout and quicker access to barcodes; the most confusing part of the old app is now clear. The client was happy with it.',
     },
   },
@@ -87,7 +87,7 @@ const allProjects: Project[] = [
     name: 'Receiving Inspection System',
     year: 2025,
     tag: 'Warehouse',
-    title: 'Checking every delivery against its order, item by item',
+    title: 'Learning an unfamiliar job to design a simpler way to check deliveries',
     tabOffset: 560,
     image: '/images/projects/goods-receiving-cover-v1.webp',
     story: {
@@ -118,7 +118,7 @@ const allProjects: Project[] = [
     name: 'Online Order System',
     year: 2024,
     tag: 'Web Ordering',
-    title: 'A more modern, more guiding way to order from food & beverage stores',
+    title: 'Online ordering that guides customers to the next step',
     tabOffset: 480,
     image: '/images/projects/online-order-cover-v1.webp',
     story: {
@@ -144,7 +144,7 @@ export interface FavoriteProject {
 }
 
 export const favorites: FavoriteProject[] = [
-  { slug: 'supermarket-app', category: 'Line App', name: 'Supermarket App', image: '/images/projects/fengkang-cover-redeem-v3.webp' },
+  { slug: 'supermarket-app', category: 'LINE App', name: 'Supermarket App', image: '/images/projects/fengkang-cover-redeem-v3.webp' },
   { slug: 'pos-tablet', category: 'System', name: 'POS Tablet Redesign', image: '/images/projects/pos-tablet-cover-v2.webp' },
   { slug: 'smart-purchasing', category: 'System', name: 'Smart Purchasing', image: '/images/projects/smart-purchasing-cover-v2.webp' },
   { slug: 'goods-receiving', category: 'System', name: 'Receiving Inspection System', image: '/images/projects/goods-receiving-cover-v1.webp' },

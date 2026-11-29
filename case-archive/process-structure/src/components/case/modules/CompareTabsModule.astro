@@ -1,0 +1,64 @@
+---
+import type { CompareTab, Note } from '../../../data/case-types';
+import Tabs from '../ui/Tabs.astro';
+import CompareSlider from '../ui/CompareSlider.astro';
+import NoteCard from '../ui/NoteCard.astro';
+import { langOf, t } from '../../../i18n';
+
+interface Props {
+  tabs: CompareTab[];
+  notes?: Note[];
+}
+const { tabs, notes } = Astro.props;
+const ui = t(langOf(Astro.url));
+const isWide = (t: CompareTab) => {
+  const img = t.after ?? t.before;
+  return img ? img.width > img.height : false;
+};
+---
+
+<div class="flex flex-col gap-7.5">
+  <Tabs labels={tabs.map((t) => t.label)}>
+    {
+      tabs.map((t) => (
+        <div
+          class:list={[
+            '@container grid items-center gap-6 rounded-2xl bg-panel px-5 py-6 md:gap-10 md:px-10',
+            // Phone screens sit beside their text; wide tablet screens get the full width, text below.
+            !isWide(t) && 'md:grid-cols-[auto_1fr]',
+          ]}
+          data-tab-panel
+        >
+          {/* The old screen wipes over the new one. */}
+          <CompareSlider label={t.label} before={t.before} after={t.after} />
+          {(t.beforeText || t.afterText) && (
+            <div class:list={['grid gap-5', isWide(t) && '@xl:grid-cols-2 @xl:gap-10']}>
+              {t.beforeText && (
+                <div class="flex flex-col gap-1.5">
+                  <p class="text-xs leading-snug font-medium tracking-widest text-ink-muted">{ui.beforeCaps}</p>
+                  <p class="text-base leading-snug">{t.beforeText}</p>
+                </div>
+              )}
+              {t.afterText && (
+                <div class="flex flex-col gap-1.5">
+                  <p class="text-xs leading-snug font-medium tracking-widest text-accent">{ui.afterCaps}</p>
+                  <p class="text-base leading-snug">{t.afterText}</p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </Tabs>
+
+  {
+    notes && (
+      <div class="grid gap-4 sm:grid-cols-2">
+        {notes.map((n) => (
+          <NoteCard note={n} />
+        ))}
+      </div>
+    )
+  }
+</div>

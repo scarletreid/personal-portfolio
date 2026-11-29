@@ -1,0 +1,30 @@
+---
+/**
+ * One 1920×1080 deck slide: a small label in the top-left corner, the content, and a quiet footer
+ * with the name on the left and the page number on the right.
+ */
+interface Props {
+  /** Lets links in the deck jump to this slide. */
+  id?: string;
+  /** Small label in the top-left corner, e.g. "Research" or "01 · Smart Purchasing". */
+  label?: string;
+  /** Page number shown in the footer. */
+  page?: string;
+  /** Extra classes for the slide's layout. `dark` switches the footer to light text. */
+  class?: string;
+  /** Background (CSS), e.g. a case's hero gradient. */
+  bg?: string;
+  /** Adds a footer link back to the "At a glance" slide (#overview). */
+  back?: boolean;
+}
+const { id, back, label, page, class: cls, bg } = Astro.props;
+---
+
+<section id={id} class:list={['slide', cls]} style={bg ? `background:${bg}` : undefined}>
+  {label && <p class="slide-label">{label}</p>}
+  <slot />
+  <footer class="slide-foot">
+    <span><b>Medelin Oslo</b>&ensp;Product Designer</span>
+    <span>{back && <><a href="#overview">← All projects</a>&ensp;·&ensp;</>}Portfolio Presentation{page && <>&ensp;·&ensp;{page}</>}</span>
+  </footer>
+</section>

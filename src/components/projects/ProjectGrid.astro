@@ -6,7 +6,7 @@ import { langOf, t } from '../../i18n';
 
 // A grid of project cards with optional category filters.
 // Hovering a card (mouse only) turns the other cards into a preview of that
-// project's images: up to 6, and slots without an image are hidden.
+// project's images: up to 6. Cards without one of its images fade to 10%.
 interface Props {
   projects: ProjectCard[];
   filters?: ProjectCategory[];
@@ -42,14 +42,14 @@ const pill =
     {
       cards.map((c) => (
         <li
-          class="group transition-opacity duration-300 data-[state=hidden]:invisible data-[state=hidden]:opacity-0"
+          class="group transition-opacity duration-300 data-[state=dimmed]:opacity-10"
           data-card
           data-category={c.category}
           data-srcs={JSON.stringify(c.srcs)}
         >
           <a
             href={c.href}
-            class="flex h-full flex-col gap-5 rounded-2xl border border-neutral-800 bg-black p-5 transition-colors hover:border-neutral-600 group-data-[state=image]:border-transparent group-data-[state=image]:bg-transparent"
+            class="flex h-full flex-col gap-5 rounded-2xl border border-neutral-800 bg-surface p-5 transition-colors hover:border-neutral-600 group-data-[state=image]:border-transparent group-data-[state=image]:bg-transparent"
           >
             <img
               src={c.srcs[0]}
@@ -91,8 +91,8 @@ const pill =
 
     // Hover preview. The hovered card stays as is; the other visible cards, in order,
     // become just an image (no outline, background or text) showing the hovered
-    // project's next image, or hide when it runs out. Hidden cards keep their space
-    // so the grid doesn't jump under the cursor.
+    // project's next image at full opacity. Once those run out, the rest keep their own
+    // content and fade to 10%, like the filters.
     const reset = () => {
       cards.forEach((c) => {
         delete c.dataset.state;
@@ -111,10 +111,10 @@ const pill =
           return;
         }
         const src = images[next++];
-        c.dataset.state = src ? 'image' : 'hidden';
-        if (src) imgOf(c).src = src;
+        c.dataset.state = src ? 'image' : 'dimmed';
+        imgOf(c).src = src ?? srcsOf(c)[0];
       });
-      if (filters) filters.style.opacity = '0';
+      if (filters) filters.style.opacity = '0.1';
     };
 
     // Desktop only: no preview on touch screens or at phone widths.

@@ -13,7 +13,7 @@ const { image, alt = '', class: className } = Astro.props;
 
 {
   image ? (
-    <Image src={image} alt={alt} width={1600} class:list={['rounded-lg object-cover', className]} />
+    <Image src={image} alt={alt} width={2000} class:list={['rounded-lg object-cover', className]} />
   ) : (
     <div class:list={['rounded-lg bg-placeholder', className]} role="img" aria-label={alt || 'Image placeholder'} />
   )

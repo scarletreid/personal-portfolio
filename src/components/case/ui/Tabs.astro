@@ -1,13 +1,19 @@
 ---
-// Underlined tabs. Put one element per tab in the slot, each with `data-tab-panel`,
-// in the same order as `labels`; the first is shown initially.
+// Underlined tabs, or pills for the tabs that can hold other tabs (so the two levels look different).
+// Put one element per tab in the slot, each with `data-tab-panel`,
+// in the same order as `labels`; the first is shown initially. A single panel shows without a tab.
 interface Props {
   labels: string[];
+  pills?: boolean;
 }
-const { labels } = Astro.props;
+const { labels, pills = false } = Astro.props;
+const tab = pills
+  ? 'rounded-full border border-ink/30 px-4 py-2 text-sm text-ink/70 hover:border-ink hover:text-ink aria-selected:border-primary aria-selected:bg-primary aria-selected:text-on-primary'
+  : 'border-b-3 border-transparent px-5 pb-3.5 text-lg text-ink/60 hover:text-accent aria-selected:border-primary aria-selected:text-ink md:text-xl';
 ---
 
-<div class="flex flex-col gap-3.75" data-tabs>
+<div class:list={['flex flex-col', pills ? 'gap-5' : 'gap-3.75']} data-tabs>
+  {labels.length > 1 && (
   <div role="tablist" class="flex gap-2.5 overflow-x-auto [scrollbar-width:none]">
     {
       labels.map((label, i) => (
@@ -15,7 +21,7 @@ const { labels } = Astro.props;
           type="button"
           role="tab"
           aria-selected={i === 0 ? 'true' : 'false'}
-          class="shrink-0 cursor-pointer border-b-3 border-transparent px-5 pb-3.5 text-lg leading-tight whitespace-nowrap text-ink/60 transition-colors hover:text-accent aria-selected:border-primary aria-selected:text-ink md:text-xl"
+          class:list={['shrink-0 cursor-pointer leading-tight whitespace-nowrap transition-colors', tab]}
           data-tab
         >
           {label}
@@ -23,10 +29,13 @@ const { labels } = Astro.props;
       ))
     }
   </div>
+  )}
   <slot />
 </div>
 
 <script>
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
   document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>(':scope > [role=tablist] [data-tab]')];
     const panels = [...root.querySelectorAll<HTMLElement>(':scope > [data-tab-panel]')];
@@ -34,7 +43,13 @@ const { labels } = Astro.props;
       tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === index)));
       panels.forEach((p, i) => (p.hidden = i !== index));
     };
-    tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
+    tabs.forEach((t, i) =>
+      t.addEventListener('click', () => {
+        select(i);
+        // The panels can have different heights, so the scroll effects below need new positions.
+        ScrollTrigger.refresh();
+      }),
+    );
     select(0);
   });
 </script>

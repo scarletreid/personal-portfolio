@@ -6,24 +6,29 @@ import { href, langOf, t } from '../../i18n';
 
 // Closing thoughts plus links to the previous and next case.
 interface Props {
+  kicker?: string;
+  title?: string;
   text: string;
   prev: CaseStudy;
   next: CaseStudy;
 }
-const { text, prev, next } = Astro.props;
+const { kicker, title, text, prev, next } = Astro.props;
 const lang = langOf(Astro.url);
 const ui = t(lang);
 const thumbOf = (slug: string) =>
   [...projects, ...favorites].find((p) => p.slug === slug)?.image ?? `/images/projects/${slug}.svg`;
 
 const card =
-  'flex items-center gap-5 overflow-hidden rounded-2xl bg-raised p-5 transition-colors hover:bg-neutral-600 sm:w-80';
+  'flex items-center gap-5 overflow-hidden rounded-2xl bg-raised p-5 transition-colors hover:bg-raised-hover sm:w-80';
 const label = 'flex flex-1 flex-col justify-between gap-6 self-stretch text-base leading-tight';
 const thumb = 'size-25 shrink-0 rounded-2xl object-cover';
 ---
 
 <footer class="mt-19 flex flex-col gap-5 px-5 pb-20 md:px-7.5">
-  <h2 class="text-3xl leading-tight">{ui.wrapUp}</h2>
+  <div class="flex flex-col gap-2">
+    {kicker && <p class="text-sm leading-tight text-accent">{kicker}</p>}
+    <h2 class="text-3xl leading-tight">{title ?? ui.wrapUp}</h2>
+  </div>
   <p class="min-h-37.5 text-base leading-tight">{text}</p>
   <nav aria-label={ui.moreCases} class="flex flex-col justify-between gap-4 sm:flex-row">
     <a href={href(lang, `/cases/${prev.slug}`)} class={card}>

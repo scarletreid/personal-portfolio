@@ -3,15 +3,18 @@ import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
 import CursorPreview from '../components/CursorPreview.astro';
 import ContactModal from '../components/ContactModal.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { site } from '../data/projects';
 import { href, langOf, t } from '../i18n';
 
 interface Props {
   title?: string;
+  /** Offer light and dark mode on this page (off everywhere for now). */
+  themeable?: boolean;
 }
 const lang = langOf(Astro.url);
 const ui = t(lang);
-const { title = ui.siteTitle } = Astro.props;
+const { title = ui.siteTitle, themeable = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -45,6 +48,22 @@ const { title = ui.siteTitle } = Astro.props;
         } catch (e) {}
       })();
     </script>
+    {
+      /*
+        Theme (only on themeable pages): the visitor's choice from the toggle, else their system setting.
+        Runs before anything is drawn, so there's no flash of the wrong theme.
+      */
+      themeable && (
+        <script is:inline>
+          (function () {
+            var t = null;
+            try { t = localStorage.getItem('site-theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.dataset.theme = t;
+          })();
+        </script>
+      )
+    }
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Tab icon: yellow star on a rust-brown circle. -->
     <link rel="icon" type="image/svg+xml" href="/favicon-star.svg" />
@@ -87,6 +106,7 @@ const { title = ui.siteTitle } = Astro.props;
     </div>
     <CursorPreview />
     <ContactModal />
+    {themeable && <ThemeToggle />}
   </body>
 </html>
 

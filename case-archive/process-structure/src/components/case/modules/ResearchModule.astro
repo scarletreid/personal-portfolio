@@ -1,0 +1,86 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ResearchItem } from '../../../data/case-types';
+import MethodTag from '../ui/MethodTag.astro';
+
+interface Props {
+  items: ResearchItem[];
+}
+const { items } = Astro.props;
+import { langOf, t } from '../../../i18n';
+const ui = t(langOf(Astro.url));
+const single = items.length === 1;
+// Large versions for the zoomed view (only downloaded when opened).
+const zoomed = await Promise.all(items.map((r) => (r.image ? getImage({ src: r.image, width: 2400 }) : undefined)));
+---
+
+{/* Two or more cards sit side by side; a single card takes the full width, image at its own shape. */}
+<div class:list={['grid gap-10 md:gap-7.5', single ? '' : 'md:grid-cols-2']} data-research>
+  {
+    items.map((r, i) => (
+      <div class="flex flex-col gap-5">
+        {/* The whole image is always visible (object-contain); click to see it large. */}
+        {r.textOnly ? null : !r.image ? (
+          <div class="aspect-5/4 w-full rounded-lg bg-placeholder" role="img" aria-label={ui.comingSoon(r.title)} />
+        ) : (
+        <button
+          type="button"
+          class="cursor-zoom-in overflow-hidden rounded-lg"
+          aria-label={ui.zoomIn(r.title)}
+          data-zoom-src={zoomed[i]?.src}
+          data-zoom-alt={r.imageAlt}
+        >
+          <Image
+            src={r.image}
+            alt={r.imageAlt}
+            width={single ? 1600 : 800}
+            class:list={[
+              'w-full bg-surface-raised object-contain transition-[scale] duration-300 hover:scale-103',
+              single ? 'h-auto' : 'aspect-5/4',
+            ]}
+          />
+        </button>
+        )}
+        <div class="flex gap-3">
+          {r.methods.map((m) => (
+            <MethodTag method={m} />
+          ))}
+        </div>
+        <h3 class="text-xl leading-tight">{r.title}</h3>
+        <p class="text-base leading-tight">{r.summary}</p>
+      </div>
+    ))
+  }
+
+  <dialog
+    class="m-auto max-h-none max-w-none bg-transparent p-0 opacity-0 transition-[opacity,scale,overlay,display] transition-discrete duration-300 backdrop:bg-black/85 open:scale-100 open:opacity-100 starting:open:scale-95 starting:open:opacity-0"
+    aria-label={ui.zoomedImage}
+    data-zoom-dialog
+  >
+    <img alt="" class="block max-h-[92svh] max-w-[96vw] cursor-zoom-out rounded-lg object-contain" data-zoom-img />
+    <button
+      type="button"
+      class="fixed top-4 right-4 flex size-11 cursor-pointer items-center justify-center rounded-full bg-surface-raised text-xl text-ink"
+      aria-label={ui.close}
+    >
+      ✕
+    </button>
+  </dialog>
+</div>
+
+<script>
+  // Click an image to see it large; click anywhere, ✕ or Esc to close.
+  document.querySelectorAll<HTMLElement>('[data-research]').forEach((root) => {
+    const dialog = root.querySelector<HTMLDialogElement>('[data-zoom-dialog]');
+    const img = dialog?.querySelector<HTMLImageElement>('[data-zoom-img]');
+    if (!dialog || !img) return;
+    root.querySelectorAll<HTMLElement>('[data-zoom-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        img.src = btn.dataset.zoomSrc!;
+        img.alt = btn.dataset.zoomAlt ?? '';
+        dialog.showModal();
+      });
+    });
+    dialog.addEventListener('click', () => dialog.close());
+  });
+</script>

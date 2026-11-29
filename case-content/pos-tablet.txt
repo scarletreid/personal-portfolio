@@ -95,11 +95,6 @@ Overview:
      Orders arrive from Foodpanda, Uber Eats, our own online ordering and self-delivery.
      **Each source has its own color and tab, new and accepted orders sit in separate
      columns, and the order number, pickup time and items can be read at a glance.**
-  6. Bulk Orders in the POS
-     We wanted bulk (group-buy) orders inside the POS, but how would a cashier know a
-     customer has one? **When the cashier enters the member, a reminder shows their
-     waiting bulk orders with a quick add to cart, and a safeguard asks again before
-     checkout so they aren’t forgotten.**
 
 ------------------------------------------------------------
 SECTION 3: Prototyping

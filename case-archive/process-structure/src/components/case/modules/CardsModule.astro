@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import type { CardItem } from '../../../data/case-types';
+
+// A short intro above a row of small square image cards with captions (e.g. the mascot for each state).
+interface Props {
+  heading?: string;
+  description?: string;
+  items: CardItem[];
+}
+const { heading, description, items } = Astro.props;
+---
+
+<div class="flex flex-col gap-4">
+  {
+    (heading || description) && (
+      <div class="flex flex-col gap-2.5">
+        {heading && <h3 class="text-xl leading-tight">{heading}</h3>}
+        {/* **Main point** in a description is shown in the bright accent color. */}
+        {description && (
+          <p class="text-base leading-tight">
+            {description
+              .split(/\*\*(.+?)\*\*/)
+              .map((part, j) => (j % 2 ? <strong class="font-medium text-accent">{part}</strong> : part))}
+          </p>
+        )}
+      </div>
+    )
+  }
+  <ul class="grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
+    {
+      items.map((item) => (
+        <li class="flex flex-col gap-2">
+          <Image src={item.image} alt={item.caption} width={320} class="aspect-square h-auto w-full rounded-xl object-cover" />
+          <p class="text-center text-sm leading-tight text-ink-muted">{item.caption}</p>
+        </li>
+      ))
+    }
+  </ul>
+</div>

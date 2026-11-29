@@ -103,9 +103,31 @@ const templateMeta: CaseMeta[] = [
 
 // ---- Cases ----
 
-/** Cases written out in full, each in its own file under src/data/cases/. */
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/**
+ * When a case ended, as a sortable number (YYYYMMDD), read from its English TIMELINE, e.g.
+ * "Jun – Oct 2024", "Nov 1 – 13, 2026" or "Oct 2025 – Jan 2026". Falls back to the case year.
+ * Months only by default; days are for projects shorter than a month.
+ */
+export const endedOn = (c: CaseStudy) => {
+  const timeline = c.meta.find((m) => m.label === 'TIMELINE')?.value ?? '';
+  const [start, end = start] = timeline.split(/\s+[–-]\s+/);
+  const monthIn = (s: string) => MONTHS.findIndex((m) => s.toLowerCase().includes(m));
+  const year = Number(end.match(/\d{4}/)?.[0] ?? start.match(/\d{4}/)?.[0] ?? c.year);
+  const month = monthIn(end) >= 0 ? monthIn(end) : Math.max(0, monthIn(start));
+  const day = Number(end.replace(/\d{4}/, '').match(/\b\d{1,2}\b/)?.[0] ?? 28);
+  return year * 10000 + (month + 1) * 100 + day;
+};
+
+/**
+ * Cases written out in full, each in its own file under src/data/cases/.
+ * Sorted newest first, so Previous / Next follows the same order as All Projects.
+ */
 // golfSelfCheckout is left out while the project is hidden (see `hidden` in projects.ts); add it back with it.
-export const written: CaseStudy[] = [fengkang, posTablet, smartPurchasing, goodsReceiving, onlineOrder, companyWebsite];
+export const written: CaseStudy[] = [fengkang, posTablet, smartPurchasing, goodsReceiving, onlineOrder, companyWebsite].sort(
+  (a, b) => endedOn(b) - endedOn(a),
+);
 void golfSelfCheckout;
 
 /**

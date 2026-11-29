@@ -33,7 +33,7 @@ const zoomed = await Promise.all(items.map((r) => (r.image ? getImage({ src: r.i
           <Image
             src={r.image}
             alt={r.imageAlt}
-            width={single ? 1600 : 800}
+            width={single ? 2000 : 1000}
             class:list={[
               'w-full bg-surface-raised object-contain transition-[scale] duration-300 hover:scale-103',
               single ? 'h-auto' : 'aspect-5/4',
@@ -41,13 +41,15 @@ const zoomed = await Promise.all(items.map((r) => (r.image ? getImage({ src: r.i
           />
         </button>
         )}
-        <div class="flex gap-3">
-          {r.methods.map((m) => (
-            <MethodTag method={m} />
-          ))}
+        <div class="flex flex-col gap-2">
+          <div class="flex gap-3">
+            {r.methods.map((m) => (
+              <MethodTag method={m} />
+            ))}
+          </div>
+          <h3 class="text-xl leading-tight">{r.title}</h3>
+          <p class="text-base leading-tight">{r.summary}</p>
         </div>
-        <h3 class="text-xl leading-tight">{r.title}</h3>
-        <p class="text-base leading-tight">{r.summary}</p>
       </div>
     ))
   }

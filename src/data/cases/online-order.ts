@@ -3,14 +3,10 @@
 import finalAll from '../../assets/cases/online-order/final/all-v2.png';
 // Hand sketches (scanned, turned upright, scanner marks removed): five of the ~30 pages.
 import menuSelectionSketch from '../../assets/cases/online-order/experiments/menu-selection.webp';
-import menuDetailsSketch from '../../assets/cases/online-order/experiments/menu-details.webp';
-import groupCartSketch from '../../assets/cases/online-order/experiments/group-cart.webp';
-import confirmationSketch from '../../assets/cases/online-order/experiments/confirmation.webp';
-import orderTrackingSketch from '../../assets/cases/online-order/experiments/order-tracking.webp';
 // Prototype screens, cut from the Figma file 線上點餐系統 (前台 / 後台). The menus use a plain promo banner in
 // place of the placeholder banner (another brand's ad).
-import protoPhoneMenu from '../../assets/cases/online-order/prototypes/phone-1-menu.webp';
-import protoPhoneCart from '../../assets/cases/online-order/prototypes/phone-2-cart.webp';
+import protoPhoneMenu from '../../assets/cases/online-order/prototypes/phone-1-menu-3x.webp';
+import protoPhoneCart from '../../assets/cases/online-order/prototypes/phone-2-cart-3x.webp';
 import protoPhoneConfirm from '../../assets/cases/online-order/prototypes/phone-3-confirm.webp';
 import protoPhoneProgress from '../../assets/cases/online-order/prototypes/phone-4-progress.webp';
 import protoWebBranch from '../../assets/cases/online-order/prototypes/web-1-branch.webp';
@@ -28,12 +24,6 @@ import protoMobileAccept from '../../assets/cases/online-order/prototypes/mobile
 import protoMobileSendOut from '../../assets/cases/online-order/prototypes/mobile-3-send-out.webp';
 import protoMobileRushHour from '../../assets/cases/online-order/prototypes/mobile-4-rush-hour.webp';
 import protoMobileMenu from '../../assets/cases/online-order/prototypes/mobile-5-menu.webp';
-// Owner's back office, Menu Edit (Figma page 後台 - 設定); the customization window is padded to the screens' shape.
-import protoOfficeMenuList from '../../assets/cases/online-order/prototypes/office-1-menu-list.webp';
-import protoOfficeMenuItems from '../../assets/cases/online-order/prototypes/office-2-menu-items.webp';
-import protoOfficeAdditional from '../../assets/cases/online-order/prototypes/office-3-additional.webp';
-import protoOfficeCustomization from '../../assets/cases/online-order/prototypes/office-4-customization.webp';
-import protoOfficeOptions from '../../assets/cases/online-order/prototypes/office-5-options.webp';
 // Old system (享訂 share order): marketing mockups of the old phone screens; Before & After crops are the page area only.
 // Competitor boards (你訂, Ocard, Oddle Eats) with my notes; brand and store logos covered.
 import competitors from '../../assets/cases/online-order/research/competitors-v2.webp';
@@ -41,24 +31,25 @@ import oldPhones from '../../assets/cases/online-order/before/old-phones-v2.webp
 // The old system as one drink shop used it: shop logos removed (喫茶 → 飲料), its green swapped for the
 // old 享訂 orange, and the promo banner replaced by a plain block.
 import oldMenu from '../../assets/cases/online-order/old-drink-shop/menu.webp';
-import oldPickupChoice from '../../assets/cases/online-order/old-drink-shop/pickup-choice.webp';
 // The same shop's web pages, cleaned the same way; the new web screens are cropped from the top to their shape.
 import oldWebStores from '../../assets/cases/online-order/old-drink-shop/web-stores.webp';
 import oldWebMenu from '../../assets/cases/online-order/old-drink-shop/web-menu.webp';
 import newWebBranch from '../../assets/cases/online-order/prototypes/web-1-branch-compare.webp';
 import newWebMenu from '../../assets/cases/online-order/prototypes/web-2-menu-clean-compare.webp';
+import menuDetailsSketch from '../../assets/cases/online-order/experiments/menu-details.webp';
+import confirmationSketch from '../../assets/cases/online-order/experiments/confirmation.webp';
+import orderTrackingSketch from '../../assets/cases/online-order/experiments/order-tracking.webp';
 import type { CaseStudy } from '../case-types';
 
 /*
  * Online Order System: redesign of the existing ordering system for food & beverage clients.
- * Filled in one section at a time; every [bracketed] line is still to be written.
  */
 export const onlineOrder: CaseStudy = {
   slug: 'online-order-system',
   name: 'Online Order System',
   year: 2024,
   tag: 'Web Ordering',
-  title: 'A more modern, more guiding way to order from food & beverage stores',
+  title: 'Online ordering that guides customers to the next step',
   // The menu page on a tablet, beside the title and meta squares. Screens exported from the Figma file
   // 線上點餐系統 (前台), with the placeholder banner (another brand's ad) replaced by a plain promo banner.
   // Looping phone video animated in Figma (線上點餐系統 file twN5cnnqNbMriS4vbnJBMt, page "Hero Video", frame "Overview").
@@ -72,25 +63,38 @@ export const onlineOrder: CaseStudy = {
     { label: 'USERS', value: 'Customers of food & beverage stores' },
     { label: 'ROLE', value: 'Product Designer, plus front-end CSS and responsive layout' },
     { label: 'TEAM', value: 'Me + 2 front-end engineers + 1 back-end engineer' },
-    { label: 'TIMELINE', value: 'May 16, 2023 – May 2, 2024' },
+    { label: 'TIMELINE', value: 'May 2023 – May 2024' },
     { label: 'TOOLS', value: 'Figma, VS Code' },
   ],
   summary:
-    'An online ordering system for our food & beverage clients: customers can pre-order for delivery or order in ' +
-    'store. The system already existed, and I redesigned it to look more modern and to guide customers through each ' +
-    'step of ordering.',
+    'Everyone knows how online ordering works, so the challenge wasn’t the idea, but making it smooth and ' +
+    'able to guide people. I redesigned our existing system for food & beverage stores, where customers ' +
+    'can pre-order for delivery or order in store. I also wrote the responsive CSS, working with three ' +
+    'engineers.',
   sections: [
     {
-      id: 'research',
-      label: 'Research',
+      id: 'context',
+      label: 'Context',
+      title: 'The old system worked, but didn’t show the next step',
       overview:
-        'The existing system worked, but it was very basic, and its flow was different from what customers know: they ' +
-        'had to choose a store before anything else. I studied the online ordering systems of many different kinds of ' +
-        'stores to see how they guide customers.',
+        'Customers had to choose a store before anything else, which was different from the ordering ' +
+        'systems they knew. When I tested it, it took time to work out which button to press next. ' +
+        'Products had no pictures, and on a phone, where most people order, some text and buttons were too ' +
+        'small.',
       modules: [
         {
           type: 'research',
           items: [
+            {
+              image: oldPhones,
+              imageAlt: 'Three phone screens of the old 享訂 share order system: sign in with a phone number, a menu of names and prices, and a checkout form.',
+              methods: ['Self-testing'],
+              title: 'Internal Testing',
+              summary:
+                'Went through the existing system myself. It took time to work out which button to press next, because ' +
+                'nothing guided the way and the flow was different from what people are used to. Products had no ' +
+                'pictures, and on a phone, where most people order, some text and buttons were too small to read or tap.',
+            },
             {
               image: competitors,
               imageAlt:
@@ -103,99 +107,124 @@ export const onlineOrder: CaseStudy = {
                 'store, choose items in a pop-up, then confirm. Some let friends order together in one group, and one ' +
                 'lets customers order without signing up.',
             },
-            {
-              image: oldPhones,
-              imageAlt: 'Three phone screens of the old 享訂 share order system: sign in with a phone number, a menu of names and prices, and a checkout form.',
-              methods: ['Self-testing'],
-              title: 'Internal Testing',
-              summary:
-                'Went through the existing system myself. It took time to work out which button to press next, because ' +
-                'nothing guided the way and the flow was different from what people are used to. Products had no ' +
-                'pictures, and on a phone, where most people order, some text and buttons were too small to read or tap.',
-            },
           ],
         },
+      ],
+    },
+    {
+      id: 'final-design',
+      label: 'Final Design',
+      title: 'One system for customers and stores',
+      overview:
+        'On the left is the customer side, where the menu, promos and cart guide each order. On the right ' +
+        'is the store side, where staff turn dishes on or off and accept new orders in one tap. These five ' +
+        'decisions shaped the design.',
+      modules: [
         {
-          type: 'findings',
-          findings: [
+          type: 'collage',
+          hero: finalAll,
+          heroAlt:
+            'The whole system on dark blue: the customer menu in a web browser and on a phone, and the store’s new ' +
+            'orders page in a web browser beside a new order with an Accept button on a phone.',
+          pieces: [],
+        },
+      ],
+    },
+    {
+      id: 'nearest-store',
+      label: 'Nearest Store',
+      kicker: 'Key decision 1',
+      title: 'Suggest the nearest store instead of listing them all',
+      overview:
+        'On the old website, customers had to scroll through every store to find one nearby. Now they can ' +
+        'enter an address or use their location, and the nearest store is suggested.',
+      modules: [
+        {
+          type: 'compare-tabs',
+          tabs: [
             {
-              insight: 'No guidance on what to do next.',
-              evidence:
-                'It took time to understand which button to press, and the flow was different from the ordering systems ' +
-                'people already know.',
-              soWhat: 'Follow the familiar flow, and give every page one clear next step.',
-            },
-            {
-              insight: 'It looked too basic (陽春).',
-              evidence: 'Products had no pictures, so customers couldn’t imagine what they were ordering.',
-              soWhat: 'Show a photo with every product, and a promo banner to make the menu feel alive.',
-            },
-            {
-              insight: 'Too small for a phone.',
-              evidence: 'Most customers order on their phone, but some text and buttons were too small to read or tap.',
-              soWhat: 'Design for the phone first, with bigger text and buttons that are easy to tap.',
+              label: 'Web: Choose a Store',
+              before: oldWebStores,
+              after: newWebBranch,
+              beforeText:
+                'A long grid of every store, each with only an address, phone number and hours. Customers had to ' +
+                'scroll and read through them to find one near them.',
+              afterText:
+                'Customers type an address or use their location. The nearest store is suggested, with its distance, ' +
+                'hours and minimum order.',
             },
           ],
         },
       ],
     },
     {
-      id: 'experimentation',
-      label: 'Experimentation',
+      id: 'product-photos',
+      label: 'Product Photos',
+      kicker: 'Key decision 2',
+      title: 'Show the products, not just names and prices',
       overview:
-        'I sketched every step of ordering on paper, from choosing a menu to following an order, trying several layouts ' +
-        'for each page before taking one into Figma.',
+        'Without pictures, customers couldn’t imagine what they were ordering. I sketched different menu ' +
+        'layouts, then gave every product a photo and a short description, and added a promo banner to ' +
+        'make the menu feel alive.',
       modules: [
+        {
+          type: 'compare-tabs',
+          tabs: [
+            {
+              label: 'Menu: Phone',
+              before: oldMenu,
+              after: protoPhoneMenu,
+              beforeText:
+                'A banner and category tabs, then a plain list of names and prices. Items had no pictures or ' +
+                'descriptions, so customers couldn’t picture what they were ordering.',
+              afterText:
+                'The store and its address come first, then a promo banner, category tabs, and a photo, short ' +
+                'description and price for every product, with the cart always at the bottom.',
+            },
+            {
+              label: 'Menu: Web',
+              before: oldWebMenu,
+              after: newWebMenu,
+              beforeText:
+                'The store’s name on a colored bar and a large banner, then three columns of plain names and prices, ' +
+                'with no pictures.',
+              afterText:
+                'The store’s details sit beside a promo banner, categories stay in a side list, and every product has ' +
+                'a photo, a short description and its price.',
+            },
+          ],
+        },
+      ],
+      process: [
         {
           type: 'carousel',
           slides: [
             {
-              title: 'Menu Selection',
+              title: 'Five layouts for the menu',
               image: menuSelectionSketch,
               description:
-                'Six layouts for the store’s menu page, next to a list of what it had to hold: search, store ' +
-                'information, promos, view options, filters, group orders and reviews. **The store and its promos come ' +
-                'first, and Check Cart stays at the bottom of every layout.**',
+                'Beside the layouts, I listed what the page had to hold, like search, store information, ' +
+                'promos, filters and group orders. **Each layout gives the store, promos and products a ' +
+                'different amount of space.**',
             },
             {
-              title: 'Menu Details',
+              title: 'Product details',
               image: menuDetailsSketch,
               description:
-                'Different ways to show one product. **The photo leads, the options sit below it, and Add to Cart stays ' +
-                'at the bottom**, with a version for products without a photo and a panel for extra options.',
-            },
-            {
-              title: 'Group Order Cart',
-              image: groupCartSketch,
-              description:
-                'The cart for a group order’s leader. **Everyone’s order sits in its own row, marked paid or unpaid, and ' +
-                'the leader locks the cart before checking out**, so nobody adds anything at the last second. Notes ' +
-                'beside it ask what happens when someone is still choosing.',
-            },
-            {
-              title: 'Confirmation',
-              image: confirmationSketch,
-              description:
-                'Layouts for the last step, with a list of what it had to cover: **delivery, take-out or dine-in, ' +
-                'address, order list, payment method, promo code and the total, all on one page before confirming.**',
-            },
-            {
-              title: 'Order Tracking',
-              image: orderTrackingSketch,
-              description:
-                'Five ways to follow an order. **The status and arrival time lead, then where it’s going**, and in a ' +
-                'group order, everyone in the group shows below, so the leader can see who’s in.',
+                'Different ways to show one product. **The photo comes first, with the options below it.** I also sketched a version for products without a photo.',
             },
           ],
         },
       ],
     },
     {
-      id: 'prototyping',
-      label: 'Prototyping',
+      id: 'next-step',
+      label: 'Next Step',
+      kicker: 'Key decision 3',
+      title: 'Keep the next step in view',
       overview:
-        'Prototyped in Figma for both sides: the front of house, where customers order on their phone or the web, and ' +
-        'the back of house, where the store receives and prepares orders on a computer or a phone.',
+        'On a phone, the button at the bottom leads customers from cart, to checkout, to confirming the ' +
+        'order. On the web, the cart opens beside the menu instead of on a new page.',
       modules: [
         {
           type: 'media-tabs',
@@ -204,13 +233,13 @@ export const onlineOrder: CaseStudy = {
               label: 'Customer: Phone',
               steps: [
                 { image: protoPhoneMenu, caption: 'The store’s menu, with promos up top and the cart always at the bottom' },
-                { image: protoPhoneCart, caption: 'The cart keeps each drink’s options, with delivery or pickup at the top' },
+                { image: protoPhoneCart, caption: 'The cart keeps each drink’s options, with delivery or take-out at the top' },
                 { image: protoPhoneConfirm, caption: 'One page to confirm delivery, payment and the order before placing it' },
                 { image: protoPhoneProgress, caption: 'The order’s status, progress bar and expected time' },
               ],
               description:
-                'Ordering on a phone, from the menu to a placed order. **Check out stays at the bottom of every page**, ' +
-                'and **everything to confirm sits on one page**, so customers always know their next step.',
+                'Ordering on a phone, from the menu to a placed order. **The next step stays at the bottom until the ' +
+                'order is placed**, and **everything to confirm sits on one page**.',
             },
             {
               label: 'Customer: Web',
@@ -226,6 +255,42 @@ export const onlineOrder: CaseStudy = {
                 'The same flow on a computer, using the wider screen. **The cart opens as a side panel** instead of a ' +
                 'new page, and **an order’s progress opens in a window** over My Orders.',
             },
+          ],
+        },
+      ],
+      process: [
+        {
+          type: 'carousel',
+          slides: [
+            {
+              title: 'Confirming an order',
+              image: confirmationSketch,
+              description:
+                'I listed what customers need to check before ordering: **delivery or take-out, address, items, payment and total.** Then I tried different layouts.',
+            },
+            {
+              title: 'Tracking an order',
+              image: orderTrackingSketch,
+              description:
+                'Five ways to follow an order. I explored **how to show its progress, arrival time and delivery address**.',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'store-orders',
+      label: 'Store Orders',
+      kicker: 'Key decision 4',
+      title: 'Show staff the actions each order needs',
+      overview:
+        'Store staff also need to know what to do next. They can accept or reject a new order. Once it’s ' +
+        'in progress, they can notify the customer, send it out or cancel it. When it’s busy, they can ' +
+        'also pause new orders for a set time.',
+      modules: [
+        {
+          type: 'media-tabs',
+          tabs: [
             {
               label: 'Store: PC',
               columns: 3,
@@ -237,8 +302,8 @@ export const onlineOrder: CaseStudy = {
                 { image: protoPcSettings, caption: 'Settings: preparation time, order types, payment and delivery fees' },
               ],
               description:
-                'The back of house on a computer. Orders move through **three clear tabs: new, in progress and booked**, ' +
-                'and each order has **one main action at a time**: accept, then notify, then send out.',
+                'The back of house on a computer. Orders are split into **three clear tabs: new, in progress and ' +
+                'booked**, and each order shows **only the actions for its stage**.',
             },
             {
               label: 'Store: Phone',
@@ -253,106 +318,78 @@ export const onlineOrder: CaseStudy = {
                 'The store app on a phone, for staff on the move. Besides orders and the menu, **rush hour mode lets a ' +
                 'busy store pause new orders** for a set time, and customers are told their order will take longer.',
             },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'brand-colors',
+      label: 'Brand Colors',
+      kicker: 'Key decision 5',
+      title: 'Make the colors easy to change for each brand',
+      overview:
+        'I wanted each client to have the freedom to use their own brand colors, so I set up primitive variables ' +
+        'that are easy to update in both Figma and the code. For now, our team changes the colors for each store, ' +
+        'and a café chain in Kaohsiung already uses the system in its own brand colors.',
+      modules: [
+        {
+          type: 'carousel',
+          slides: [
             {
-              label: 'Store: Menu Edit',
-              columns: 3,
-              steps: [
-                { image: protoOfficeMenuList, caption: 'Menus by time of day, each with its categories and hours' },
-                { image: protoOfficeMenuItems, caption: 'A menu’s items with photo, price and availability, edited in a side panel' },
-                { image: protoOfficeAdditional, caption: 'Add-ons like toppings, shared across products' },
-                { image: protoOfficeCustomization, caption: 'Set how many choices are required, and which products include it' },
-                { image: protoOfficeOptions, caption: 'Each option with its extra price and availability' },
-              ],
+              title: 'The colors in my design',
+              image: protoWebCheckout,
               description:
-                'The owner’s back office, where the menu customers see is built. **Every product gets a photo, price and ' +
-                'availability**, and **add-ons are set up once with their rules**, like choosing exactly two toppings, then ' +
-                'shared across products.',
+                'Most of the page stays white. **Blue is used for the section headings, and orange for the main ' +
+                'button.**',
             },
           ],
         },
       ],
     },
     {
-      id: 'before-after',
-      label: 'Before & After',
+      id: 'impact',
+      label: 'Impact',
+      title: 'Placing orders without confusion',
       overview:
-        'The old system, as one drink shop used it, next to the redesign, on a phone, where most customers order, and ' +
-        'on the web. Drag the slider to compare.',
+        'Redesigned the online ordering system into a clear, mobile-first flow, so users could find key actions ' +
+        'quickly and place orders without confusion.',
       modules: [
         {
-          type: 'compare-tabs',
-          tabs: [
+          type: 'findings',
+          heading: 'Why it matters:',
+          feedback: true,
+          findings: [
             {
-              label: 'Menu',
-              before: oldMenu,
-              after: protoPhoneMenu,
-              beforeText:
-                'A banner and category tabs, then a plain list of names and prices. Items had no pictures or ' +
-                'descriptions, so customers couldn’t picture what they were ordering.',
-              afterText:
-                'The store and its address come first, then a promo banner, category tabs, and a photo, short ' +
-                'description and price for every product, with the cart always at the bottom.',
+              insight: 'In use today',
+              evidence:
+                'A café chain in Kaohsiung is using the redesigned system, with the colors customized to match ' +
+                'its brand.',
             },
             {
-              label: 'Pickup or Delivery',
-              before: oldPickupChoice,
-              after: protoPhoneCart,
-              beforeText:
-                'A pop-up blocked the menu until customers chose pickup or delivery, before they had seen a single ' +
-                'drink.',
-              afterText:
-                'Customers browse first. Pickup or delivery is a simple switch at the top of the cart, right above ' +
-                'their drinks and options.',
+              insight: 'For customers',
+              evidence:
+                'The nearest store is suggested first, every product has a photo, and the next step stays ' +
+                'in view.',
             },
             {
-              label: 'Web: Choose a Store',
-              before: oldWebStores,
-              after: newWebBranch,
-              beforeText:
-                'A long grid of every store, each with only an address, phone number and hours. Customers had to ' +
-                'scroll and read through them to find one near them.',
-              afterText:
-                'Customers choose pickup or delivery, type an address or use their location, and the nearest store ' +
-                'is picked for them, with its distance, hours and minimum order.',
+              insight: 'For stores',
+              evidence: 'Staff see the actions each order needs, and can turn off items when they sell out.',
             },
             {
-              label: 'Web: Menu',
-              before: oldWebMenu,
-              after: newWebMenu,
-              beforeText:
-                'The store’s name on a colored bar and a large banner, then three columns of plain names and prices, ' +
-                'with no pictures.',
-              afterText:
-                'The store’s details sit beside a promo banner, categories stay in a side list, and every product has ' +
-                'a photo, a short description and its price.',
+              insight: 'For different screens',
+              evidence:
+                'I wrote the responsive CSS myself, which showed me how the design holds up on real screen ' +
+                'sizes.',
             },
           ],
-        },
-      ],
-    },
-    {
-      id: 'final-design',
-      label: 'Final Design',
-      overview:
-        'The finished system, on the web and on a phone. On the left, the customer side, where the menu, promos and ' +
-        'cart guide each order; on the right, the store side, where staff turn dishes on or off and accept new orders ' +
-        'in one tap.',
-      modules: [
-        {
-          type: 'collage',
-          hero: finalAll,
-          heroAlt:
-            'The whole system on dark blue: the customer menu in a web browser and on a phone, and the store’s new ' +
-            'orders page in a web browser beside a new order with an Accept button on a phone.',
-          pieces: [],
         },
       ],
     },
   ],
+  wrapUpKicker: 'Reflections',
+  wrapUpTitle: 'Design for how people actually move',
   wrapUp:
-    'This was the first complex system I designed at my company. Everyone has used an online ordering system and ' +
-    'knows how one works, so the challenge wasn’t the idea, but making it smooth and able to guide people. Helping ' +
-    'customers finish what they came to do, with a clear next step on every page, mattered more than any single ' +
-    'screen. Besides the design, I also wrote some of the front-end CSS for the responsive layout, which showed me ' +
-    'how a design holds up on real screen sizes.',
+    'Working on this taught me to prioritize clarity and usability over packing in features, and to design ' +
+    'for how people actually move through a task, not how I wish they’d move. Next, we want stores to be ' +
+    'able to change their brand colors themselves in the back office.',
 };

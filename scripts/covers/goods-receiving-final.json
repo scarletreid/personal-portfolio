@@ -1,5 +1,5 @@
 {
-  "output": "src/assets/cases/goods-receiving/final/phones-v3.png",
+  "output": "src/assets/cases/goods-receiving/final/phones-v4.png",
   "size": "2000x1600",
   "layout": "stagger",
   "h": 0.7,
@@ -33,7 +33,7 @@
     }
   ],
   "phones": [
-    "src/assets/cases/goods-receiving/compare/home-after.webp",
+    "src/assets/cases/goods-receiving/cover/return-reasons.png",
     "src/assets/cases/goods-receiving/cover/auto-confirm.png",
     "src/assets/cases/goods-receiving/cover/incoming-list.png"
   ],

@@ -3,7 +3,7 @@ import type { FavoriteProject, Project } from '../projects';
 
 // Chinese text for the homepage folders and the Favorite Projects menu, in the same order as src/data/projects.ts.
 export const zhProjects: Layer<Project[]> = [
-  { name: '智慧採購', tag: 'AI 採購', title: '把 AI 的鮮奶叫貨建議，變成咖啡廳和飲料店看得懂的明確決策',
+  { name: '智慧採購', tag: 'AI 採購', title: '把 AI 叫貨建議，變成鮮奶供應商和客戶都看得懂的明確決策',
     story: {
       role: '產品設計師，負責所有頁面 · 我 + 1 位工程師 · 兩週',
       problem: 'AI 能建議每間店該叫多少鮮奶，但畫面塞滿數字，看完也不知道下一步該做什麼。',
@@ -11,7 +11,7 @@ export const zhProjects: Layer<Project[]> = [
       result: '兩週內完成可實際操作的原型，把每則 AI 建議變成可以直接執行的決策。專案仍在和客戶進行中。',
     },
   },
-  { name: 'POS 平板改版', tag: '平板 POS', title: '把我們的 POS 重新設計成給餐飲與零售店使用的簡單平板 App',
+  { name: 'POS 平板改版', tag: '平板 POS', title: '只顯示每筆交易所需功能的平板 POS',
     story: {
       role: '產品設計師 · 我 + 1 位前端工程師',
       problem: '店家想要一套能在平板上使用的簡單 POS，而且要同時適用餐飲和零售兩種店型。',
@@ -19,7 +19,7 @@ export const zhProjects: Layer<Project[]> = [
       result: '內部測試中，團隊幾乎不需要學習就能完成結帳。',
     },
   },
-  { name: '超市 App', tag: 'LINE App', title: '把超市 App 搬進 LINE：從首頁、結帳、票券到會員帳戶',
+  { name: '超市 App', tag: 'LINE App', title: '在 LINE 裡的超市 App，讓下一步清楚易懂',
     story: {
       role: '產品設計師，負責整個顧客端 · 4 個月 · 2–3 位工程師',
       problem: '舊 App 難用、看起來過時，iOS 和 Android 要分開維護，而且很多顧客是年長者。',
@@ -28,7 +28,7 @@ export const zhProjects: Layer<Project[]> = [
     },
   },
   { name: '高爾夫自助結帳', tag: '自助機', title: '一台讓各年齡層球友都能順利完成結帳的自助機' },
-  { name: '進貨驗收', tag: '倉儲', title: '逐項比對每一批到貨和它的訂單',
+  { name: '進貨驗收系統', tag: '倉儲', title: '從零認識進貨驗收，設計更簡單的檢查方式',
     story: {
       role: '產品設計師 · 我 + 1 位工程師',
       problem: '收貨人員要確認每一項到貨的品項和數量都和訂單相符，而我從來沒接觸過進貨驗收。',
@@ -44,7 +44,7 @@ export const zhProjects: Layer<Project[]> = [
       result: '上線超過一年，價格和內容都能快速更新，我也持續新增頁面。',
     },
   },
-  { name: '線上點餐系統', tag: '網路點餐', title: '更現代、更有引導性的餐飲點餐方式',
+  { name: '線上點餐系統', tag: '網路點餐', title: '引導顧客走到下一步的線上點餐系統',
     story: {
       role: '產品設計師 + 前端 CSS · 我 + 3 位工程師',
       problem: '原本的點餐系統看起來過時，也沒有引導顧客一步步完成點餐。',
@@ -58,5 +58,5 @@ export const zhFavorites: Layer<FavoriteProject[]> = [
   { category: 'LINE App', name: '超市 App' },
   { category: '系統', name: 'POS 平板改版' },
   { category: '系統', name: '智慧採購' },
-  { category: '系統', name: '進貨驗收' },
+  { category: '系統', name: '進貨驗收系統' },
 ];
