@@ -375,12 +375,6 @@ export const onlineOrder: CaseStudy = {
               insight: 'For stores',
               evidence: 'Staff see the actions each order needs, and can turn off items when they sell out.',
             },
-            {
-              insight: 'For different screens',
-              evidence:
-                'I wrote the responsive CSS myself, which showed me how the design holds up on real screen ' +
-                'sizes.',
-            },
           ],
         },
       ],
@@ -390,6 +384,7 @@ export const onlineOrder: CaseStudy = {
   wrapUpTitle: 'Design for how people actually move',
   wrapUp:
     'Working on this taught me to prioritize clarity and usability over packing in features, and to design ' +
-    'for how people actually move through a task, not how I wish they’d move. Next, we want stores to be ' +
-    'able to change their brand colors themselves in the back office.',
+    'for how people actually move through a task, not how I wish they’d move. It was also my first time ' +
+    'writing responsive CSS myself, and I learned how to make a website more responsive. Next, we want ' +
+    'stores to be able to change their brand colors themselves in the back office.',
 };
