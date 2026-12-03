@@ -64,7 +64,7 @@ const favorites = favoritesFor(lang);
   </nav>
 
   <div class="flex h-13.5 shrink-0 items-center justify-between gap-3 px-3.75 text-sm">
-    <span class="text-ink-muted">{ui.basedIn}</span>
+    <span class="text-xs text-ink-muted">{ui.basedIn}</span>
     <span lang="en">
       {lang === 'en' ? <strong class="font-semibold">EN</strong> : <a href={switchHref(Astro.url, 'en')} class="hover:text-accent" data-set-lang="en">EN</a>}
       /
