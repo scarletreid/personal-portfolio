@@ -136,7 +136,7 @@ export const goodsReceiving: CaseStudy = {
                 'Open the order and tap to start scanning',
                 'Scan the first product',
                 'Its card moves to the top, so the count is easy to check',
-                'Scan the next product to confirm the last one; Undo appears',
+                'Scan the next product to confirm the last one, and Undo appears',
               ]),
               description:
                 'Blue means **automatic mode**. The message at the top tells workers what to do next.',
@@ -209,7 +209,7 @@ export const goodsReceiving: CaseStudy = {
       kicker: 'Key decision 4',
       title: 'Let workers add the order when there’s no invoice',
       overview:
-        'Sometimes the invoice isn’t there. Workers can still receive the delivery by adding the order ' +
+        'When the invoice isn’t there, workers can still receive the delivery by adding the order ' +
         'themselves. They scan or search for each product, then enter how many arrived.',
       modules: [
         {

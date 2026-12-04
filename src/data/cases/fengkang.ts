@@ -261,7 +261,7 @@ export const fengkang: CaseStudy = {
                 'Every voucher had small Send and Redeem buttons side by side, and what happened to a voucher was hidden ' +
                 'behind a Records link.',
               afterText:
-                'Choose a voucher and how many first; Send and Redeem then appear as large buttons. Anything waiting on you ' +
+                'Choose a voucher and how many first, and Send and Redeem then appear as large buttons. Anything waiting on you ' +
                 'is one tab away, in Pending.',
             },
           ],
@@ -303,7 +303,7 @@ export const fengkang: CaseStudy = {
                 'or: With no vouchers yet, it points shoppers to the shop',
               ]),
               description:
-                'Vouchers sent to you wait in Pending, to accept or decline. Vouchers you sent show there too and can be ' +
+                'Vouchers sent to you wait in Pending, to accept or decline, and vouchers you sent show there too and can be ' +
                 'recalled. When nothing is pending, the mascot says so.',
             },
           ],

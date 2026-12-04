@@ -99,7 +99,7 @@ export const onlineOrder: CaseStudy = {
               image: competitors,
               imageAlt:
                 'Four boards of screenshots from three online ordering systems, with handwritten notes: find a brand ' +
-                'or place, choose items in pop-up windows, then confirm; group ordering; and no sign-up needed.',
+                'or place, choose items in pop-up windows, then confirm, group ordering, and no sign-up needed.',
               methods: ['Competitor'],
               title: 'Competitor Research',
               summary:
@@ -150,7 +150,7 @@ export const onlineOrder: CaseStudy = {
                 'A long grid of every store, each with only an address, phone number and hours. Customers had to ' +
                 'scroll and read through them to find one near them.',
               afterText:
-                'Customers type an address or use their location. The nearest store is suggested, with its distance, ' +
+                'Customers type an address or use their location, and the nearest store is suggested, with its distance, ' +
                 'hours and minimum order.',
             },
           ],
@@ -284,7 +284,7 @@ export const onlineOrder: CaseStudy = {
       kicker: 'Key decision 4',
       title: 'Show staff the actions each order needs',
       overview:
-        'Store staff also need to know what to do next. They can accept or reject a new order. Once it’s ' +
+        'Store staff also need to know what to do next: they can accept or reject a new order, and once it’s ' +
         'in progress, they can notify the customer, send it out or cancel it. When it’s busy, they can ' +
         'also pause new orders for a set time.',
       modules: [

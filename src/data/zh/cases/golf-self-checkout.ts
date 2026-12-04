@@ -62,7 +62,7 @@ export const zhGolfSelfCheckout: Layer<CaseStudy> = {
     },
     {
       label: '發想',
-      overview: '我先繪製球友一整天的流程，再設計自助機的每個畫面；對於出錯時的處理方式，我也與一切順利時同樣重視。',
+      overview: '我先繪製球友一整天的流程，再設計自助機的每個畫面，對於出錯時的處理方式，我也與一切順利時同樣重視。',
       modules: [
         {
           slides: [
