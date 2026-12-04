@@ -37,7 +37,7 @@ const allProjects: Project[] = [
       role: 'Product Designer, all pages · Me + 1 engineer · 2 weeks',
       problem: 'The AI could recommend how much milk each shop should order, but the screens were flooded with numbers and gave no direction on what to do next.',
       did: 'Redesigned every page on both the supplier and shop sides around tables and one clear decision per recommendation, iterating fast with Claude and the Figma MCP.',
-      result: 'A working prototype in two weeks that turns each AI recommendation into a decision. Still ongoing with the client.',
+      result: 'A working prototype in two weeks that turns each AI recommendation into a decision, and the work is still ongoing with the client.',
     },
   },
   {
@@ -67,7 +67,7 @@ const allProjects: Project[] = [
       role: 'Product Designer, whole customer side · 4 months · 2–3 engineers',
       problem: 'The old app was hard to use, felt dated, had to be maintained twice for iOS and Android, and many shoppers are older.',
       did: 'Moved shopping into a LINE app with no download, redesigned home to checkout, vouchers and account, and split vouchers from one-time orders.',
-      result: 'Launched January 2026 with faster checkout and quicker access to barcodes; the most confusing part of the old app is now clear. The client was happy with it.',
+      result: 'Launched January 2026 with faster checkout and quicker access to barcodes, and the most confusing part of the old app is now clear, which the client was happy with.',
     },
   },
   {
@@ -94,7 +94,7 @@ const allProjects: Project[] = [
       role: 'Product Designer · Me + 1 engineer',
       problem: 'Staff need to check that every delivered item and quantity matches the order, and I had never worked in receiving.',
       did: 'Learned the domain from scratch through competitor apps, interviews and AI research, then designed the full flow from incoming delivery to confirming each item.',
-      result: 'A complete, tested design. The company chose not to sell it, so the case focuses on the process and decisions.',
+      result: 'A complete, tested design, but the company chose not to sell it, so the case focuses on the process and decisions.',
     },
   },
   {
@@ -110,7 +110,7 @@ const allProjects: Project[] = [
       role: 'Product Designer and front-end developer · Solo',
       problem: 'The old site made a 40-year company look like it had stopped moving, and had to explain three very different businesses.',
       did: 'Simplified the structure, gave every product the same layout, then designed it in Figma and built it myself with Astro and Tailwind.',
-      result: 'Live for over a year; prices and content are now quick to update, and I keep adding pages.',
+      result: 'Live for over a year, with prices and content that are quick to update, and I keep adding pages.',
     },
   },
   {

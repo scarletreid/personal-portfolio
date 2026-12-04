@@ -73,7 +73,7 @@ export const posTablet: CaseStudy = {
     {
       id: 'context',
       label: 'Context',
-      title: 'Store owners wanted a tablet. Our POS was built for a bigger screen.',
+      title: 'Store owners wanted a tablet, but our POS was built for a bigger screen.',
       overview:
         'In Taiwan, many store owners would rather use their own tablet than buy a full POS system: it costs less and ' +
         'does other jobs too. But on a tablet, our POS became cramped and hard to tap. If our own team struggled with ' +

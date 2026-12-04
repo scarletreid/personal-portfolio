@@ -78,7 +78,7 @@ export const golfSelfCheckout: CaseStudy = {
               insight: 'Staff spend their time taking payments.',
               evidence:
                 'Receptionists handle every payment by hand, instead of the work that needs a person.',
-              soWhat: 'Self-checkout handles the routine payments; staff step in only when something goes wrong.',
+              soWhat: 'Self-checkout handles the routine payments, and staff step in only when something goes wrong.',
             },
             {
               insight: 'Charges are spread across areas.',
