@@ -26,7 +26,7 @@ export const zhCompanyWebsite: Layer<CaseStudy> = {
       label: '背景',
       title: '公司持續進步，網站卻顯得停滯不前',
       overview:
-        '舊網站沒有最新消息，也許久未更新，而大家的評價只有一句「很舊」。我逐頁檢視後，發現問題不只這樣：點選不同的產品與部門會跳轉至不同網站，' +
+        '舊網站沒有最新消息，也許久未更新，而大家的評價只有一句「很舊」。我逐頁檢視後，發現問題不只如此：點選不同的產品與部門會跳轉至不同網站，' +
         '頁面充斥大量文字，幾乎沒有說明每項產品的功能。網站速度也很慢，Google PageSpeed 分數手機僅 39 分、電腦 48 分。',
       modules: [
         {
@@ -114,7 +114,7 @@ export const zhCompanyWebsite: Layer<CaseStudy> = {
     },
     {
       label: '成果',
-      title: '更好更新的官網',
+      title: '更容易維護與更新的官網',
       overview:
         '我以 Astro 與 Tailwind CSS 打造元件化網站，並建立一套可重複使用的設計系統。日後無論是更新內容、新增頁面或交接，都更加容易，' +
         '設計也能維持一致。',

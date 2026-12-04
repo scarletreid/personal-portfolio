@@ -21,7 +21,7 @@ export const zhGolfSelfCheckout: Layer<CaseStudy> = {
   sections: [
     {
       label: '研究',
-      overview: '當時球場還沒有自助機，大家都在櫃台用 POS 結帳。因此我們親自走訪球場，向所有相關人員了解目前的結帳方式，我也將現行流程逐步繪製出來。',
+      overview: '當時球場還沒有自助機，球友都在櫃台透過 POS 結帳。因此我們親自走訪球場，向所有相關人員了解目前的結帳方式，我也將現行流程逐步繪製出來。',
       modules: [
         {
           items: [
@@ -62,7 +62,7 @@ export const zhGolfSelfCheckout: Layer<CaseStudy> = {
     },
     {
       label: '發想',
-      overview: '我先繪製球友一整天的流程，再設計自助機的每個畫面；出錯時該怎麼處理，我和一切順利時一樣重視。',
+      overview: '我先繪製球友一整天的流程，再設計自助機的每個畫面；對於出錯時的處理方式，我也與一切順利時同樣重視。',
       modules: [
         {
           slides: [
@@ -72,7 +72,7 @@ export const zhGolfSelfCheckout: Layer<CaseStudy> = {
             },
             {
               title: '結帳流程',
-              description: '掃描帳單上的 QR Code、選擇發票、選擇付款方式，再感應信用卡。**每個畫面只有一個步驟與一個清楚的按鈕**，使用者不用停下來想下一步。',
+              description: '掃描帳單上的 QR Code、選擇發票、選擇付款方式，再感應信用卡。**每個畫面只有一個步驟與一個清楚的按鈕**，使用者不必停下來思考下一步。',
             },
             {
               title: '發票類型',
